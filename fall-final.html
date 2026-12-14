@@ -1,0 +1,2611 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="description" content="Practice for the 7th grade Life Science fall final: study mode with instant answers, and a harder test mode.">
+<style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>Life Science fall final</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap">
+<style>
+/* Layout: one centered column, one question per screen, a fixed footer bar with the Next button. */
+:root {
+  --bg: #ffffff;        /* page */
+  --paper: #ffffff;     /* question card */
+  --ink: #111111;       /* text and outlines */
+  --navy: #253A7E;      /* LCA navy: headings, selected state, progress */
+  --navy-ink: #ffffff;  /* text on navy */
+  --gray: #CFCCCB;      /* LCA warm gray: rails, bank chips */
+  --gray-soft: #efeeed; /* chip fill */
+  --muted: #5b5a5c;
+  --good: #1f7a3a;
+  --bad: #b3261e;
+  --display: "Oswald", "Arial Narrow", Impact, sans-serif;
+  --body: "Source Sans 3", "Segoe UI", Helvetica, Arial, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #15171f; --paper: #1d2030; --ink: #f1f0ee; --navy: #8ea1ea; --navy-ink: #0f1430;
+    --gray: #4a4c56; --gray-soft: #2a2d3b; --muted: #b6b4b8; --good: #6fcf8a; --bad: #ff8a80;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #15171f; --paper: #1d2030; --ink: #f1f0ee; --navy: #8ea1ea; --navy-ink: #0f1430;
+  --gray: #4a4c56; --gray-soft: #2a2d3b; --muted: #b6b4b8; --good: #6fcf8a; --bad: #ff8a80;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 17px; line-height: 1.4; }
+.wrap { max-width: 680px; margin: 0 auto; padding-block: 16px 120px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+h1, h2, h3, .disp { font-family: var(--display); font-weight: 600; letter-spacing: .01em; margin: 0; text-wrap: balance; }
+.top { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; border-bottom: 3px solid var(--navy); padding-bottom: 8px; margin-bottom: 14px; }
+.top > div { min-width: 0; }
+.top .eyebrow { flex: none; }
+.top h1 { font-size: 24px; color: var(--navy); line-height: 1.1; }
+.top .sub { font-size: 14px; color: var(--muted); margin-top: 2px; }
+.eyebrow { font-family: var(--display); font-weight: 500; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--navy); white-space: nowrap; }
+.card { background: var(--paper); border: 2px solid var(--ink); padding: 18px 16px; }
+.card p { margin: 0 0 10px; }
+.lead { font-size: 18px; }
+.btn { font-family: var(--display); font-weight: 500; font-size: 18px; letter-spacing: .06em; text-transform: uppercase; background: var(--navy); color: var(--navy-ink); border: 2px solid var(--ink); padding: 12px 22px; cursor: pointer; min-height: 48px; }
+.btn:disabled { opacity: .45; cursor: default; }
+.btn.ghost { background: var(--paper); color: var(--ink); }
+.btn:focus-visible, .choice:focus-visible, .chip:focus-visible, input:focus-visible { outline: 3px solid var(--navy); outline-offset: 2px; }
+label.field { display: block; font-weight: 600; margin: 14px 0 6px; }
+input[type=text] { font: inherit; width: 100%; max-width: 320px; padding: 10px 12px; border: 2px solid var(--ink); background: var(--paper); color: var(--ink); }
+.progress { display: flex; align-items: center; gap: 12px; margin: 0 0 12px; font-variant-numeric: tabular-nums; }
+.bar { flex: 1; height: 10px; border: 2px solid var(--ink); background: var(--paper); min-width: 0; }
+.bar i { display: block; height: 100%; background: var(--navy); width: 0; transition: width .25s; }
+.qtype { font-family: var(--display); font-weight: 500; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; }
+.stem { font-size: 20px; font-weight: 600; line-height: 1.3; margin: 0 0 14px; }
+.choices { display: grid; gap: 8px; }
+.choice { display: flex; gap: 12px; align-items: flex-start; text-align: left; font: inherit; color: var(--ink); background: var(--paper); border: 2px solid var(--ink); padding: 10px 12px; cursor: pointer; min-height: 48px; }
+.choice .k { font-family: var(--display); font-weight: 600; flex: 0 0 26px; width: 26px; height: 26px; border: 2px solid var(--ink); display: grid; place-items: center; font-size: 14px; }
+.choice.on { background: var(--navy); color: var(--navy-ink); border-color: var(--navy); }
+.choice.on .k { border-color: var(--navy-ink); }
+.choice span { min-width: 0; }
+sup { font-size: 0.7em; line-height: 0; position: relative; vertical-align: baseline; top: -0.45em; }
+.bank { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { font: inherit; font-weight: 600; font-size: 15px; color: var(--ink); background: var(--gray-soft); border: 2px solid var(--ink); padding: 8px 12px; cursor: pointer; min-height: 44px; }
+.chip.on { background: var(--navy); color: var(--navy-ink); border-color: var(--navy); }
+.hint { color: var(--muted); font-size: 14px; margin-top: 10px; }
+.foot { position: fixed; left: 0; right: 0; bottom: 0; padding: 10px max(16px, env(safe-area-inset-right, 0px)) calc(10px + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px)); background: var(--bg); border-top: 2px solid var(--ink); }
+.foot .in { max-width: 680px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.foot .n { font-variant-numeric: tabular-nums; color: var(--muted); font-size: 15px; }
+.score { display: grid; grid-template-columns: auto 1fr; gap: 4px 18px; align-items: center; margin: 6px 0 14px; }
+.big { font-family: var(--display); font-weight: 600; font-size: 64px; line-height: 1; color: var(--navy); }
+.grade { font-family: var(--display); font-weight: 600; font-size: 28px; }
+.verdict { font-size: 19px; margin: 0 0 14px; }
+.miss { border-top: 2px solid var(--gray); padding: 10px 0; }
+.miss .q { font-weight: 600; }
+.miss .you { color: var(--bad); }
+.miss .ans { color: var(--good); font-weight: 600; }
+.miss .why { color: var(--muted); font-size: 15px; }
+.row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+canvas#fx { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 5; }
+.shake { animation: shake .5s linear 2; }
+@keyframes shake { 0%,100%{transform:translateX(0)} 25%{transform:translateX(-6px)} 75%{transform:translateX(6px)} }
+@media (prefers-reduced-motion: reduce) { .shake { animation: none; } .bar i { transition: none; } }
+@media (max-width: 420px) { .top h1 { font-size: 21px; } .stem { font-size: 18px; } .big { font-size: 52px; } }
+.card h3 { font-size: 20px; margin: 16px 0 4px; }
+.btn.sm { font-size: 15px; padding: 8px 14px; min-height: 44px; }
+.drill { margin-top: 18px; border-top: 2px solid var(--gray); padding-top: 12px; }
+.drill .row { margin-top: 8px; }
+.foot .n { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; min-width: 0; }
+.link { font: inherit; font-size: 14px; color: var(--muted); background: none; border: 0; text-decoration: underline; cursor: pointer; padding: 10px 6px; min-height: 44px; }
+.link:focus-visible { outline: 3px solid var(--navy); outline-offset: 2px; }
+.sect { margin: 6px 0 14px; border-bottom: 2px solid var(--gray); }
+.srow { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; border-top: 2px solid var(--gray); padding: 6px 0; font-variant-numeric: tabular-nums; }
+.srow span:first-child { min-width: 0; }
+.sv { font-weight: 600; white-space: nowrap; }
+.sv.low { color: var(--bad); }
+.sv.ok { color: var(--good); }
+.card h3.gap { margin-top: 22px; border-top: 2px solid var(--gray); padding-top: 14px; }
+label.field.first { margin-top: 0; }
+.qsub { color: var(--muted); font-size: 14px; margin: -2px 0 8px; }
+.choice:disabled { cursor: default; color: var(--ink); opacity: 1; }
+.choice.right { border-color: var(--good); box-shadow: inset 0 0 0 2px var(--good); }
+.choice.right .k { background: var(--good); border-color: var(--good); color: var(--paper); }
+.choice.wrong { border-color: var(--bad); box-shadow: inset 0 0 0 2px var(--bad); }
+.choice.wrong .k { background: var(--bad); border-color: var(--bad); color: var(--paper); }
+.choice.dim { opacity: .5; }
+.fb { margin-top: 12px; border: 2px solid var(--ink); padding: 12px 14px; }
+.fb.ok { border-color: var(--good); }
+.fb.no { border-color: var(--bad); }
+.fb .t { font-family: var(--display); font-weight: 600; font-size: 22px; line-height: 1.1; }
+.fb.ok .t { color: var(--good); }
+.fb.no .t { color: var(--bad); }
+.fb .ans { font-weight: 700; margin-top: 6px; }
+.fb .why { margin-top: 4px; }
+</style>
+</head>
+<body>
+<canvas id="fx" hidden></canvas>
+<div class="wrap">
+  <div class="top">
+    <div>
+      <h1>Life Science: Fall Final</h1>
+      <div class="sub">Final exam practice: study guide chapters 1 to 4 and 6 to 9. Study mode shows each answer right away. Test mode is harder than the paper test.</div>
+    </div>
+    <div class="eyebrow">LCA 7th grade</div>
+  </div>
+  <div id="app"></div>
+</div>
+<div class="foot" id="foot" hidden>
+  <div class="in">
+    <span class="n"><span id="count"></span><button class="link" id="quit" type="button">Quit</button></span>
+    <button class="btn" id="next" type="button">Next</button>
+  </div>
+</div>
+
+<script>
+// Questions: Life Science fall final study guide (chapters 1 to 4 and 6 to 9, 90 questions).
+// u: section. t: mc = one answer, tf = true or false, bank = pick from a word bank (b names the bank), multi = select all that apply.
+// g: topic group, used to keep a mixed run from asking the same thing several ways.
+const QV = "sci-fall-final-v2";
+const BANKS = {"c1":["autotrophs","Creation Mandate","eukaryotic","genus","heterotrophs","hypothesis","kingdom","life science","naturalism","prokaryotic","species","taxonomy"],"cell":["active transport","cell membrane","cell wall","cellular respiration","chlorophyll","cytoplasm","diffusion","fermentation","Golgi apparatus","mitochondria","organelles","osmosis","passive transport","ribosomes","selective permeability","vacuole"],"info":["anticodon","asexual reproduction","codon","DNA replication","fertilization","gamete","gene","irreducible complexity","meiosis","mitosis","sexual reproduction","transcription","translation","zygote"],"gen":["adaptation","codominance","dominant trait","genetic drift","genotype","heredity","incomplete dominance","mutation","natural selection","polygenic inheritance","purebred","recessive allele"],"bact":["antibiotic","binary fission","capsid","cilia","conjugation","decomposers","endospore","flagellum","nitrogen fixation","peptidoglycan","plasmids","plastids","virus"],"prot":["cilia","endospore","flagellum","hyphae","lichens","mold","plankton","protists","pseudopod","spores","symbiosis","yeast"],"plant":["bark","carpel","cellulose","cuticle","leaves","petal","plasmids","plastids","pollen","roots","seed","sepal","stamen","stem","vascular tissue"]};
+const SECTIONS = [{"k":"c1","name":"Ch 1","long":"Chapter 1: God's Living World","quota":8},{"k":"c2","name":"Ch 2","long":"Chapter 2: Cell Structures","quota":9},{"k":"c3","name":"Ch 3","long":"Chapter 3: Information in the Cell","quota":7},{"k":"c4","name":"Ch 4","long":"Chapter 4: Genetics","quota":7},{"k":"c6","name":"Ch 6","long":"Chapter 6: Bacteria and Viruses","quota":7},{"k":"c7","name":"Ch 7","long":"Chapter 7: Protists and Fungi","quota":6},{"k":"c89","name":"Ch 8 and 9","long":"Chapters 8 and 9: Plant Kingdom","quota":6}];
+const CAPS = {};
+const Q = [
+ {
+  "u": "c1",
+  "t": "mc",
+  "q": "Which list puts the four main parts of the scientific method in order?",
+  "c": [
+   "question, test, analysis, conclusion",
+   "question, analysis, test, conclusion",
+   "test, question, conclusion, analysis",
+   "conclusion, question, test, analysis"
+  ],
+  "a": 0,
+  "why": "The four main parts are question, test, analysis, conclusion. You ask, you test, you study the results, and then you decide what they mean."
+ },
+ {
+  "u": "c1",
+  "t": "mc",
+  "g": "hyp",
+  "q": "When writing a hypothesis, which three words should be included?",
+  "c": [
+   "if, then, because",
+   "if, when, why",
+   "who, what, because",
+   "if, then, maybe"
+  ],
+  "a": 0,
+  "why": "A hypothesis includes the words if, then, and because."
+ },
+ {
+  "u": "c1",
+  "t": "mc",
+  "g": "hyp",
+  "q": "Which sentence is written as a proper hypothesis?",
+  "c": [
+   "If a plant gets more sunlight, then it will grow taller, because plants use sunlight to make food.",
+   "Plants are my favorite thing to study in science.",
+   "Do plants grow taller when they get more sunlight?",
+   "The plant grew three inches in two weeks."
+  ],
+  "a": 0,
+  "why": "A hypothesis includes if, then, and because. The others are an opinion, a question, and a measurement."
+ },
+ {
+  "u": "c1",
+  "t": "mc",
+  "g": "prok",
+  "q": "Cells that do not contain a nucleus are ______, and cells that have a nucleus are ______.",
+  "c": [
+   "prokaryotic; eukaryotic",
+   "eukaryotic; prokaryotic",
+   "autotrophs; heterotrophs",
+   "haploid; diploid"
+  ],
+  "a": 0,
+  "why": "Prokaryotic cells do not contain a nucleus. Eukaryotic cells have a nucleus."
+ },
+ {
+  "u": "c1",
+  "t": "bank",
+  "b": "c1",
+  "q": "What are cells that do not contain a nucleus called? ______ cells.",
+  "a": "prokaryotic",
+  "why": "Prokaryotic cells do not contain a nucleus. Eukaryotic cells do.",
+  "g": "prok"
+ },
+ {
+  "u": "c1",
+  "t": "bank",
+  "b": "c1",
+  "q": "What do you call cells that have a nucleus? ______ cells.",
+  "a": "eukaryotic",
+  "why": "Eukaryotic cells have a nucleus. Prokaryotic cells do not.",
+  "g": "prok2"
+ },
+ {
+  "u": "c1",
+  "t": "bank",
+  "b": "c1",
+  "q": "What is God's command to Adam and Eve to fill the earth and have dominion over it called?",
+  "a": "Creation Mandate",
+  "why": "That command is the Creation Mandate.",
+  "g": "mandate"
+ },
+ {
+  "u": "c1",
+  "t": "mc",
+  "g": "mandate",
+  "q": "The Creation Mandate is God's command to Adam and Eve to do what?",
+  "c": [
+   "fill the earth and have dominion over it",
+   "name every plant and animal",
+   "build an ark for the animals",
+   "rest on the seventh day"
+  ],
+  "a": 0,
+  "why": "The Creation Mandate is God's command to fill the earth and have dominion over it."
+ },
+ {
+  "u": "c1",
+  "t": "bank",
+  "b": "c1",
+  "q": "What is the belief that living things came from completely natural processes?",
+  "a": "naturalism",
+  "why": "Naturalism is the belief that living things came from completely natural processes.",
+  "g": "nat"
+ },
+ {
+  "u": "c1",
+  "t": "tf",
+  "g": "nat",
+  "q": "Naturalism is the belief that living things were made by a Designer.",
+  "a": false,
+  "why": "False. Naturalism is the belief that living things came from completely natural processes."
+ },
+ {
+  "u": "c1",
+  "t": "bank",
+  "b": "c1",
+  "q": "What is the study of life called?",
+  "a": "life science",
+  "why": "The study of life is life science.",
+  "g": "life"
+ },
+ {
+  "u": "c1",
+  "t": "bank",
+  "b": "c1",
+  "q": "What is the science of sorting organisms into groups called?",
+  "a": "taxonomy",
+  "why": "Taxonomy is the science of sorting organisms into groups.",
+  "g": "tax"
+ },
+ {
+  "u": "c1",
+  "t": "tf",
+  "g": "tax",
+  "q": "Taxonomy is the study of how traits are passed from one generation to the next.",
+  "a": false,
+  "why": "False. Taxonomy is the science of sorting organisms into groups. The study of how traits are passed on is heredity."
+ },
+ {
+  "u": "c1",
+  "t": "mc",
+  "g": "life",
+  "q": "Life science is the study of ______, and taxonomy is the science of ______.",
+  "c": [
+   "life; sorting organisms into groups",
+   "life; how traits are passed on",
+   "cells; naming the planets",
+   "plants; sorting organisms into groups"
+  ],
+  "a": 0,
+  "why": "Life science is the study of life. Taxonomy is the science of sorting organisms into groups."
+ },
+ {
+  "u": "c1",
+  "t": "bank",
+  "b": "c1",
+  "q": "What are organisms called that eat other organisms?",
+  "a": "heterotrophs",
+  "why": "Organisms that eat other organisms are heterotrophs.",
+  "g": "het"
+ },
+ {
+  "u": "c1",
+  "t": "bank",
+  "b": "c1",
+  "q": "What are organisms called that make their food using energy from the environment?",
+  "a": "autotrophs",
+  "why": "Organisms that make their food using energy from the environment are autotrophs.",
+  "g": "aut"
+ },
+ {
+  "u": "c1",
+  "t": "multi",
+  "q": "Select every true statement about how organisms get food.",
+  "c": [
+   "Autotrophs make their food using energy from the environment.",
+   "Heterotrophs eat other organisms.",
+   "A plant that makes its food from sunlight is an autotroph.",
+   "Heterotrophs make their own food from sunlight.",
+   "Autotrophs have to eat other organisms."
+  ],
+  "a": [
+   0,
+   1,
+   2
+  ],
+  "why": "Autotrophs make their own food using energy from the environment. Heterotrophs eat other organisms."
+ },
+ {
+  "u": "c1",
+  "t": "mc",
+  "g": "name",
+  "q": "The scientific name of an organism comes from which two levels?",
+  "c": [
+   "genus and species",
+   "family and genus",
+   "kingdom and species",
+   "order and family"
+  ],
+  "a": 0,
+  "why": "A scientific name comes from the genus and the species."
+ },
+ {
+  "u": "c1",
+  "t": "bank",
+  "b": "c1",
+  "q": "A scientific name comes from two levels: the ______ and the species.",
+  "a": "genus",
+  "why": "A scientific name comes from the genus and the species.",
+  "g": "name"
+ },
+ {
+  "u": "c1",
+  "t": "mc",
+  "q": "Observing the same trait in very different creatures is evidence for:",
+  "c": [
+   "a common Designer",
+   "a common ancestor",
+   "natural selection",
+   "genetic drift"
+  ],
+  "a": 0,
+  "why": "The study guide's answer is a common Designer: the same Designer used the same trait in very different creatures."
+ },
+ {
+  "u": "c1",
+  "t": "mc",
+  "g": "levels",
+  "q": "Which level of classification would contain the least number of organisms?",
+  "c": [
+   "species",
+   "genus",
+   "family",
+   "kingdom"
+  ],
+  "a": 0,
+  "why": "Species is the smallest level, so it contains the least number of organisms."
+ },
+ {
+  "u": "c1",
+  "t": "bank",
+  "b": "c1",
+  "q": "The level of classification that contains the least number of organisms is the ______.",
+  "a": "species",
+  "why": "Species is the level with the least number of organisms.",
+  "g": "levels"
+ },
+ {
+  "u": "c1",
+  "t": "tf",
+  "g": "levels",
+  "q": "A kingdom contains fewer organisms than a species.",
+  "a": false,
+  "why": "False. Species is the level with the least number of organisms. A kingdom contains far more."
+ },
+ {
+  "u": "c1",
+  "t": "mc",
+  "q": "What are the three main parts of the Bible's Big Story, in order?",
+  "c": [
+   "Creation, Fall, Redemption",
+   "Creation, Redemption, Fall",
+   "Fall, Creation, Redemption",
+   "Creation, Flood, Redemption"
+  ],
+  "a": 0,
+  "why": "The Bible's Big Story is Creation, Fall, Redemption."
+ },
+ {
+  "u": "c1",
+  "t": "multi",
+  "q": "Select every true statement about cells.",
+  "c": [
+   "Prokaryotic cells do not contain a nucleus.",
+   "Eukaryotic cells have a nucleus.",
+   "Prokaryotic cells have a nucleus.",
+   "Eukaryotic cells have no nucleus.",
+   "Every cell is prokaryotic."
+  ],
+  "a": [
+   0,
+   1
+  ],
+  "why": "Prokaryotic cells do not contain a nucleus, and eukaryotic cells do."
+ },
+ {
+  "u": "c2",
+  "t": "mc",
+  "g": "dna",
+  "q": "DNA is contained in a structure called a ______, and that structure is held and protected inside the ______.",
+  "c": [
+   "chromosome; nucleus",
+   "nucleus; chromosome",
+   "ribosome; cell membrane",
+   "chromosome; cytoplasm"
+  ],
+  "a": 0,
+  "why": "A chromosome is the structure that contains a cell's DNA. The nucleus holds and protects the DNA inside the cell."
+ },
+ {
+  "u": "c2",
+  "t": "mc",
+  "g": "dna",
+  "q": "What is the structure that contains a cell's DNA called?",
+  "c": [
+   "a chromosome",
+   "a ribosome",
+   "a vacuole",
+   "a flagellum"
+  ],
+  "a": 0,
+  "why": "A chromosome is the structure that contains a cell's DNA."
+ },
+ {
+  "u": "c2",
+  "t": "mc",
+  "g": "nuc",
+  "q": "Which structure holds and protects the DNA inside the cell?",
+  "c": [
+   "the nucleus",
+   "the cell membrane",
+   "the Golgi apparatus",
+   "the mitochondria"
+  ],
+  "a": 0,
+  "why": "The nucleus holds and protects the DNA inside the cell."
+ },
+ {
+  "u": "c2",
+  "t": "bank",
+  "b": "cell",
+  "q": "In what organelle does ATP energy get made inside the cell?",
+  "a": "mitochondria",
+  "why": "ATP energy gets made in the mitochondria.",
+  "g": "mito"
+ },
+ {
+  "u": "c2",
+  "t": "mc",
+  "g": "resp",
+  "q": "What gets broken down during cellular respiration, and what does the cell get from it?",
+  "c": [
+   "glucose is broken down; the cell gets ATP",
+   "ATP is broken down; the cell gets glucose",
+   "chlorophyll is broken down; the cell gets ATP",
+   "glucose is broken down; the cell gets chlorophyll"
+  ],
+  "a": 0,
+  "why": "Glucose gets broken down during cellular respiration, and the process produces ATP."
+ },
+ {
+  "u": "c2",
+  "t": "bank",
+  "b": "cell",
+  "q": "What green pigment in the plant cell captures sunlight?",
+  "a": "chlorophyll",
+  "why": "Chlorophyll is the green pigment that captures sunlight.",
+  "g": "chl"
+ },
+ {
+  "u": "c2",
+  "t": "bank",
+  "b": "cell",
+  "q": "What does it mean to allow some substances to pass through while keeping others out of the cell?",
+  "a": "selective permeability",
+  "why": "That is selective permeability."
+ },
+ {
+  "u": "c2",
+  "t": "bank",
+  "b": "cell",
+  "q": "What cell organelle assembles proteins for the cell?",
+  "a": "ribosomes",
+  "why": "Ribosomes assemble proteins for the cell.",
+  "g": "protein"
+ },
+ {
+  "u": "c2",
+  "t": "bank",
+  "b": "cell",
+  "q": "What organelle modifies proteins and packages them into small, bubble-like structures for the cell?",
+  "a": "Golgi apparatus",
+  "why": "The Golgi apparatus modifies proteins and packages them into small, bubble-like structures.",
+  "g": "golgi"
+ },
+ {
+  "u": "c2",
+  "t": "mc",
+  "g": "protein",
+  "q": "Which organelle assembles proteins, and which one modifies and packages them?",
+  "c": [
+   "ribosomes assemble; the Golgi apparatus packages",
+   "the Golgi apparatus assembles; ribosomes package",
+   "mitochondria assemble; the nucleus packages",
+   "ribosomes assemble; mitochondria package"
+  ],
+  "a": 0,
+  "why": "Ribosomes assemble proteins. The Golgi apparatus modifies them and packages them into small, bubble-like structures."
+ },
+ {
+  "u": "c2",
+  "t": "bank",
+  "b": "cell",
+  "q": "What are the usually membrane-surrounded structures that perform special functions?",
+  "a": "organelles",
+  "why": "Organelles are the usually membrane-surrounded structures that perform special functions."
+ },
+ {
+  "u": "c2",
+  "t": "bank",
+  "b": "cell",
+  "q": "What type of transport moves substances through a cell membrane without using the cell's energy?",
+  "a": "passive transport",
+  "why": "Passive transport moves substances without using the cell's energy.",
+  "g": "passive"
+ },
+ {
+  "u": "c2",
+  "t": "tf",
+  "g": "passive",
+  "q": "Passive transport uses the cell's energy.",
+  "a": false,
+  "why": "False. Passive transport moves substances through a cell membrane without using the cell's energy."
+ },
+ {
+  "u": "c2",
+  "t": "bank",
+  "b": "cell",
+  "q": "What is the movement of molecules from an area of higher concentration to an area of lower concentration called?",
+  "a": "diffusion",
+  "why": "Diffusion is the movement of molecules from higher concentration to lower concentration.",
+  "g": "diff"
+ },
+ {
+  "u": "c2",
+  "t": "mc",
+  "g": "diff",
+  "q": "In diffusion, which way do molecules move?",
+  "c": [
+   "from higher concentration to lower concentration",
+   "from lower concentration to higher concentration",
+   "only into the nucleus",
+   "only through the cell wall"
+  ],
+  "a": 0,
+  "why": "In diffusion, molecules move from an area of higher concentration to an area of lower concentration."
+ },
+ {
+  "u": "c2",
+  "t": "bank",
+  "b": "cell",
+  "q": "What is the diffusion of water through a semipermeable membrane called?",
+  "a": "osmosis",
+  "why": "Osmosis is the diffusion of water through a semipermeable membrane.",
+  "g": "osm"
+ },
+ {
+  "u": "c2",
+  "t": "mc",
+  "g": "osm",
+  "q": "Which statement about diffusion and osmosis is correct?",
+  "c": [
+   "Osmosis is the diffusion of water through a semipermeable membrane.",
+   "Diffusion is the osmosis of water through a cell wall.",
+   "Osmosis moves molecules from lower concentration to higher concentration.",
+   "Diffusion only happens in plant cells."
+  ],
+  "a": 0,
+  "why": "Osmosis is the diffusion of water through a semipermeable membrane. Diffusion moves molecules from higher concentration to lower concentration."
+ },
+ {
+  "u": "c2",
+  "t": "bank",
+  "b": "cell",
+  "q": "What is the process by which yeast convert ADP to ATP by performing glycolysis, then turn the glucose fragments into alcohol and CO2?",
+  "a": "fermentation",
+  "why": "That process is fermentation.",
+  "g": "ferm"
+ },
+ {
+  "u": "c2",
+  "t": "mc",
+  "g": "ferm",
+  "q": "Yeast make alcohol and CO2 through ______, while organisms break down molecules to produce ATP through ______.",
+  "c": [
+   "fermentation; cellular respiration",
+   "cellular respiration; fermentation",
+   "osmosis; diffusion",
+   "fermentation; selective permeability"
+  ],
+  "a": 0,
+  "why": "Fermentation is how yeast end up with alcohol and CO2. Cellular respiration is the process of breaking down molecules to produce ATP."
+ },
+ {
+  "u": "c2",
+  "t": "bank",
+  "b": "cell",
+  "q": "What is the process in organisms of breaking down molecules to produce ATP?",
+  "a": "cellular respiration",
+  "why": "Cellular respiration is the process of breaking down molecules to produce ATP.",
+  "g": "resp"
+ },
+ {
+  "u": "c2",
+  "t": "bank",
+  "b": "cell",
+  "q": "What is the gel-like material inside the cell, excluding the nucleus?",
+  "a": "cytoplasm",
+  "why": "The cytoplasm is the gel-like material inside the cell, excluding the nucleus.",
+  "g": "cyto"
+ },
+ {
+  "u": "c2",
+  "t": "tf",
+  "g": "cyto",
+  "q": "The cytoplasm is the gel-like material inside the cell, and it includes the nucleus.",
+  "a": false,
+  "why": "False. The cytoplasm is the material inside the cell, excluding the nucleus."
+ },
+ {
+  "u": "c2",
+  "t": "bank",
+  "b": "cell",
+  "q": "What do you call the structure of the cell that regulates what comes in and goes out of the cell?",
+  "a": "cell membrane",
+  "why": "The cell membrane regulates what comes in and goes out of the cell.",
+  "g": "memb"
+ },
+ {
+  "u": "c2",
+  "t": "mc",
+  "q": "Which one is matched with its job?",
+  "c": [
+   "mitochondria: where ATP energy gets made",
+   "chlorophyll: assembles proteins",
+   "ribosomes: capture sunlight",
+   "nucleus: packages proteins into bubbles"
+  ],
+  "a": 0,
+  "why": "ATP energy gets made in the mitochondria. Chlorophyll captures sunlight, ribosomes assemble proteins, and the nucleus holds and protects the DNA."
+ },
+ {
+  "u": "c2",
+  "t": "multi",
+  "q": "Select every true statement about moving substances in and out of a cell.",
+  "c": [
+   "Passive transport does not use the cell's energy.",
+   "Osmosis is the diffusion of water through a semipermeable membrane.",
+   "Diffusion moves molecules from higher concentration to lower concentration.",
+   "The cell membrane regulates what comes in and goes out of the cell.",
+   "Passive transport uses the cell's energy.",
+   "Diffusion moves molecules from lower concentration to higher concentration."
+  ],
+  "a": [
+   0,
+   1,
+   2,
+   3
+  ],
+  "why": "Passive transport uses no cell energy, and diffusion runs from higher concentration to lower concentration. The other four are true."
+ },
+ {
+  "u": "c2",
+  "t": "multi",
+  "q": "Select every true statement about energy in the cell.",
+  "c": [
+   "ATP energy gets made in the mitochondria.",
+   "Glucose gets broken down during cellular respiration.",
+   "Chlorophyll is the green pigment that captures sunlight.",
+   "Yeast use fermentation and end up with alcohol and CO2.",
+   "ATP energy gets made in the Golgi apparatus.",
+   "Chlorophyll gets broken down during cellular respiration."
+  ],
+  "a": [
+   0,
+   1,
+   2,
+   3
+  ],
+  "why": "ATP gets made in the mitochondria, not the Golgi apparatus, and glucose is what gets broken down. The other four are true."
+ },
+ {
+  "u": "c3",
+  "t": "bank",
+  "b": "info",
+  "q": "What is the joining of gametes to form a diploid cell called?",
+  "a": "fertilization",
+  "why": "Fertilization is the joining of gametes to form a diploid cell.",
+  "g": "fert"
+ },
+ {
+  "u": "c3",
+  "t": "mc",
+  "g": "fert",
+  "q": "Fertilization is the joining of ______ to form a ______ cell.",
+  "c": [
+   "gametes; diploid",
+   "zygotes; haploid",
+   "chromosomes; haploid",
+   "codons; diploid"
+  ],
+  "a": 0,
+  "why": "Fertilization is the joining of gametes to form a diploid cell."
+ },
+ {
+  "u": "c3",
+  "t": "mc",
+  "g": "cycle",
+  "q": "Put the three stages of the cell cycle in order.",
+  "c": [
+   "interphase, mitosis, cytokinesis",
+   "mitosis, interphase, cytokinesis",
+   "cytokinesis, interphase, mitosis",
+   "interphase, cytokinesis, mitosis"
+  ],
+  "a": 0,
+  "why": "The three stages of the cell cycle are interphase, mitosis, and cytokinesis, in that order."
+ },
+ {
+  "u": "c3",
+  "t": "mc",
+  "g": "cycle",
+  "q": "Which one is NOT one of the three stages of the cell cycle?",
+  "c": [
+   "meiosis",
+   "interphase",
+   "mitosis",
+   "cytokinesis"
+  ],
+  "a": 0,
+  "why": "The three stages are interphase, mitosis, and cytokinesis. Meiosis is the process that makes sperm and egg cells with half the DNA."
+ },
+ {
+  "u": "c3",
+  "t": "bank",
+  "b": "info",
+  "q": "What is the process called that reduces by half the amount of DNA present in each sperm and egg cell?",
+  "a": "meiosis",
+  "why": "Meiosis reduces by half the amount of DNA in each sperm and egg cell. Mitosis is a stage of the cell cycle.",
+  "g": "meio"
+ },
+ {
+  "u": "c3",
+  "t": "tf",
+  "g": "meio",
+  "q": "Mitosis is the process that reduces by half the amount of DNA present in each sperm and egg cell.",
+  "a": false,
+  "why": "False. That process is meiosis. Mitosis is a stage of the cell cycle."
+ },
+ {
+  "u": "c3",
+  "t": "bank",
+  "b": "info",
+  "q": "What do you call the diploid cell that results from fertilization in sexual reproduction?",
+  "a": "zygote",
+  "why": "The diploid cell that results from fertilization is a zygote.",
+  "g": "zyg"
+ },
+ {
+  "u": "c3",
+  "t": "mc",
+  "g": "zyg",
+  "q": "A sperm unites with an egg. What is the new diploid cell called, and what type of reproduction is this?",
+  "c": [
+   "a zygote; sexual reproduction",
+   "a gamete; sexual reproduction",
+   "a zygote; asexual reproduction",
+   "a codon; asexual reproduction"
+  ],
+  "a": 0,
+  "why": "When a sperm unites with an egg, the diploid cell that results is a zygote. That is sexual reproduction."
+ },
+ {
+  "u": "c3",
+  "t": "bank",
+  "b": "info",
+  "q": "What type of reproduction is it when a sperm unites with an egg to form a zygote?",
+  "a": "sexual reproduction",
+  "why": "A sperm uniting with an egg to form a zygote is sexual reproduction.",
+  "g": "sex"
+ },
+ {
+  "u": "c3",
+  "t": "bank",
+  "b": "info",
+  "q": "What type of reproduction does not involve gametes?",
+  "a": "asexual reproduction",
+  "why": "Asexual reproduction does not involve gametes.",
+  "g": "asex"
+ },
+ {
+  "u": "c3",
+  "t": "tf",
+  "g": "asex",
+  "q": "Asexual reproduction involves gametes.",
+  "a": false,
+  "why": "False. Asexual reproduction does not involve gametes."
+ },
+ {
+  "u": "c3",
+  "t": "mc",
+  "g": "sex",
+  "q": "Which statement about reproduction is correct?",
+  "c": [
+   "Sexual reproduction joins a sperm and an egg, and asexual reproduction does not involve gametes.",
+   "Asexual reproduction joins a sperm and an egg, and sexual reproduction does not involve gametes.",
+   "Both kinds of reproduction need a sperm and an egg.",
+   "Neither kind of reproduction makes a new organism."
+  ],
+  "a": 0,
+  "why": "In sexual reproduction a sperm unites with an egg to form a zygote. Asexual reproduction does not involve gametes."
+ },
+ {
+  "u": "c3",
+  "t": "bank",
+  "b": "info",
+  "q": "What is the DNA copying process called?",
+  "a": "DNA replication",
+  "why": "DNA replication is the DNA copying process.",
+  "g": "rep"
+ },
+ {
+  "u": "c3",
+  "t": "mc",
+  "g": "rep",
+  "q": "Which process copies DNA, and which process reduces the amount of DNA by half for sperm and egg cells?",
+  "c": [
+   "DNA replication; meiosis",
+   "meiosis; DNA replication",
+   "translation; mitosis",
+   "DNA replication; fertilization"
+  ],
+  "a": 0,
+  "why": "DNA replication is the DNA copying process. Meiosis reduces by half the amount of DNA in each sperm and egg cell."
+ },
+ {
+  "u": "c3",
+  "t": "bank",
+  "b": "info",
+  "q": "What do you call a feature of engineered systems in which removing one part of the system causes the whole system to cease to function?",
+  "a": "irreducible complexity",
+  "why": "That feature is irreducible complexity.",
+  "g": "irr"
+ },
+ {
+  "u": "c3",
+  "t": "mc",
+  "g": "irr",
+  "q": "Irreducible complexity means that removing one part of an engineered system causes:",
+  "c": [
+   "the whole system to cease to function",
+   "the system to work better",
+   "the system to build a new part",
+   "no change at all"
+  ],
+  "a": 0,
+  "why": "With irreducible complexity, removing one part causes the whole system to cease to function."
+ },
+ {
+  "u": "c3",
+  "t": "bank",
+  "b": "info",
+  "q": "What is a set of three nucleotides in a strand of mRNA that codes for one of the amino acids called?",
+  "a": "codon",
+  "why": "A codon is a set of three nucleotides in mRNA that codes for one of the amino acids. An anticodon is on tRNA.",
+  "g": "codon"
+ },
+ {
+  "u": "c3",
+  "t": "mc",
+  "g": "codon",
+  "q": "How many nucleotides make one codon, and what does one codon code for?",
+  "c": [
+   "three; one amino acid",
+   "three; one protein",
+   "two; one amino acid",
+   "four; one gene"
+  ],
+  "a": 0,
+  "why": "A codon is a set of three nucleotides in mRNA, and it codes for one of the amino acids."
+ },
+ {
+  "u": "c3",
+  "t": "bank",
+  "b": "info",
+  "q": "What is the process of converting the DNA code into a protein called?",
+  "a": "translation",
+  "why": "Translation converts the code into a protein. Transcription makes an RNA copy of a gene.",
+  "g": "trans"
+ },
+ {
+  "u": "c3",
+  "t": "bank",
+  "b": "info",
+  "q": "What do you call a section of a DNA molecule that codes for a unique protein?",
+  "a": "gene",
+  "why": "A gene is a section of a DNA molecule that codes for a unique protein.",
+  "g": "gene"
+ },
+ {
+  "u": "c3",
+  "t": "mc",
+  "g": "gene",
+  "q": "Which list goes from biggest to smallest?",
+  "c": [
+   "gene, codon, nucleotide",
+   "nucleotide, codon, gene",
+   "codon, gene, nucleotide",
+   "gene, nucleotide, codon"
+  ],
+  "a": 0,
+  "why": "A gene holds many codons, and a codon is a set of three nucleotides."
+ },
+ {
+  "u": "c3",
+  "t": "mc",
+  "g": "rna",
+  "q": "Which list names the three types of RNA that help in protein synthesis?",
+  "c": [
+   "mRNA, tRNA, rRNA",
+   "mRNA, tRNA, DNA",
+   "mRNA, rRNA, ATP",
+   "tRNA, rRNA, ADP"
+  ],
+  "a": 0,
+  "why": "The three types of RNA that help in protein synthesis are mRNA, tRNA, and rRNA."
+ },
+ {
+  "u": "c3",
+  "t": "multi",
+  "g": "rna",
+  "q": "Select every true statement about RNA.",
+  "c": [
+   "mRNA is a type of RNA that helps in protein synthesis.",
+   "tRNA is a type of RNA that helps in protein synthesis.",
+   "rRNA is a type of RNA that helps in protein synthesis.",
+   "DNA is one of the three types of RNA.",
+   "ATP is one of the three types of RNA."
+  ],
+  "a": [
+   0,
+   1,
+   2
+  ],
+  "why": "The three types of RNA that help in protein synthesis are mRNA, tRNA, and rRNA."
+ },
+ {
+  "u": "c3",
+  "t": "multi",
+  "q": "Select every true statement about DNA and proteins.",
+  "c": [
+   "A gene is a section of a DNA molecule that codes for a unique protein.",
+   "A codon is a set of three nucleotides in a strand of mRNA.",
+   "DNA replication is the DNA copying process.",
+   "Translation converts the code into a protein.",
+   "A gene is a set of three nucleotides.",
+   "DNA replication is the joining of gametes."
+  ],
+  "a": [
+   0,
+   1,
+   2,
+   3
+  ],
+  "why": "A set of three nucleotides is a codon, not a gene, and the joining of gametes is fertilization. The other four are true."
+ },
+ {
+  "u": "c4",
+  "t": "mc",
+  "q": "Which of the following is NOT an environmental factor that affects polygenic inheritance in plants or humans?",
+  "c": [
+   "genetics (genes passed down from parents)",
+   "nutrition",
+   "sunlight",
+   "temperature"
+  ],
+  "a": 0,
+  "why": "Genetics is passed down from parents in the genes, so it is not an environmental factor."
+ },
+ {
+  "u": "c4",
+  "t": "bank",
+  "b": "gen",
+  "q": "What is an inherited trait that helps an animal survive to reproduce?",
+  "a": "adaptation",
+  "why": "An adaptation is an inherited trait that helps an animal survive to reproduce.",
+  "g": "adapt"
+ },
+ {
+  "u": "c4",
+  "t": "bank",
+  "b": "gen",
+  "q": "What is the process through which organisms with certain adaptations survive to pass on their traits to a greater number of offspring than other organisms?",
+  "a": "natural selection",
+  "why": "That process is natural selection.",
+  "g": "ns"
+ },
+ {
+  "u": "c4",
+  "t": "mc",
+  "g": "ns",
+  "q": "Which sentence describes natural selection, not genetic drift?",
+  "c": [
+   "Organisms with certain adaptations survive to pass on their traits to more offspring.",
+   "The ratio of alleles in a population changes randomly over time.",
+   "A sperm unites with an egg to form a zygote.",
+   "One bacterium shares a plasmid with another."
+  ],
+  "a": 0,
+  "why": "Natural selection: organisms with certain adaptations pass their traits to more offspring. Genetic drift: the ratio of alleles changes randomly."
+ },
+ {
+  "u": "c4",
+  "t": "bank",
+  "b": "gen",
+  "q": "What is a natural process in which the ratio of alleles in a population changes randomly over time?",
+  "a": "genetic drift",
+  "why": "Genetic drift is a natural process in which the ratio of alleles in a population changes randomly over time.",
+  "g": "drift"
+ },
+ {
+  "u": "c4",
+  "t": "mc",
+  "g": "drift",
+  "q": "Genetic drift is a natural process in which the ______ of alleles in a population changes ______ over time.",
+  "c": [
+   "ratio; randomly",
+   "ratio; in a favorable way",
+   "color; randomly",
+   "number; never"
+  ],
+  "a": 0,
+  "why": "In genetic drift, the ratio of alleles in a population changes randomly over time."
+ },
+ {
+  "u": "c4",
+  "t": "mc",
+  "g": "poly",
+  "q": "Which list gives three examples of polygenic inheritance?",
+  "c": [
+   "height, skin color, and intelligence",
+   "pea plant height, snapdragon color, and camellia color",
+   "blood type A, blood type B, and blood type O",
+   "mitosis, meiosis, and fertilization"
+  ],
+  "a": 0,
+  "why": "Height, skin color, and intelligence are the study guide's three examples of polygenic inheritance."
+ },
+ {
+  "u": "c4",
+  "t": "bank",
+  "b": "gen",
+  "q": "Height, skin color, and intelligence are three examples of ______.",
+  "a": "polygenic inheritance",
+  "why": "Height, skin color, and intelligence are examples of polygenic inheritance.",
+  "g": "poly"
+ },
+ {
+  "u": "c4",
+  "t": "bank",
+  "b": "gen",
+  "q": "What is a pattern of inheritance in a hybrid in which both traits are present but not blended?",
+  "a": "codominance",
+  "why": "In codominance, both traits are present but not blended. Blended traits are incomplete dominance.",
+  "g": "codom"
+ },
+ {
+  "u": "c4",
+  "t": "mc",
+  "g": "codom",
+  "q": "A hybrid flower shows red AND white on the same flower, not pink. Which pattern of inheritance is that?",
+  "c": [
+   "codominance",
+   "incomplete dominance",
+   "polygenic inheritance",
+   "genetic drift"
+  ],
+  "a": 0,
+  "why": "Both traits are present but not blended, so it is codominance. Pink would be incomplete dominance."
+ },
+ {
+  "u": "c4",
+  "t": "bank",
+  "b": "gen",
+  "q": "What is a pattern of inheritance in a hybrid in which traits are blended together?",
+  "a": "incomplete dominance",
+  "why": "In incomplete dominance, the traits are blended together. Both traits showing without blending is codominance.",
+  "g": "incom"
+ },
+ {
+  "u": "c4",
+  "t": "mc",
+  "g": "incom",
+  "q": "Which pattern is matched with what the hybrid looks like?",
+  "c": [
+   "incomplete dominance: the traits are blended together",
+   "codominance: the traits are blended together",
+   "incomplete dominance: both traits show but are not blended",
+   "codominance: only the hidden trait shows"
+  ],
+  "a": 0,
+  "why": "Incomplete dominance blends the traits. In codominance, both traits are present but not blended."
+ },
+ {
+  "u": "c4",
+  "t": "mc",
+  "g": "snap",
+  "q": "A snapdragon follows incomplete dominance. A purebred white flower (CwCw) is crossed with a purebred red flower (CrCr). What color are the offspring?",
+  "c": [
+   "all pink",
+   "all red",
+   "all white",
+   "half red and half white"
+  ],
+  "a": 0,
+  "why": "Every offspring gets one Cr and one Cw. With incomplete dominance the traits blend, so every flower is pink."
+ },
+ {
+  "u": "c4",
+  "t": "mc",
+  "g": "snap2",
+  "q": "Two pink snapdragons (CrCw and CrCw) are crossed. What colors are the offspring?",
+  "c": [
+   "25% red, 50% pink, 25% white",
+   "all pink",
+   "50% red, 50% white",
+   "75% pink, 25% white"
+  ],
+  "a": 0,
+  "why": "The Punnett square gives CrCr 25% (red), CrCw 50% (pink), and CwCw 25% (white)."
+ },
+ {
+  "u": "c4",
+  "t": "mc",
+  "g": "snap3",
+  "q": "A red snapdragon (CrCr) is crossed with a pink snapdragon (CrCw). What colors are the offspring?",
+  "c": [
+   "50% red, 50% pink",
+   "all pink",
+   "all red",
+   "25% red, 50% pink, 25% white"
+  ],
+  "a": 0,
+  "why": "Half the offspring are CrCr (red) and half are CrCw (pink)."
+ },
+ {
+  "u": "c4",
+  "t": "bank",
+  "b": "gen",
+  "q": "What is the study of how traits are passed from one generation to the next called?",
+  "a": "heredity",
+  "why": "Your notes define heredity as the study of how traits are passed from one generation to the next.",
+  "g": "hered"
+ },
+ {
+  "u": "c4",
+  "t": "tf",
+  "g": "hered",
+  "q": "Heredity is the study of how traits are passed from one generation to the next.",
+  "a": true,
+  "why": "True. That is how the study guide and your notes define heredity."
+ },
+ {
+  "u": "c4",
+  "t": "bank",
+  "b": "gen",
+  "q": "The trait of a specific character that appears in a hybrid organism is called a ______.",
+  "a": "dominant trait",
+  "why": "The dominant trait is the one that appears in a hybrid organism.",
+  "g": "domtrait"
+ },
+ {
+  "u": "c4",
+  "t": "bank",
+  "b": "gen",
+  "q": "What is a genetic factor that is hidden by the presence of a dominant trait in a hybrid organism?",
+  "a": "recessive allele",
+  "why": "A recessive allele is hidden by the presence of a dominant trait in a hybrid organism.",
+  "g": "rec"
+ },
+ {
+  "u": "c4",
+  "t": "mc",
+  "g": "domtrait",
+  "q": "In a hybrid organism, the ______ trait appears, and the ______ allele is hidden.",
+  "c": [
+   "dominant; recessive",
+   "recessive; dominant",
+   "blended; dominant",
+   "recessive; purebred"
+  ],
+  "a": 0,
+  "why": "In a hybrid, the dominant trait appears and the recessive allele is hidden."
+ },
+ {
+  "u": "c4",
+  "t": "mc",
+  "g": "cap",
+  "q": "In a Punnett square, a capital letter stands for a ______ allele, and a lowercase letter stands for a ______ allele.",
+  "c": [
+   "dominant; recessive",
+   "recessive; dominant",
+   "hybrid; purebred",
+   "dominant; hybrid"
+  ],
+  "a": 0,
+  "why": "A capital letter stands for a dominant allele, and a lowercase letter stands for a recessive allele."
+ },
+ {
+  "u": "c4",
+  "t": "tf",
+  "g": "cap",
+  "q": "In a Punnett square, a capital letter stands for a recessive allele.",
+  "a": false,
+  "why": "False. A capital letter stands for a dominant allele."
+ },
+ {
+  "u": "c4",
+  "t": "mc",
+  "g": "tt",
+  "q": "T = tall (dominant) and t = short (recessive). What does a Tt plant look like?",
+  "c": [
+   "tall",
+   "short",
+   "medium height",
+   "half tall and half short"
+  ],
+  "a": 0,
+  "why": "The capital T is the dominant allele, and the dominant trait appears in a hybrid. A Tt plant is tall."
+ },
+ {
+  "u": "c4",
+  "t": "mc",
+  "g": "punnett",
+  "q": "Tt is crossed with Tt (T = tall, t = short). What do the offspring look like?",
+  "c": [
+   "75% tall, 25% short",
+   "50% tall, 50% short",
+   "all tall",
+   "25% tall, 75% short"
+  ],
+  "a": 0,
+  "why": "The Punnett square gives TT, Tt, Tt, and tt. Three of the four have a capital T, so 75% are tall and 25% are short."
+ },
+ {
+  "u": "c4",
+  "t": "mc",
+  "g": "punnett2",
+  "q": "TT is crossed with tt (T = tall, t = short). What will the offspring be?",
+  "c": [
+   "all Tt, all tall",
+   "all tt, all short",
+   "half tall and half short",
+   "all TT, all tall"
+  ],
+  "a": 0,
+  "why": "Every offspring gets a T from one parent and a t from the other, so all are Tt and all are tall."
+ },
+ {
+  "u": "c4",
+  "t": "multi",
+  "q": "Select every true statement about patterns of inheritance.",
+  "c": [
+   "In incomplete dominance, the traits are blended together.",
+   "In codominance, both traits are present but not blended.",
+   "A pink snapdragon from a red parent and a white parent shows incomplete dominance.",
+   "In codominance, the traits are blended together.",
+   "A capital letter stands for a recessive allele."
+  ],
+  "a": [
+   0,
+   1,
+   2
+  ],
+  "why": "Blended traits are incomplete dominance, and a capital letter stands for a dominant allele. The other three are true."
+ },
+ {
+  "u": "c4",
+  "t": "multi",
+  "q": "Select every true statement about populations.",
+  "c": [
+   "An adaptation is an inherited trait that helps an animal survive to reproduce.",
+   "In genetic drift, the ratio of alleles changes randomly over time.",
+   "In natural selection, organisms with certain adaptations pass on their traits to more offspring.",
+   "An adaptation is a trait an animal learns during its life.",
+   "In genetic drift, the ratio of alleles never changes."
+  ],
+  "a": [
+   0,
+   1,
+   2
+  ],
+  "why": "An adaptation is inherited, not learned, and in genetic drift the ratio of alleles changes randomly. The other three are true."
+ },
+ {
+  "u": "c6",
+  "t": "mc",
+  "g": "host",
+  "q": "What does a virus need to reproduce?",
+  "c": [
+   "a living host cell",
+   "sunlight and water",
+   "its own ribosomes",
+   "a flagellum"
+  ],
+  "a": 0,
+  "why": "A virus needs a living host cell to reproduce."
+ },
+ {
+  "u": "c6",
+  "t": "tf",
+  "g": "host",
+  "q": "A virus can reproduce on its own, without a host cell.",
+  "a": false,
+  "why": "False. A virus needs a living host cell to reproduce."
+ },
+ {
+  "u": "c6",
+  "t": "bank",
+  "b": "bact",
+  "q": "What is the protein coat of a virus called?",
+  "a": "capsid",
+  "why": "The protein coat of a virus is the capsid.",
+  "g": "capsid"
+ },
+ {
+  "u": "c6",
+  "t": "bank",
+  "b": "bact",
+  "q": "What do you call a nucleic acid surrounded by a protein coat that uses other cells to reproduce?",
+  "a": "virus",
+  "why": "A virus is a nucleic acid surrounded by a protein coat that uses other cells to reproduce.",
+  "g": "virus"
+ },
+ {
+  "u": "c6",
+  "t": "mc",
+  "g": "capsid",
+  "q": "A virus is a ______ surrounded by a protein coat called a ______.",
+  "c": [
+   "nucleic acid; capsid",
+   "nucleus; capsid",
+   "nucleic acid; endospore",
+   "plasmid; cell wall"
+  ],
+  "a": 0,
+  "why": "A virus is a nucleic acid surrounded by a protein coat, and the protein coat is called a capsid."
+ },
+ {
+  "u": "c6",
+  "t": "bank",
+  "b": "bact",
+  "q": "What do you call bacteria that recycle matter from waste and the remains of animals?",
+  "a": "decomposers",
+  "why": "Bacteria that recycle matter from waste and remains are decomposers.",
+  "g": "decomp"
+ },
+ {
+  "u": "c6",
+  "t": "mc",
+  "g": "decomp",
+  "q": "Which two groups does the study guide call decomposers?",
+  "c": [
+   "some bacteria and fungi",
+   "viruses and protists",
+   "plants and plankton",
+   "lichens and viruses"
+  ],
+  "a": 0,
+  "why": "Decomposer bacteria recycle matter from waste and remains, and fungi are the main decomposers in the environment."
+ },
+ {
+  "u": "c6",
+  "t": "bank",
+  "b": "bact",
+  "q": "What do bacteria do to nitrogen that enables plants to use it?",
+  "a": "nitrogen fixation",
+  "why": "Nitrogen fixation is what bacteria do to nitrogen so that plants can use it.",
+  "g": "nfix"
+ },
+ {
+  "u": "c6",
+  "t": "mc",
+  "g": "nfix",
+  "q": "Why does nitrogen fixation by bacteria matter?",
+  "c": [
+   "It changes nitrogen so that plants can use it.",
+   "It turns nitrogen into sunlight.",
+   "It removes all the nitrogen from the soil.",
+   "It lets viruses reproduce."
+  ],
+  "a": 0,
+  "why": "Nitrogen fixation enables plants to use nitrogen."
+ },
+ {
+  "u": "c6",
+  "t": "bank",
+  "b": "bact",
+  "q": "What is the process in which one bacterium shares a plasmid with another?",
+  "a": "conjugation",
+  "why": "Conjugation is the process in which one bacterium shares a plasmid with another.",
+  "g": "conj"
+ },
+ {
+  "u": "c6",
+  "t": "bank",
+  "b": "bact",
+  "q": "What is the tough case that encloses a bacterium's DNA and ribosomes?",
+  "a": "endospore",
+  "why": "An endospore is the tough case that encloses a bacterium's DNA and ribosomes. A capsid is the protein coat of a virus.",
+  "g": "endo"
+ },
+ {
+  "u": "c6",
+  "t": "mc",
+  "g": "endo",
+  "q": "Which structure is matched with what it is?",
+  "c": [
+   "endospore: a tough case that encloses a bacterium's DNA and ribosomes",
+   "capsid: a tough case that encloses a bacterium's DNA and ribosomes",
+   "endospore: the protein coat of a virus",
+   "plasmid: the protein coat of a virus"
+  ],
+  "a": 0,
+  "why": "An endospore is a tough case around a bacterium's DNA and ribosomes. A capsid is the protein coat of a virus."
+ },
+ {
+  "u": "c6",
+  "t": "bank",
+  "b": "bact",
+  "q": "What is the way bacteria reproduce to form two identical bacteria?",
+  "a": "binary fission",
+  "why": "Binary fission is how bacteria reproduce to form two identical bacteria.",
+  "g": "bf"
+ },
+ {
+  "u": "c6",
+  "t": "mc",
+  "g": "conj",
+  "q": "Which process forms two identical bacteria, and which process shares a plasmid between two bacteria?",
+  "c": [
+   "binary fission; conjugation",
+   "conjugation; binary fission",
+   "nitrogen fixation; conjugation",
+   "binary fission; nitrogen fixation"
+  ],
+  "a": 0,
+  "why": "Binary fission forms two identical bacteria. In conjugation, one bacterium shares a plasmid with another."
+ },
+ {
+  "u": "c6",
+  "t": "tf",
+  "g": "bf",
+  "q": "In binary fission, one bacterium shares a plasmid with another.",
+  "a": false,
+  "why": "False. Sharing a plasmid is conjugation. Binary fission is how bacteria reproduce to form two identical bacteria."
+ },
+ {
+  "u": "c6",
+  "t": "bank",
+  "b": "bact",
+  "q": "What is a whip-like structure that helps some bacteria move?",
+  "a": "flagellum",
+  "why": "A flagellum is a whip-like structure that helps some bacteria move. Cilia are small and hair-like.",
+  "g": "flag"
+ },
+ {
+  "u": "c6",
+  "t": "bank",
+  "b": "bact",
+  "q": "Bacteria have this in their cell walls and archaea do not. It is the main difference between them. What is it?",
+  "a": "peptidoglycan",
+  "why": "Peptidoglycan is the main difference between bacteria and archaea.",
+  "g": "pept"
+ },
+ {
+  "u": "c6",
+  "t": "mc",
+  "g": "pept",
+  "q": "What is the main difference between bacteria and archaea?",
+  "c": [
+   "Bacteria have peptidoglycan in their cell walls, and archaea do not.",
+   "Bacteria have a nucleus, and archaea do not.",
+   "Archaea have a capsid, and bacteria do not.",
+   "Bacteria are made of many cells, and archaea are made of one."
+  ],
+  "a": 0,
+  "why": "The main difference is peptidoglycan: bacteria have it in their cell walls and archaea do not."
+ },
+ {
+  "u": "c6",
+  "t": "mc",
+  "q": "Which list gives the three shapes of bacteria?",
+  "c": [
+   "spherical, rod, and spiral",
+   "sac, club, and zygote",
+   "spherical, square, and spiral",
+   "rod, club, and star"
+  ],
+  "a": 0,
+  "why": "The three shapes of bacteria are spherical, rod, and spiral. Sac, club, and zygote are the ways to classify fungi."
+ },
+ {
+  "u": "c6",
+  "t": "bank",
+  "b": "bact",
+  "q": "What are the small, circular strands of DNA found in bacteria?",
+  "a": "plasmids",
+  "why": "Plasmids are the small, circular strands of DNA found in bacteria. Plastids belong to plants.",
+  "g": "plasmid"
+ },
+ {
+  "u": "c6",
+  "t": "tf",
+  "g": "plasmid",
+  "q": "Plastids are the small, circular strands of DNA found in bacteria.",
+  "a": false,
+  "why": "False. Those are plasmids. Plastids are the defining characteristic of plants."
+ },
+ {
+  "u": "c6",
+  "t": "multi",
+  "q": "Select every true statement about bacteria.",
+  "c": [
+   "Some bacteria move with a whip-like flagellum.",
+   "Bacteria reproduce by binary fission to form two identical bacteria.",
+   "Decomposer bacteria recycle matter from waste and remains.",
+   "An endospore is a tough case that encloses a bacterium's DNA and ribosomes.",
+   "Bacteria have a capsid instead of a cell wall.",
+   "Bacteria reproduce by sharing a capsid."
+  ],
+  "a": [
+   0,
+   1,
+   2,
+   3
+  ],
+  "why": "A capsid is the protein coat of a virus, not part of a bacterium. The other four are true."
+ },
+ {
+  "u": "c6",
+  "t": "multi",
+  "q": "Select every true statement about viruses.",
+  "c": [
+   "A virus is a nucleic acid surrounded by a protein coat.",
+   "The protein coat of a virus is called a capsid.",
+   "A virus needs a living host cell to reproduce.",
+   "A virus reproduces by binary fission.",
+   "A virus is a kind of bacterium."
+  ],
+  "a": [
+   0,
+   1,
+   2
+  ],
+  "why": "A virus uses other cells to reproduce. Binary fission is how bacteria reproduce, and a virus is not a bacterium."
+ },
+ {
+  "u": "c7",
+  "t": "mc",
+  "g": "dis",
+  "q": "Which list names diseases caused by fungi in humans?",
+  "c": [
+   "ringworm, thrush, and valley fever",
+   "the flu, measles, and chickenpox",
+   "strep throat, tetanus, and cholera",
+   "malaria, scurvy, and rabies"
+  ],
+  "a": 0,
+  "why": "Ringworm, thrush, and valley fever are diseases caused by fungi."
+ },
+ {
+  "u": "c7",
+  "t": "tf",
+  "g": "dis",
+  "q": "Ringworm is a disease caused by a worm.",
+  "a": false,
+  "why": "False. Ringworm is caused by a fungus. So are thrush and valley fever."
+ },
+ {
+  "u": "c7",
+  "t": "mc",
+  "q": "Fungi are beneficial to the environment because they are the main ______.",
+  "c": [
+   "decomposers",
+   "producers",
+   "predators",
+   "parasites"
+  ],
+  "a": 0,
+  "why": "Fungi are the main decomposers."
+ },
+ {
+  "u": "c7",
+  "t": "mc",
+  "q": "What are the ways to classify fungi?",
+  "c": [
+   "sac, club, and zygote",
+   "spherical, rod, and spiral",
+   "cilia, flagellum, and pseudopod",
+   "roots, stems, and leaves"
+  ],
+  "a": 0,
+  "why": "Fungi are classified as sac, club, and zygote fungi. Spherical, rod, and spiral are the shapes of bacteria."
+ },
+ {
+  "u": "c7",
+  "t": "bank",
+  "b": "prot",
+  "q": "What are fungi and algae intertwined together to appear as a single organism?",
+  "a": "lichens",
+  "why": "Lichens are fungi and algae intertwined together to appear as a single organism.",
+  "g": "lichen"
+ },
+ {
+  "u": "c7",
+  "t": "mc",
+  "g": "lichen",
+  "q": "Lichens are ______ and ______ intertwined together to appear as a single organism.",
+  "c": [
+   "fungi; algae",
+   "moss; algae",
+   "bacteria; viruses",
+   "plants; plankton"
+  ],
+  "a": 0,
+  "why": "Lichens are fungi and algae intertwined together to appear as a single organism."
+ },
+ {
+  "u": "c7",
+  "t": "mc",
+  "q": "Most protists reproduce asexually through a process called:",
+  "c": [
+   "mitosis",
+   "meiosis",
+   "fertilization",
+   "nitrogen fixation"
+  ],
+  "a": 0,
+  "why": "Most protists reproduce asexually through mitosis."
+ },
+ {
+  "u": "c7",
+  "t": "bank",
+  "b": "prot",
+  "q": "What are the structures involved in fungal reproduction called?",
+  "a": "spores",
+  "why": "Spores are the structures involved in fungal reproduction. An endospore belongs to a bacterium.",
+  "g": "spores"
+ },
+ {
+  "u": "c7",
+  "t": "bank",
+  "b": "prot",
+  "q": "What are the filaments composed of long cells that make up fungi?",
+  "a": "hyphae",
+  "why": "Hyphae are the filaments composed of long cells that make up fungi.",
+  "g": "hyphae"
+ },
+ {
+  "u": "c7",
+  "t": "mc",
+  "g": "hyphae",
+  "q": "Fungi are made up of filaments called ______, and they reproduce with structures called ______.",
+  "c": [
+   "hyphae; spores",
+   "spores; hyphae",
+   "cilia; seeds",
+   "hyphae; capsids"
+  ],
+  "a": 0,
+  "why": "Hyphae are the filaments that make up fungi. Spores are the structures involved in fungal reproduction."
+ },
+ {
+  "u": "c7",
+  "t": "bank",
+  "b": "prot",
+  "q": "What is a relationship in which two organisms interact frequently, living together?",
+  "a": "symbiosis",
+  "why": "Symbiosis is a relationship in which two organisms interact frequently, living together.",
+  "g": "symb"
+ },
+ {
+  "u": "c7",
+  "t": "mc",
+  "g": "symb",
+  "q": "Fungi and algae living intertwined together as a lichen is an example of:",
+  "c": [
+   "symbiosis",
+   "binary fission",
+   "genetic drift",
+   "nitrogen fixation"
+  ],
+  "a": 0,
+  "why": "Two organisms that interact frequently, living together, are in symbiosis. A lichen is fungi and algae living together."
+ },
+ {
+  "u": "c7",
+  "t": "bank",
+  "b": "prot",
+  "q": "What are organisms that are not an animal, plant, bacterium, or fungus?",
+  "a": "protists",
+  "why": "Protists are organisms that are not an animal, plant, bacterium, or fungus.",
+  "g": "protist"
+ },
+ {
+  "u": "c7",
+  "t": "bank",
+  "b": "prot",
+  "q": "What are small hair-like structures for movement in protists?",
+  "a": "cilia",
+  "why": "Cilia are small hair-like structures for movement. A flagellum is whip-like, and a pseudopod is a bulge of cytoplasm.",
+  "g": "cilia"
+ },
+ {
+  "u": "c7",
+  "t": "bank",
+  "b": "prot",
+  "q": "What do you call a bulge of cytoplasm that some cells use to move?",
+  "a": "pseudopod",
+  "why": "A pseudopod is a bulge of cytoplasm that some cells use to move.",
+  "g": "pseudo"
+ },
+ {
+  "u": "c7",
+  "t": "mc",
+  "g": "cilia",
+  "q": "Which structure is matched with the right description?",
+  "c": [
+   "cilia: small hair-like structures",
+   "pseudopod: a whip-like structure",
+   "flagellum: a bulge of cytoplasm",
+   "hyphae: tiny floating organisms"
+  ],
+  "a": 0,
+  "why": "Cilia are small and hair-like, a flagellum is whip-like, and a pseudopod is a bulge of cytoplasm."
+ },
+ {
+  "u": "c7",
+  "t": "bank",
+  "b": "prot",
+  "q": "What are tiny organisms that float near the ocean's surface?",
+  "a": "plankton",
+  "why": "Plankton are tiny organisms that float near the ocean's surface.",
+  "g": "plank"
+ },
+ {
+  "u": "c7",
+  "t": "tf",
+  "g": "plank",
+  "q": "Plankton are tiny organisms that live buried in the ocean floor.",
+  "a": false,
+  "why": "False. Plankton are tiny organisms that float near the ocean's surface."
+ },
+ {
+  "u": "c7",
+  "t": "multi",
+  "q": "Select every true statement about fungi.",
+  "c": [
+   "Fungi are made up of filaments called hyphae.",
+   "Spores are structures involved in fungal reproduction.",
+   "Fungi are the main decomposers in the environment.",
+   "Fungi can be classified as sac, club, or zygote fungi.",
+   "Fungi make their own food with chlorophyll.",
+   "Fungi move around with cilia."
+  ],
+  "a": [
+   0,
+   1,
+   2,
+   3
+  ],
+  "why": "Fungi do not make food with chlorophyll, and they do not move with cilia. The other four are true."
+ },
+ {
+  "u": "c7",
+  "t": "multi",
+  "q": "Select every true statement about protists.",
+  "c": [
+   "A protist is not an animal, plant, bacterium, or fungus.",
+   "Some protists move with small hair-like cilia.",
+   "Some cells move with a bulge of cytoplasm called a pseudopod.",
+   "Most protists reproduce asexually through mitosis.",
+   "Every protist is a fungus.",
+   "Protists reproduce only by making seeds."
+  ],
+  "a": [
+   0,
+   1,
+   2,
+   3
+  ],
+  "why": "A protist is not a fungus, and protists do not make seeds. The other four are true."
+ },
+ {
+  "u": "c89",
+  "t": "mc",
+  "g": "plastids",
+  "q": "What is the defining characteristic of plants?",
+  "c": [
+   "plastids",
+   "plasmids",
+   "pseudopods",
+   "capsids"
+  ],
+  "a": 0,
+  "why": "Plastids are the defining characteristic of plants. Plasmids are the small, circular strands of DNA found in bacteria."
+ },
+ {
+  "u": "c89",
+  "t": "bank",
+  "b": "plant",
+  "q": "The defining characteristic of plants is ______.",
+  "a": "plastids",
+  "why": "Plastids are the defining characteristic of plants. Plasmids belong to bacteria.",
+  "g": "plastids"
+ },
+ {
+  "u": "c89",
+  "t": "tf",
+  "g": "plastids",
+  "q": "Plasmids are the defining characteristic of plants.",
+  "a": false,
+  "why": "False. Plastids are the defining characteristic of plants. Plasmids are found in bacteria."
+ },
+ {
+  "u": "c89",
+  "t": "mc",
+  "g": "cellulose",
+  "q": "A plant's cell wall is made of ______. A bacterium's cell wall has ______.",
+  "c": [
+   "cellulose; peptidoglycan",
+   "peptidoglycan; cellulose",
+   "cellulose; chlorophyll",
+   "cuticle; cellulose"
+  ],
+  "a": 0,
+  "why": "A plant's cell wall is made of cellulose. Bacteria have peptidoglycan in their cell walls."
+ },
+ {
+  "u": "c89",
+  "t": "bank",
+  "b": "plant",
+  "q": "What is a plant's cell wall made of?",
+  "a": "cellulose",
+  "why": "A plant's cell wall is made of cellulose.",
+  "g": "cellulose"
+ },
+ {
+  "u": "c89",
+  "t": "bank",
+  "b": "plant",
+  "q": "What kind of plant tissue conducts water and other materials?",
+  "a": "vascular tissue",
+  "why": "Vascular tissue conducts water and other materials.",
+  "g": "vasc"
+ },
+ {
+  "u": "c89",
+  "t": "bank",
+  "b": "plant",
+  "q": "What do you call the structure produced by some plants to protect the embryo?",
+  "a": "seed",
+  "why": "A seed is the structure produced by some plants to protect the embryo.",
+  "g": "seed"
+ },
+ {
+  "u": "c89",
+  "t": "bank",
+  "b": "plant",
+  "q": "What part of the plant anchors the plant and absorbs water and dissolved materials?",
+  "a": "roots",
+  "why": "Roots anchor the plant and absorb water and dissolved materials.",
+  "g": "roots"
+ },
+ {
+  "u": "c89",
+  "t": "bank",
+  "b": "plant",
+  "q": "What part of the plant makes food through photosynthesis?",
+  "a": "leaves",
+  "why": "Leaves make food through photosynthesis.",
+  "g": "leaves"
+ },
+ {
+  "u": "c89",
+  "t": "bank",
+  "b": "plant",
+  "q": "What is the waxy coating of plants that helps prevent water loss?",
+  "a": "cuticle",
+  "why": "The cuticle is the waxy coating of plants that helps prevent water loss.",
+  "g": "cuticle"
+ },
+ {
+  "u": "c89",
+  "t": "tf",
+  "g": "cuticle",
+  "q": "The cuticle is the waxy coating of plants that helps the plant lose water faster.",
+  "a": false,
+  "why": "False. The cuticle is the waxy coating that helps prevent water loss."
+ },
+ {
+  "u": "c89",
+  "t": "bank",
+  "b": "plant",
+  "q": "What part of the plant carries substances to and from the roots and leaves?",
+  "a": "stem",
+  "why": "The stem carries substances to and from the roots and leaves.",
+  "g": "stem"
+ },
+ {
+  "u": "c89",
+  "t": "mc",
+  "g": "parts",
+  "q": "Which plant part is matched with its job?",
+  "c": [
+   "roots: anchor the plant and absorb water",
+   "leaves: anchor the plant and absorb water",
+   "stem: makes food through photosynthesis",
+   "roots: make food through photosynthesis"
+  ],
+  "a": 0,
+  "why": "Roots anchor the plant and absorb water. Leaves make food through photosynthesis. The stem carries substances to and from the roots and leaves."
+ },
+ {
+  "u": "c89",
+  "t": "bank",
+  "b": "plant",
+  "q": "What is the male part of the flower, consisting of filaments, that produces pollen?",
+  "a": "stamen",
+  "why": "The stamen is the male part of the flower. It produces pollen.",
+  "g": "stamen"
+ },
+ {
+  "u": "c89",
+  "t": "bank",
+  "b": "plant",
+  "q": "What is the female part of the flower, consisting of the stigma, style, and ovary?",
+  "a": "carpel",
+  "why": "The carpel is the female part of the flower, consisting of the stigma, style, and ovary.",
+  "g": "carpel"
+ },
+ {
+  "u": "c89",
+  "t": "mc",
+  "g": "stamen",
+  "q": "The male part of a flower is the ______, and the female part is the ______.",
+  "c": [
+   "stamen; carpel",
+   "carpel; stamen",
+   "sepal; petal",
+   "stamen; sepal"
+  ],
+  "a": 0,
+  "why": "The stamen is the male part, and the carpel is the female part."
+ },
+ {
+  "u": "c89",
+  "t": "tf",
+  "g": "carpel",
+  "q": "The stamen is the female part of the flower.",
+  "a": false,
+  "why": "False. The stamen is the male part. The carpel is the female part."
+ },
+ {
+  "u": "c89",
+  "t": "mc",
+  "g": "carpel2",
+  "q": "Which three parts make up the carpel?",
+  "c": [
+   "stigma, style, and ovary",
+   "petal, sepal, and stem",
+   "root, stem, and leaf",
+   "filament, pollen, and petal"
+  ],
+  "a": 0,
+  "why": "The carpel is the female part of the flower, consisting of the stigma, style, and ovary."
+ },
+ {
+  "u": "c89",
+  "t": "bank",
+  "b": "plant",
+  "q": "What is often the colorful flower part called?",
+  "a": "petal",
+  "why": "The petal is often the colorful part of the flower.",
+  "g": "petal"
+ },
+ {
+  "u": "c89",
+  "t": "bank",
+  "b": "plant",
+  "q": "What are the leaf-like flower parts positioned outside the petals called?",
+  "a": "sepal",
+  "why": "Sepals are the leaf-like flower parts positioned outside the petals.",
+  "g": "sepal"
+ },
+ {
+  "u": "c89",
+  "t": "mc",
+  "g": "petal",
+  "q": "Which flower part is often colorful, and which is leaf-like and positioned outside the petals?",
+  "c": [
+   "petal; sepal",
+   "sepal; petal",
+   "stamen; carpel",
+   "petal; stamen"
+  ],
+  "a": 0,
+  "why": "The petal is often the colorful part. Sepals are leaf-like and positioned outside the petals."
+ },
+ {
+  "u": "c89",
+  "t": "multi",
+  "q": "Select every true statement about flowers.",
+  "c": [
+   "The stamen is the male part and produces pollen.",
+   "The carpel is the female part.",
+   "The petal is often the colorful part.",
+   "Sepals are leaf-like parts positioned outside the petals.",
+   "The carpel produces pollen.",
+   "The sepal is the female part."
+  ],
+  "a": [
+   0,
+   1,
+   2,
+   3
+  ],
+  "why": "The stamen produces pollen, and the carpel is the female part. The other four are true."
+ },
+ {
+  "u": "c89",
+  "t": "multi",
+  "q": "Select every true statement about plants.",
+  "c": [
+   "Vascular tissue conducts water and other materials.",
+   "The cuticle is a waxy coating that helps prevent water loss.",
+   "A seed protects the embryo.",
+   "The stem carries substances to and from the roots and leaves.",
+   "A plant's cell wall is made of peptidoglycan.",
+   "The roots make food through photosynthesis."
+  ],
+  "a": [
+   0,
+   1,
+   2,
+   3
+  ],
+  "why": "A plant's cell wall is made of cellulose, and the leaves make food through photosynthesis. The other four are true."
+ }
+];
+// Study mode: the study guide questions in order. a = answer, d = wrong choices, tf = true or false item.
+const STUDY = [{"ch":"c1","n":1,"q":"What are the four main parts of the scientific method?","a":"question, test, analysis, conclusion","d":["question, opinion, vote, conclusion","hypothesis, theory, law, fact","observation, opinion, analysis, belief"],"why":"The four main parts are question, test, analysis, conclusion. You ask, you test, you study the results, then you decide what they mean."},{"ch":"c1","n":2,"q":"When writing a hypothesis, which three words should be included?","a":"if, then, because","d":["who, what, where","first, next, last","always, never, maybe"],"why":"A hypothesis uses if, then, because. Example: If a plant gets more sunlight, then it will grow taller, because plants use sunlight to make food."},{"ch":"c1","n":3,"q":"What are cells that do not contain a nucleus called?","a":"prokaryotic","d":["eukaryotic","autotrophs","heterotrophs"],"why":"Prokaryotic cells do not contain a nucleus. Memory trick: pro rhymes with no, so no nucleus."},{"ch":"c1","n":4,"q":"What is God's command to Adam and Eve to fill the earth and have dominion over it called?","a":"Creation Mandate","d":["naturalism","taxonomy","life science"],"why":"That command is the Creation Mandate. A mandate is a command."},{"ch":"c1","n":5,"q":"What is the belief that living things came from completely natural processes?","a":"naturalism","d":["taxonomy","Creation Mandate","life science"],"why":"Naturalism is the belief that living things came from completely natural processes. The clue is inside the word: natural."},{"ch":"c1","n":6,"q":"What is the study of life called?","a":"life science","d":["taxonomy","naturalism","hypothesis"],"why":"The study of life is life science. It is the name of the class."},{"ch":"c1","n":7,"q":"What is the science of sorting organisms into groups called?","a":"taxonomy","d":["life science","naturalism","hypothesis"],"why":"Taxonomy is the science of sorting organisms into groups."},{"ch":"c1","n":8,"q":"What do you call cells that have a nucleus?","a":"eukaryotic","d":["prokaryotic","autotrophs","heterotrophs"],"why":"Eukaryotic cells have a nucleus. Memory trick: eu rhymes with do, so they do have a nucleus."},{"ch":"c1","n":9,"q":"What are organisms called that eat other organisms?","a":"heterotrophs","d":["autotrophs","prokaryotic","eukaryotic"],"why":"Heterotrophs eat other organisms. Hetero means other, so they get food from others."},{"ch":"c1","n":10,"q":"What are organisms called that make their food using energy from the environment?","a":"autotrophs","d":["heterotrophs","prokaryotic","eukaryotic"],"why":"Autotrophs make their own food. Auto means self, like an automatic door that opens by itself."},{"ch":"c1","n":11,"q":"The scientific name of an organism comes from which two levels?","a":"genus and species","d":["kingdom and phylum","class and order","family and genus"],"why":"A scientific name comes from the genus and the species, the last two levels."},{"ch":"c1","n":12,"q":"Observing the same trait in very different creatures is evidence for:","a":"a common Designer","d":["a common ancestor","genetic drift","binary fission"],"why":"The study guide's answer is a common Designer. The same Designer used the same trait in very different creatures."},{"ch":"c1","n":13,"q":"Which level of classification would contain the least number of organisms?","a":"species","d":["kingdom","class","genus"],"why":"Species is the smallest level, so it contains the least number of organisms. Kingdom is the biggest."},{"ch":"c1","n":14,"q":"What are the three main parts of the Bible's Big Story?","a":"Creation, Fall, Redemption","d":["Creation, Flood, Exodus","Law, Prophets, Gospels","Faith, Hope, Love"],"why":"The Bible's Big Story is Creation, Fall, Redemption."},{"ch":"c1","q":"Prokaryotic cells contain a nucleus.","tf":false,"why":"Prokaryotic cells do not contain a nucleus. Eukaryotic cells do."},{"ch":"c1","q":"Autotrophs make their food using energy from the environment.","tf":true,"why":"Autotrophs make their own food. Heterotrophs eat other organisms."},{"ch":"c2","n":15,"q":"What is the structure that contains a cell's DNA?","a":"chromosome","d":["ribosomes","cytoplasm","cell membrane"],"why":"A chromosome is the structure that contains a cell's DNA."},{"ch":"c2","n":16,"q":"In what organelle does ATP energy get made inside the cell?","a":"mitochondria","d":["ribosomes","Golgi apparatus","nucleus"],"why":"ATP energy gets made in the mitochondria. People call it the powerhouse of the cell."},{"ch":"c2","n":17,"q":"What gets broken down during cellular respiration?","a":"glucose","d":["chlorophyll","carbon dioxide","ribosomes"],"why":"Glucose, a sugar, gets broken down during cellular respiration to produce ATP."},{"ch":"c2","n":18,"q":"What green pigment in the plant cell captures sunlight?","a":"chlorophyll","d":["cytoplasm","mitochondria","ribosomes"],"why":"Chlorophyll is the green pigment that captures sunlight."},{"ch":"c2","n":19,"q":"What does it mean to allow some substances to pass through while keeping others out of the cell?","a":"selective permeability","d":["cellular respiration","fermentation","active transport"],"why":"That is selective permeability. The cell is selective, or picky, about what gets through."},{"ch":"c2","n":20,"q":"What cell organelle assembles proteins for the cell?","a":"ribosomes","d":["mitochondria","nucleus","Golgi apparatus"],"why":"Ribosomes assemble proteins. The Golgi apparatus packages them afterward."},{"ch":"c2","n":21,"q":"What is the structure that holds and protects the DNA inside the cell?","a":"nucleus","d":["cell membrane","Golgi apparatus","mitochondria"],"why":"The nucleus holds and protects the DNA inside the cell."},{"ch":"c2","n":22,"q":"What organelle modifies proteins and packages them into small, bubble-like structures for the cell?","a":"Golgi apparatus","d":["ribosomes","mitochondria","nucleus"],"why":"The Golgi apparatus modifies and packages proteins. Think of it as the cell's packing and shipping center."},{"ch":"c2","n":23,"q":"What are the usually membrane-surrounded structures that perform special functions?","a":"organelles","d":["cytoplasm","chlorophyll","cell wall"],"why":"Organelles are the structures inside a cell that each perform a special function. The mitochondria and the nucleus are organelles."},{"ch":"c2","n":24,"q":"What type of transport moves substances through a cell membrane without using the cell's energy?","a":"passive transport","d":["active transport","fermentation","cellular respiration"],"why":"Passive transport uses none of the cell's energy. Passive means not doing any work. Active transport is the kind that uses energy."},{"ch":"c2","n":25,"q":"What is the movement of molecules from an area of higher concentration to an area of lower concentration called?","a":"diffusion","d":["fermentation","cellular respiration","active transport"],"why":"Diffusion: molecules spread out from where there are a lot of them to where there are fewer."},{"ch":"c2","n":26,"q":"What is the process by which yeast convert ADP to ATP by performing glycolysis, then turn the glucose fragments into alcohol and CO2?","a":"fermentation","d":["osmosis","diffusion","selective permeability"],"why":"That is fermentation. The clues are yeast, alcohol, and CO2."},{"ch":"c2","n":27,"q":"What is the diffusion of water through a semipermeable membrane called?","a":"osmosis","d":["fermentation","active transport","cellular respiration"],"why":"Osmosis is the diffusion of water through a semipermeable membrane. The clue is the word water."},{"ch":"c2","n":28,"q":"What is the process in organisms of breaking down molecules to produce ATP?","a":"cellular respiration","d":["osmosis","diffusion","selective permeability"],"why":"Cellular respiration breaks down molecules, like glucose, to produce ATP."},{"ch":"c2","n":29,"q":"What is the gel-like material inside the cell, excluding the nucleus?","a":"cytoplasm","d":["chlorophyll","cell wall","cell membrane"],"why":"The cytoplasm is the gel-like material that fills the cell."},{"ch":"c2","n":30,"q":"What do you call the structure of the cell that regulates what comes in and goes out of the cell?","a":"cell membrane","d":["cell wall","nucleus","cytoplasm"],"why":"The cell membrane regulates what comes in and goes out, like a gate."},{"ch":"c2","q":"Passive transport uses the cell's energy to move substances through the cell membrane.","tf":false,"why":"Passive transport moves substances without using the cell's energy."},{"ch":"c2","q":"Osmosis is the diffusion of water through a semipermeable membrane.","tf":true,"why":"Osmosis is the diffusion of water."},{"ch":"c3","n":31,"q":"What is the joining of gametes to form a diploid cell called?","a":"fertilization","d":["meiosis","DNA replication","translation"],"why":"Fertilization is the joining of gametes (a sperm and an egg) to form a diploid cell."},{"ch":"c3","n":32,"q":"What are the three stages of the cell cycle?","a":"interphase, mitosis, cytokinesis","d":["prophase, metaphase, anaphase","meiosis, fertilization, zygote","mRNA, tRNA, rRNA"],"why":"The three stages are interphase, mitosis, and cytokinesis. Prophase, metaphase, and anaphase are phases inside mitosis."},{"ch":"c3","n":33,"q":"What is the process called that reduces by half the amount of DNA present in each sperm and egg cell?","a":"meiosis","d":["mitosis","fertilization","translation"],"why":"Meiosis reduces the DNA by half for sperm and egg cells. Mitosis is a stage of the cell cycle."},{"ch":"c3","n":34,"q":"What do you call the diploid cell that results from fertilization in sexual reproduction?","a":"zygote","d":["gamete","codon","gene"],"why":"The zygote is the diploid cell that results from fertilization. A gamete is a sperm or an egg before they join."},{"ch":"c3","n":35,"q":"What type of reproduction is it when a sperm unites with an egg to form a zygote?","a":"sexual reproduction","d":["asexual reproduction","DNA replication","translation"],"why":"A sperm uniting with an egg to form a zygote is sexual reproduction."},{"ch":"c3","n":36,"q":"What type of reproduction does not involve gametes?","a":"asexual reproduction","d":["sexual reproduction","fertilization","meiosis"],"why":"Asexual reproduction does not involve gametes. The a at the front means without."},{"ch":"c3","n":37,"q":"What is the DNA copying process called?","a":"DNA replication","d":["translation","meiosis","fertilization"],"why":"DNA replication is the DNA copying process. A replica is a copy."},{"ch":"c3","n":38,"q":"What do you call a feature of engineered systems in which removing one part of the system causes the whole system to cease to function?","a":"irreducible complexity","d":["DNA replication","asexual reproduction","translation"],"why":"That is irreducible complexity. The system cannot be reduced by even one part and still work."},{"ch":"c3","n":39,"q":"What is a set of three nucleotides in a strand of mRNA that codes for one of the amino acids called?","a":"codon","d":["anticodon","gene","gamete"],"why":"A codon is a set of three nucleotides in mRNA. An anticodon is on tRNA."},{"ch":"c3","n":40,"q":"What is the process of converting the DNA code into a protein called?","a":"translation","d":["transcription","DNA replication","meiosis"],"why":"Translation converts the code into a protein. Transcription makes an RNA copy of a gene, and DNA replication copies the DNA."},{"ch":"c3","n":41,"q":"What do you call a section of a DNA molecule that codes for a unique protein?","a":"gene","d":["codon","zygote","gamete"],"why":"A gene is a section of a DNA molecule that codes for a unique protein. A codon is only three nucleotides."},{"ch":"c3","n":42,"q":"What are the three types of RNA that help in protein synthesis?","a":"mRNA, tRNA, and rRNA","d":["mRNA, tRNA, and DNA","codon, anticodon, and gene","adenine, thymine, and uracil"],"why":"The three types of RNA are mRNA, tRNA, and rRNA."},{"ch":"c3","q":"Meiosis reduces by half the amount of DNA present in each sperm and egg cell.","tf":true,"why":"Meiosis is the process that cuts the DNA in half for sperm and egg cells."},{"ch":"c3","q":"Asexual reproduction involves gametes.","tf":false,"why":"Asexual reproduction does not involve gametes."},{"ch":"c4","n":43,"q":"Which of the following is NOT an environmental factor that affects polygenic inheritance in plants or humans?","a":"genetics (genes passed down from parents)","d":["nutrition","sunlight","temperature"],"why":"Genetics is passed down from the parents in the genes, so it is not an environmental factor."},{"ch":"c4","n":44,"q":"What is an inherited trait that helps an animal survive to reproduce?","a":"adaptation","d":["genetic drift","heredity","codominance"],"why":"An adaptation is an inherited trait that helps an animal survive to reproduce."},{"ch":"c4","n":45,"q":"What is the process through which organisms with certain adaptations survive to pass on their traits to a greater number of offspring than other organisms?","a":"natural selection","d":["genetic drift","heredity","incomplete dominance"],"why":"That is natural selection. Genetic drift is the random one."},{"ch":"c4","n":46,"q":"What is a natural process in which the ratio of alleles in a population changes randomly over time?","a":"genetic drift","d":["natural selection","heredity","codominance"],"why":"That is genetic drift. The clue is the word randomly: the alleles just drift."},{"ch":"c4","n":47,"q":"Which list gives three examples of polygenic inheritance?","a":"height, skin color, and intelligence","d":["mitosis, meiosis, and fertilization","roots, stems, and leaves","codominance, genetic drift, and adaptation"],"why":"Height, skin color, and intelligence are the three examples of polygenic inheritance."},{"ch":"c4","n":48,"q":"What is a pattern of inheritance in a hybrid in which both traits are present but not blended?","a":"codominance","d":["incomplete dominance","genetic drift","natural selection"],"why":"In codominance, both traits show and they are not blended. Co means together, like co-captains who both lead."},{"ch":"c4","n":49,"q":"A snapdragon flower follows incomplete dominance. If a purebred white flower (CwCw) is crossed with a purebred red flower (CrCr), what color are the offspring?","a":"pink","d":["red","white","red with white spots"],"why":"Incomplete dominance blends the traits. Red blended with white makes pink."},{"ch":"c4","n":50,"q":"What is a pattern of inheritance in a hybrid in which traits are blended together?","a":"incomplete dominance","d":["codominance","genetic drift","heredity"],"why":"Incomplete dominance blends the traits together, like red and white making pink."},{"ch":"c4","n":51,"q":"What is the study of how traits are passed from one generation to the next called?","a":"heredity","d":["adaptation","natural selection","genetic drift"],"why":"Your notes define heredity as the study of how traits are passed from one generation to the next."},{"ch":"c4","n":52,"q":"What is the trait of a specific character that appears in a hybrid organism called?","a":"dominant trait","d":["recessive allele","adaptation","genetic drift"],"why":"The dominant trait is the one that appears in a hybrid. The recessive allele is the one that is hidden."},{"ch":"c4","n":53,"q":"What is a genetic factor that is hidden by the presence of a dominant trait in a hybrid organism?","a":"recessive allele","d":["dominant trait","adaptation","codominance"],"why":"A recessive allele is hidden when a dominant trait is present."},{"ch":"c4","n":54,"q":"In a Punnett square, a capital letter stands for a ______ allele.","a":"dominant","d":["recessive","hybrid","purebred"],"why":"A capital letter stands for a dominant allele. A lowercase letter stands for a recessive allele."},{"ch":"c4","q":"In codominance, both traits are present in a hybrid but not blended.","tf":true,"why":"Both traits show in codominance. Blending is incomplete dominance."},{"ch":"c6","n":55,"q":"What does a virus need to reproduce?","a":"a living host cell","d":["sunlight and water","its own ribosomes","a flagellum"],"why":"A virus needs a living host cell. It cannot reproduce on its own."},{"ch":"c6","n":56,"q":"What is the protein coat of a virus called?","a":"capsid","d":["endospore","plasmids","flagellum"],"why":"The capsid is the protein coat of a virus."},{"ch":"c6","n":57,"q":"What do you call a nucleic acid surrounded by a protein coat that uses other cells to reproduce?","a":"virus","d":["endospore","decomposers","plasmids"],"why":"A nucleic acid surrounded by a protein coat that uses other cells to reproduce is a virus."},{"ch":"c6","n":58,"q":"What do you call bacteria that recycle matter from waste and the remains of animals?","a":"decomposers","d":["virus","archaea","plasmids"],"why":"Decomposers break down, or decompose, waste and remains and recycle the matter."},{"ch":"c6","n":59,"q":"What do bacteria do to nitrogen that enables plants to use it?","a":"nitrogen fixation","d":["binary fission","conjugation","endospore"],"why":"Nitrogen fixation: bacteria fix the nitrogen so that plants can use it."},{"ch":"c6","n":60,"q":"What is the process in which one bacterium shares a plasmid with another?","a":"conjugation","d":["binary fission","nitrogen fixation","capsid"],"why":"Conjugation is the process in which one bacterium shares a plasmid with another."},{"ch":"c6","n":61,"q":"What is the tough case that encloses a bacterium's DNA and ribosomes?","a":"endospore","d":["capsid","flagellum","plasmids"],"why":"An endospore is the tough case around a bacterium's DNA and ribosomes. A capsid belongs to a virus."},{"ch":"c6","n":62,"q":"What is the way bacteria reproduce to form two identical bacteria?","a":"binary fission","d":["conjugation","nitrogen fixation","endospore"],"why":"Binary fission: one bacterium splits into two identical bacteria. Binary means two."},{"ch":"c6","n":63,"q":"What is a whip-like structure that helps some bacteria move?","a":"flagellum","d":["capsid","endospore","plasmids"],"why":"A flagellum is a whip-like structure that helps some bacteria move."},{"ch":"c6","n":64,"q":"What is the main difference between bacteria and archaea?","a":"Bacteria have peptidoglycan in their cell walls, and archaea do not.","d":["Bacteria have a nucleus, and archaea do not.","Bacteria are living, and archaea are viruses.","Bacteria are made of many cells, and archaea are made of one."],"why":"The main difference is peptidoglycan. Bacteria have it in their cell walls and archaea do not."},{"ch":"c6","n":65,"q":"What are the three shapes of bacteria?","a":"spherical, rod, and spiral","d":["sac, club, and zygote","square, flat, and star","root, stem, and leaf"],"why":"The three shapes are spherical, rod, and spiral. Sac, club, and zygote are the kinds of fungi."},{"ch":"c6","n":66,"q":"What are the small, circular strands of DNA found in bacteria?","a":"plasmids","d":["plastids","capsid","endospore"],"why":"Plasmids are the small, circular strands of DNA found in bacteria. Plastids, with a T, belong to plants."},{"ch":"c6","q":"A virus can reproduce on its own, without a host cell.","tf":false,"why":"A virus needs a living host cell to reproduce."},{"ch":"c7","n":67,"q":"Which list names diseases caused by fungi in humans?","a":"ringworm, thrush, and valley fever","d":["the flu, measles, and chickenpox","strep throat, tetanus, and cholera","malaria, scurvy, and rabies"],"why":"Ringworm, thrush, and valley fever are caused by fungi. Ringworm is a fungus, not a worm."},{"ch":"c7","n":68,"q":"Fungi are beneficial to the environment because they are the main ______.","a":"decomposers","d":["producers","predators","parasites"],"why":"Fungi are the main decomposers. They break down dead things and recycle the matter."},{"ch":"c7","n":69,"q":"What are the ways to classify fungi?","a":"sac, club, and zygote","d":["spherical, rod, and spiral","red, pink, and white","root, stem, and leaf"],"why":"Fungi are classified as sac, club, and zygote fungi. Spherical, rod, and spiral are the shapes of bacteria."},{"ch":"c7","n":70,"q":"What are fungi and algae intertwined together to appear as a single organism?","a":"lichens","d":["plankton","hyphae","spores"],"why":"Lichens are fungi and algae intertwined together to appear as a single organism."},{"ch":"c7","n":71,"q":"Most protists reproduce asexually through a process called:","a":"mitosis","d":["meiosis","fertilization","nitrogen fixation"],"why":"Most protists reproduce asexually through mitosis."},{"ch":"c7","n":72,"q":"What are the structures involved in fungal reproduction called?","a":"spores","d":["hyphae","cilia","plankton"],"why":"Fungi reproduce with spores. Hyphae are the filaments that make up the fungus."},{"ch":"c7","n":73,"q":"What are the filaments composed of long cells that make up fungi?","a":"hyphae","d":["spores","cilia","lichens"],"why":"Hyphae are the filaments that make up fungi. Spores are for reproduction."},{"ch":"c7","n":74,"q":"What is a relationship in which two organisms interact frequently, living together?","a":"symbiosis","d":["plankton","pseudopod","spores"],"why":"Symbiosis is a relationship in which two organisms live together."},{"ch":"c7","n":75,"q":"What are organisms that are not an animal, plant, bacterium, or fungus?","a":"protists","d":["yeast","mold","hyphae"],"why":"Protists are the leftover group: not an animal, plant, bacterium, or fungus."},{"ch":"c7","n":76,"q":"What are small hair-like structures for movement in protists?","a":"cilia","d":["pseudopod","hyphae","spores"],"why":"Cilia are small hair-like structures used for movement."},{"ch":"c7","n":77,"q":"What do you call a bulge of cytoplasm that some cells use to move?","a":"pseudopod","d":["cilia","hyphae","spores"],"why":"A pseudopod is a bulge of cytoplasm that some cells use to move. The word means false foot."},{"ch":"c7","n":78,"q":"What are tiny organisms that float near the ocean's surface?","a":"plankton","d":["lichens","hyphae","spores"],"why":"Plankton are tiny organisms that float near the ocean's surface."},{"ch":"c7","q":"Lichens are fungi and algae intertwined together to appear as a single organism.","tf":true,"why":"That is exactly what lichens are."},{"ch":"c89","n":79,"q":"What is the defining characteristic of plants?","a":"plastids","d":["plasmids","pseudopods","capsids"],"why":"Plastids are the defining characteristic of plants. Plasmids, with an M, are DNA in bacteria."},{"ch":"c89","n":80,"q":"What is a plant's cell wall made of?","a":"cellulose","d":["peptidoglycan","chlorophyll","cytoplasm"],"why":"A plant's cell wall is made of cellulose. Peptidoglycan is in the cell walls of bacteria."},{"ch":"c89","n":81,"q":"What kind of plant tissue conducts water and other materials?","a":"vascular tissue","d":["cuticle","petal","seed"],"why":"Vascular tissue conducts water and other materials through the plant, like pipes."},{"ch":"c89","n":82,"q":"What do you call the structure produced by some plants to protect the embryo?","a":"seed","d":["petal","sepal","cuticle"],"why":"A seed protects the embryo, the baby plant."},{"ch":"c89","n":83,"q":"What part of the plant anchors the plant and absorbs water and dissolved materials?","a":"roots","d":["leaves","stem","petal"],"why":"Roots anchor the plant in the ground and absorb water and dissolved materials."},{"ch":"c89","n":84,"q":"What part of the plant makes food through photosynthesis?","a":"leaves","d":["roots","seed","bark"],"why":"Leaves make food through photosynthesis."},{"ch":"c89","n":85,"q":"What is the waxy coating of plants that helps prevent water loss?","a":"cuticle","d":["petal","sepal","vascular tissue"],"why":"The cuticle is the waxy coating that helps prevent water loss."},{"ch":"c89","n":86,"q":"What part of the plant carries substances to and from the roots and leaves?","a":"stem","d":["petal","seed","cuticle"],"why":"The stem carries substances between the roots and the leaves."},{"ch":"c89","n":87,"q":"What is the male part of the flower, consisting of filaments, that produces pollen?","a":"stamen","d":["carpel","sepal","petal"],"why":"The stamen is the male part of the flower. Memory trick: stamen has the word men in it."},{"ch":"c89","n":88,"q":"What is the female part of the flower, consisting of the stigma, style, and ovary?","a":"carpel","d":["stamen","sepal","petal"],"why":"The carpel is the female part of the flower: the stigma, style, and ovary."},{"ch":"c89","n":89,"q":"What is often the colorful flower part called?","a":"petal","d":["sepal","stamen","carpel"],"why":"The petal is often the colorful part of the flower."},{"ch":"c89","n":90,"q":"What are the leaf-like flower parts positioned outside the petals called?","a":"sepal","d":["petal","stamen","carpel"],"why":"Sepals are the leaf-like parts positioned outside the petals."},{"ch":"c89","q":"The stamen is the female part of the flower.","tf":false,"why":"The stamen is the male part. The carpel is the female part."}];
+
+const LET = "ABCDEF";
+const app = document.getElementById("app");
+const foot = document.getElementById("foot");
+const nextBtn = document.getElementById("next");
+const countEl = document.getElementById("count");
+const quitBtn = document.getElementById("quit");
+let S = null; // state
+let lastName = "Max";
+
+function shuffle(arr, rng) { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rng() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+function mulberry(seed) { return function() { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+function sectionCount(k) { return Q.filter(q => q.u === k).length; }
+
+// A mixed run: each section gives its quota, and a topic group can only appear up to its cap.
+function pickMixed(rng) {
+  const out = [];
+  SECTIONS.forEach(sec => {
+    const pool = shuffle(Q.map((_, i) => i).filter(i => Q[i].u === sec.k), rng);
+    const used = {}; const taken = [];
+    for (const i of pool) {
+      if (taken.length >= sec.quota) break;
+      const g = Q[i].g;
+      if (g) { const cap = CAPS[g] || 1; if ((used[g] || 0) >= cap) continue; used[g] = (used[g] || 0) + 1; }
+      taken.push(i);
+    }
+    for (const i of pool) { if (taken.length >= sec.quota) break; if (!taken.includes(i)) taken.push(i); }
+    out.push(...taken);
+  });
+  return shuffle(out, rng);
+}
+
+function freshState(name, mode, seedIn) {
+  const seed = seedIn || (Date.now() % 2147483647) || 1;
+  const rng = mulberry(seed);
+  let order;
+  if (mode === "all") order = shuffle(Q.map((_, i) => i), rng);
+  else if (SECTIONS.some(s => s.k === mode)) order = shuffle(Q.map((_, i) => i).filter(i => Q[i].u === mode), rng);
+  else { mode = "mix"; order = pickMixed(rng); }
+  // per-question choice order (index lists into Q[i].c)
+  const perm = Q.map((q) => q.c ? shuffle(q.c.map((_, k) => k), rng) : null);
+  return { v: QV, name: name || "Max", mode, seed, order, perm, i: 0, ans: {}, phase: "quiz" };
+}
+
+function esc(s) { return String(s).replace(/[&<>"]/g, m => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m])); }
+
+/* ---------- keep a run in this browser so a reload or a closed tab does not lose it ---------- */
+const LS_KEY = "lca-life-science-fall-final-run";
+function saveState() {
+  try {
+    if (S && (S.phase === "quiz" || S.phase === "study")) localStorage.setItem(LS_KEY, JSON.stringify(S));
+    else localStorage.removeItem(LS_KEY);
+  } catch (e) {}
+}
+function loadState() { try { const t = localStorage.getItem(LS_KEY); return t ? JSON.parse(t) : null; } catch (e) { return null; } }
+
+/* ---------- start screen: study mode first, test mode second ---------- */
+function renderStart() {
+  foot.hidden = true;
+  saveState();
+  const mixN = SECTIONS.reduce((n, s) => n + s.quota, 0);
+  const studyCount = k => STUDY.filter(x => x.ch === k).length;
+  app.innerHTML = `<div class="card">
+    <label class="field first" for="name">Your name</label>
+    <input type="text" id="name" value="${esc(lastName)}" autocomplete="off">
+    <h3>Study mode</h3>
+    <p>All 90 study guide questions in order, plus 10 true or false, with four choices each. Tap an answer and you see right away if you got it, what the right answer is, and why. Anything you miss comes back at the end until you get it.</p>
+    <div class="row"><button class="btn" id="study" type="button" data-study="all">Start studying (${STUDY.length})</button></div>
+    <div class="drill">
+      <div class="eyebrow">Or study one chapter</div>
+      <div class="row">${SECTIONS.map(s => `<button class="btn ghost sm" type="button" data-study="${s.k}">${esc(s.name)} (${studyCount(s.k)})</button>`).join("")}</div>
+    </div>
+    <h3 class="gap">Test mode</h3>
+    <p>A ${mixN}-question test drawn from ${Q.length} harder questions: two-part questions, select-all questions, Punnett squares, and word banks packed with look-alike terms. No answers until the end. An A gets fireworks. Anything less gets the other thing.</p>
+    <div class="row"><button class="btn ghost" id="start" type="button" data-mode="mix">Start the ${mixN}-question test</button></div>
+    <div class="drill">
+      <div class="eyebrow">Or test one chapter</div>
+      <div class="row">${SECTIONS.map(s => `<button class="btn ghost sm" type="button" data-mode="${s.k}">${esc(s.name)} (${sectionCount(s.k)})</button>`).join("")}<button class="btn ghost sm" type="button" data-mode="all">Everything (${Q.length})</button></div>
+    </div>
+  </div>`;
+  const who = () => (lastName = document.getElementById("name").value.trim() || "Max");
+  app.querySelectorAll("button[data-mode]").forEach(b => b.addEventListener("click", () => { primeAudio(); S = freshState(who(), b.dataset.mode); renderQ(); }));
+  app.querySelectorAll("button[data-study]").forEach(b => b.addEventListener("click", () => { primeAudio(); S = freshStudy(who(), b.dataset.study); renderStudy(); window.scrollTo({ top: 0 }); }));
+}
+
+/* ---------- study mode: the answer shows the moment a choice is tapped ---------- */
+function freshStudy(name, ch, list) {
+  const base = list || STUDY.map((_, i) => i).filter(i => ch === "all" || STUDY[i].ch === ch);
+  return { v: QV, phase: "study", name: name || "Max", ch, all: base.slice(), queue: base.slice(), pos: 0, round: 1, first: {}, again: [], cur: null, seed: (Date.now() % 2147483647) || 1 };
+}
+function studyAnswer(item) { return item.tf !== undefined ? (item.tf ? "True" : "False") : item.a; }
+
+function renderStudy() {
+  const idx = S.queue[S.pos];
+  const item = STUDY[idx];
+  if (!S.cur || S.cur.idx !== idx || S.cur.round !== S.round) {
+    const rng = mulberry(S.seed + idx * 7919 + S.round * 104729);
+    S.cur = { idx, round: S.round, opts: item.tf !== undefined ? ["True", "False"] : shuffle([item.a].concat(item.d), rng), picked: null };
+  }
+  const cur = S.cur;
+  const n = S.queue.length;
+  const done = cur.picked !== null;
+  const right = studyAnswer(item);
+  const ok = done && cur.picked === right;
+  foot.hidden = false;
+  resetQuit();
+  countEl.textContent = (S.round > 1 ? `Round ${S.round}, question ` : "Question ") + `${S.pos + 1} of ${n}`;
+  const sec = SECTIONS.find(s => s.k === item.ch);
+  const tag = (S.round > 1 ? "Second chance. " : "") + (item.n ? `Study guide question ${item.n}` : "True or false");
+  const body = `<div class="choices">` + cur.opts.map((o, pos) => {
+    let cls = "choice", mark = LET[pos];
+    if (done) {
+      if (o === right) { cls += " right"; mark = "&#10003;"; }
+      else if (o === cur.picked) { cls += " wrong"; mark = "&#10007;"; }
+      else cls += " dim";
+    }
+    return `<button type="button" class="${cls}" data-o="${pos}"${done ? " disabled" : ""}><span class="k">${mark}</span><span>${esc(o)}</span></button>`;
+  }).join("") + `</div>`;
+  const fb = !done ? "" : `<div class="fb ${ok ? "ok" : "no"}" id="fb" role="status">
+      <div class="t">${ok ? "Correct!" : "Not quite."}</div>
+      ${ok ? "" : `<div class="ans">The answer is: ${esc(right)}</div>`}
+      <div class="why">${esc(item.why)}</div></div>`;
+  app.innerHTML = `<div class="progress"><div class="bar"><i style="width:${Math.round(100 * S.pos / n)}%"></i></div><span>${Math.round(100 * S.pos / n)}%</span></div>
+    <div class="card"><div class="qtype">${esc(sec ? sec.long : "")}</div><div class="qsub">${esc(tag)}</div><div class="stem">${esc(item.q)}</div>${body}${fb}</div>`;
+  if (!done) app.querySelectorAll(".choice").forEach(b => b.addEventListener("click", () => pickStudy(Number(b.dataset.o))));
+  nextBtn.disabled = !done;
+  nextBtn.textContent = S.pos === n - 1 ? (S.again.length ? "Redo misses" : "Finish") : "Next";
+  saveState();
+}
+
+function pickStudy(pos) {
+  const cur = S.cur;
+  if (!cur || cur.picked !== null) return;
+  const item = STUDY[cur.idx];
+  cur.picked = cur.opts[pos];
+  const ok = cur.picked === studyAnswer(item);
+  if (S.round === 1) S.first[cur.idx] = ok;
+  if (!ok) S.again.push(cur.idx);
+  blip(ok);
+  const y = window.scrollY;
+  renderStudy();
+  window.scrollTo({ top: y });
+  const fb = document.getElementById("fb");
+  if (fb && fb.scrollIntoView) fb.scrollIntoView({ block: "nearest", behavior: "smooth" });
+}
+
+function nextStudy() {
+  if (!S.cur || S.cur.picked === null) return;
+  if (S.pos < S.queue.length - 1) { S.pos++; S.cur = null; renderStudy(); window.scrollTo({ top: 0 }); return; }
+  if (S.again.length) { renderRound(); return; }
+  S.phase = "studydone";
+  renderStudyResults();
+}
+
+function renderRound() {
+  foot.hidden = true;
+  const n = S.again.length;
+  app.innerHTML = `<div class="card">
+    <div class="eyebrow">Round ${S.round + 1}</div>
+    <p class="lead">You missed ${n} ${n === 1 ? "question" : "questions"}. ${n === 1 ? "Here it comes" : "Here they come"} again.</p>
+    <p>Get ${n === 1 ? "it" : "them all"} right to finish. The choices will be in a new order, so read each one.</p>
+    <div class="row"><button class="btn" id="go" type="button">Keep going</button></div>
+  </div>`;
+  document.getElementById("go").addEventListener("click", () => {
+    S.queue = S.again; S.again = []; S.pos = 0; S.round++; S.cur = null;
+    renderStudy(); window.scrollTo({ top: 0 });
+  });
+  window.scrollTo({ top: 0 });
+}
+
+function renderStudyResults() {
+  foot.hidden = true;
+  saveState();
+  const all = S.all, n = all.length;
+  const right = all.filter(i => S.first[i]).length;
+  const pct = Math.round(100 * right / n);
+  const g = grade(pct);
+  const isA = g === "A";
+  const name = esc(S.name || "Max");
+  const misses = all.filter(i => !S.first[i]);
+  const verdict = isA
+    ? `${name}, that is an A on the first try. ${right} out of ${n}. Fireworks earned.`
+    : `${name}, first try: ${right} out of ${n}. That is ${g === "F" ? "an" : "a"} ${g}. Womp womp. You fixed every miss before you finished, so run it again and beat that score.`;
+  const bySec = SECTIONS.map(sec => { const ids = all.filter(i => STUDY[i].ch === sec.k); return { sec, t: ids.length, r: ids.filter(i => S.first[i]).length }; }).filter(x => x.t > 0);
+  const secHtml = bySec.length > 1
+    ? `<h3>First try, by chapter</h3><div class="sect">` + bySec.map(x =>
+        `<div class="srow"><span>${esc(x.sec.long)}</span><span class="sv${x.r === x.t ? " ok" : (x.r / x.t < 0.9 ? " low" : "")}">${x.r} of ${x.t}</span></div>`).join("") + `</div>`
+    : "";
+  app.innerHTML = `<div class="card${isA ? "" : " shake"}">
+    <div class="eyebrow">Study results</div>
+    <div class="score"><div class="big">${pct}%</div><div><div class="grade">Grade: ${g}</div><div>${right} of ${n} right on the first try</div></div></div>
+    <p class="verdict">${verdict}</p>
+    ${secHtml}
+    ${misses.length ? `<h3>Missed on the first try</h3>` + misses.map(i => { const it = STUDY[i]; return `<div class="miss">
+        <div class="q">${it.n ? it.n + ". " : ""}${esc(it.q)}</div>
+        <div class="ans">Correct: ${esc(studyAnswer(it))}</div>
+        <div class="why">${esc(it.why)}</div></div>`; }).join("") : `<p>Nothing missed. Perfect run.</p>`}
+    <div class="row">${misses.length ? `<button class="btn" id="redo" type="button">Study the ones I missed</button>` : ""}<button class="btn${misses.length ? " ghost" : ""}" id="again" type="button">Study it all again</button><button class="btn ghost" id="home" type="button">Back to start</button><button class="btn ghost" id="replay" type="button">Play that sound again</button></div>
+  </div>`;
+  const who = S.name, ch = S.ch, base = S.all.slice(), missed = misses.slice();
+  const redo = document.getElementById("redo");
+  if (redo) redo.addEventListener("click", () => { stopFx(); S = freshStudy(who, ch, missed); renderStudy(); window.scrollTo({ top: 0 }); });
+  document.getElementById("again").addEventListener("click", () => { stopFx(); S = freshStudy(who, ch, base); renderStudy(); window.scrollTo({ top: 0 }); });
+  document.getElementById("home").addEventListener("click", () => { stopFx(); S = null; renderStart(); window.scrollTo({ top: 0 }); });
+  document.getElementById("replay").addEventListener("click", () => isA ? celebrate(who) : wompWomp());
+  window.scrollTo({ top: 0 });
+  isA ? celebrate(who) : wompWomp();
+}
+
+// a short rising chime for a right answer, a low note for a miss
+function blip(ok) {
+  try {
+    if (!AC) primeAudio();
+    if (!AC) return;
+    if (AC.state === "suspended") AC.resume();
+    let t = AC.currentTime + 0.01;
+    (ok ? [[660, 0.09], [880, 0.16]] : [[196, 0.24]]).forEach(([f, d]) => {
+      const o = AC.createOscillator(); o.type = ok ? "sine" : "triangle"; o.frequency.setValueAtTime(f, t);
+      const g = AC.createGain(); g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.22, t + 0.015); g.gain.exponentialRampToValueAtTime(0.0001, t + d);
+      o.connect(g).connect(AC.destination); o.start(t); o.stop(t + d + 0.02);
+      t += d;
+    });
+  } catch (e) {}
+}
+
+function validStudy(d) {
+  const okIdx = a => Array.isArray(a) && a.every(i => Number.isInteger(i) && i >= 0 && i < STUDY.length);
+  return !!d && d.v === QV && d.phase === "study" && okIdx(d.queue) && d.queue.length > 0 && okIdx(d.all) && d.all.length > 0 && okIdx(d.again) &&
+    Number.isInteger(d.pos) && d.pos >= 0 && d.pos < d.queue.length && Number.isInteger(d.round) && d.round >= 1 && !!d.first && typeof d.first === "object";
+}
+
+
+function renderQ() {
+  const qi = S.order[S.i];
+  const q = Q[qi];
+  const n = S.order.length;
+  foot.hidden = false;
+  resetQuit();
+  countEl.textContent = `Question ${S.i + 1} of ${n}`;
+  nextBtn.textContent = S.i === n - 1 ? "Finish" : "Next";
+  const label = { mc: "Multiple choice", tf: "True or false", bank: "Word bank", multi: "Select all that apply" }[q.t];
+  let body = "";
+  const picked = S.ans[qi];
+  if (q.t === "mc") {
+    body += `<div class="choices">` + S.perm[qi].map((k, pos) =>
+      `<button type="button" class="choice${picked === k ? " on" : ""}" data-k="${k}"><span class="k">${LET[pos]}</span><span>${esc(q.c[k])}</span></button>`).join("") + `</div>`;
+  } else if (q.t === "tf") {
+    body += `<div class="choices">` + [["True", true], ["False", false]].map(([t, v], pos) =>
+      `<button type="button" class="choice${picked === v ? " on" : ""}" data-v="${v}"><span class="k">${LET[pos]}</span><span>${t}</span></button>`).join("") + `</div>`;
+  } else if (q.t === "bank") {
+    body += `<div class="bank">` + (BANKS[q.b] || []).map(w =>
+      `<button type="button" class="chip${picked === w ? " on" : ""}" data-w="${esc(w)}">${esc(w)}</button>`).join("") + `</div><div class="hint">Tap the one that fits. Some choices in this bank are never the answer.</div>`;
+  } else if (q.t === "multi") {
+    const set = new Set(picked || []);
+    body += `<div class="choices">` + S.perm[qi].map((k) =>
+      `<button type="button" class="choice${set.has(k) ? " on" : ""}" data-k="${k}"><span class="k">${set.has(k) ? "&#10003;" : ""}</span><span>${esc(q.c[k])}</span></button>`).join("") + `</div><div class="hint">You only get the point if you pick every true statement and nothing false.</div>`;
+  }
+  app.innerHTML = `<div class="progress"><div class="bar"><i style="width:${Math.round(100 * S.i / n)}%"></i></div><span>${Math.round(100 * S.i / n)}%</span></div>
+    <div class="card"><div class="qtype">${label}</div><div class="stem">${esc(q.q)}</div>${body}</div>`;
+  app.querySelectorAll(".choice, .chip").forEach(b => b.addEventListener("click", () => pick(q, qi, b)));
+  updateNext();
+  saveState();
+  window.scrollTo({ top: 0 });
+}
+
+function pick(q, qi, b) {
+  if (q.t === "mc") S.ans[qi] = Number(b.dataset.k);
+  else if (q.t === "tf") S.ans[qi] = b.dataset.v === "true";
+  else if (q.t === "bank") S.ans[qi] = b.dataset.w;
+  else if (q.t === "multi") {
+    const set = new Set(S.ans[qi] || []);
+    const k = Number(b.dataset.k);
+    set.has(k) ? set.delete(k) : set.add(k);
+    S.ans[qi] = [...set].sort((x, y) => x - y);
+  }
+  const y = window.scrollY;
+  renderQ();
+  window.scrollTo({ top: y });
+}
+
+function answered(qi) { const a = S.ans[qi]; return Array.isArray(a) ? a.length > 0 : a !== undefined; }
+function updateNext() { nextBtn.disabled = !answered(S.order[S.i]); }
+
+function isRight(q, a) {
+  if (a === undefined) return false;
+  if (q.t === "mc" || q.t === "tf" || q.t === "bank") return a === q.a;
+  if (q.t === "multi") return Array.isArray(a) && a.length === q.a.length && q.a.every(k => a.includes(k));
+  return false;
+}
+
+function showAnswer(q, a) {
+  if (a === undefined) return "no answer";
+  if (q.t === "mc") return q.c[a];
+  if (q.t === "tf") return a ? "True" : "False";
+  if (q.t === "bank") return a;
+  if (q.t === "multi") return a.map(k => q.c[k].replace(/\.$/, "")).join("; ");
+  return "";
+}
+function rightAnswer(q) {
+  if (q.t === "mc") return q.c[q.a];
+  if (q.t === "tf") return q.a ? "True" : "False";
+  if (q.t === "bank") return q.a;
+  if (q.t === "multi") return q.a.map(k => q.c[k].replace(/\.$/, "")).join("; ");
+  return "";
+}
+
+nextBtn.addEventListener("click", () => {
+  if (S && S.phase === "study") { nextStudy(); return; }
+  if (!S || S.phase !== "quiz" || !answered(S.order[S.i])) return;
+  if (S.i < S.order.length - 1) { S.i++; renderQ(); }
+  else { S.phase = "done"; renderResults(); }
+});
+
+// Quit needs two taps so a stray tap does not throw away a run.
+let quitTimer = null;
+function resetQuit() { if (quitTimer) clearTimeout(quitTimer); quitTimer = null; quitBtn.textContent = "Quit"; quitBtn.dataset.armed = ""; }
+quitBtn.addEventListener("click", () => {
+  if (quitBtn.dataset.armed === "1") { resetQuit(); S = null; renderStart(); window.scrollTo({ top: 0 }); return; }
+  quitBtn.dataset.armed = "1"; quitBtn.textContent = "Tap again to quit";
+  quitTimer = setTimeout(resetQuit, 3000);
+});
+
+function grade(pct) { return pct >= 90 ? "A" : pct >= 80 ? "B" : pct >= 70 ? "C" : pct >= 60 ? "D" : "F"; }
+
+function renderResults() {
+  foot.hidden = true;
+  saveState();
+  const n = S.order.length;
+  let right = 0;
+  const misses = [];
+  S.order.forEach((qi, pos) => {
+    const q = Q[qi];
+    if (isRight(q, S.ans[qi])) right++;
+    else misses.push({ pos: pos + 1, q, you: showAnswer(q, S.ans[qi]), ans: rightAnswer(q) });
+  });
+  const pct = Math.round(100 * right / n);
+  const g = grade(pct);
+  const isA = g === "A";
+  const name = esc(S.name || "Max");
+  const verdict = isA
+    ? `${name}, that is an A. ${right} out of ${n}. Fireworks earned.`
+    : `${name}, that is ${g === "F" ? "an" : "a"} ${g}. ${right} out of ${n}. Womp womp. Go over the misses below and run it again.`;
+  const bySec = SECTIONS.map(sec => {
+    let r = 0, t = 0;
+    S.order.forEach(qi => { if (Q[qi].u === sec.k) { t++; if (isRight(Q[qi], S.ans[qi])) r++; } });
+    return { sec, r, t };
+  }).filter(x => x.t > 0);
+  const secHtml = bySec.length > 1
+    ? `<h3>By chapter</h3><div class="sect">` + bySec.map(x =>
+        `<div class="srow"><span>${esc(x.sec.long)}</span><span class="sv${x.r === x.t ? " ok" : (x.r / x.t < 0.9 ? " low" : "")}">${x.r} of ${x.t}</span></div>`).join("") + `</div>`
+    : "";
+  app.innerHTML = `<div class="card${isA ? "" : " shake"}">
+    <div class="eyebrow">Results</div>
+    <div class="score"><div class="big">${pct}%</div><div><div class="grade">Grade: ${g}</div><div>${right} of ${n} correct</div></div></div>
+    <p class="verdict">${verdict}</p>
+    ${secHtml}
+    ${misses.length ? `<h3>Missed questions</h3>` + misses.map(m => `<div class="miss">
+        <div class="q">${m.pos}. ${esc(m.q.q)}</div>
+        <div class="you">Your answer: ${esc(m.you)}</div>
+        <div class="ans">Correct: ${esc(m.ans)}</div>
+        <div class="why">${esc(m.q.why)}</div></div>`).join("") : `<p>Nothing missed. Perfect run.</p>`}
+    <div class="row"><button class="btn" id="again" type="button">Take it again</button><button class="btn ghost" id="home" type="button">Back to start</button><button class="btn ghost" id="replay" type="button">Play that sound again</button></div>
+  </div>`;
+  const who = S.name, mode = S.mode;
+  document.getElementById("again").addEventListener("click", () => { stopFx(); S = freshState(who, mode); renderQ(); });
+  document.getElementById("home").addEventListener("click", () => { stopFx(); S = null; renderStart(); window.scrollTo({ top: 0 }); });
+  document.getElementById("replay").addEventListener("click", () => isA ? celebrate(who) : wompWomp());
+  window.scrollTo({ top: 0 });
+  isA ? celebrate(who) : wompWomp();
+}
+
+/* ---------- sound, all synthesized, no files ---------- */
+let AC = null;
+function primeAudio() {
+  try {
+    AC = AC || new (window.AudioContext || window.webkitAudioContext)();
+    if (AC.state === "suspended") AC.resume();
+    const o = AC.createOscillator(); const g = AC.createGain(); g.gain.value = 0.0001; o.connect(g).connect(AC.destination); o.start(); o.stop(AC.currentTime + 0.02);
+  } catch (e) {}
+  try { if (window.speechSynthesis) { const u = new SpeechSynthesisUtterance(" "); u.volume = 0; speechSynthesis.speak(u); } } catch (e) {}
+}
+function say(text, opts) {
+  try {
+    if (!window.speechSynthesis) return;
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.rate = opts.rate || 1; u.pitch = opts.pitch || 1; u.volume = 1;
+    speechSynthesis.speak(u);
+  } catch (e) {}
+}
+function noiseBuffer(sec) {
+  const n = Math.floor(AC.sampleRate * sec); const b = AC.createBuffer(1, n, AC.sampleRate); const d = b.getChannelData(0);
+  let last = 0; for (let i = 0; i < n; i++) { const w = Math.random() * 2 - 1; last = (last + 0.02 * w) / 1.02; d[i] = last * 3.5; }
+  return b;
+}
+function fart(t0, dur, base) {
+  // a sputtering low tone: sawtooth with falling pitch, fast amplitude wobble, through a low-pass filter
+  const o = AC.createOscillator(); o.type = "sawtooth";
+  o.frequency.setValueAtTime(base, t0); o.frequency.exponentialRampToValueAtTime(base * 0.45, t0 + dur);
+  const lp = AC.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.setValueAtTime(900, t0); lp.frequency.exponentialRampToValueAtTime(220, t0 + dur); lp.Q.value = 6;
+  const g = AC.createGain(); g.gain.setValueAtTime(0.0001, t0); g.gain.exponentialRampToValueAtTime(0.9, t0 + 0.04); g.gain.setValueAtTime(0.9, t0 + dur * 0.7); g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+  const lfo = AC.createOscillator(); lfo.type = "square"; lfo.frequency.setValueAtTime(14, t0); lfo.frequency.linearRampToValueAtTime(7, t0 + dur);
+  const lg = AC.createGain(); lg.gain.value = 0.45; lfo.connect(lg).connect(g.gain);
+  const ns = AC.createBufferSource(); ns.buffer = noiseBuffer(dur); const ng = AC.createGain(); ng.gain.setValueAtTime(0.25, t0); ng.gain.exponentialRampToValueAtTime(0.001, t0 + dur);
+  const nf = AC.createBiquadFilter(); nf.type = "bandpass"; nf.frequency.value = 180; nf.Q.value = 1.2;
+  o.connect(lp).connect(g).connect(AC.destination); ns.connect(nf).connect(ng).connect(AC.destination);
+  o.start(t0); o.stop(t0 + dur + 0.05); lfo.start(t0); lfo.stop(t0 + dur + 0.05); ns.start(t0); ns.stop(t0 + dur + 0.05);
+}
+function trombone(t0) {
+  // sad trombone: four falling "wah" notes, the last one sliding down and wobbling
+  const notes = [[233, 0.45], [220, 0.45], [207, 0.45], [196, 1.3]];
+  let t = t0;
+  notes.forEach(([f, d], i) => {
+    const o = AC.createOscillator(); o.type = "sawtooth"; o.frequency.setValueAtTime(f, t);
+    if (i === 3) o.frequency.exponentialRampToValueAtTime(f * 0.78, t + d);
+    const lp = AC.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.setValueAtTime(500, t); lp.frequency.linearRampToValueAtTime(1500, t + d * 0.3); lp.frequency.linearRampToValueAtTime(400, t + d);
+    const g = AC.createGain(); g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.5, t + 0.05); g.gain.setValueAtTime(0.5, t + d - 0.08); g.gain.exponentialRampToValueAtTime(0.0001, t + d);
+    if (i === 3) { const v = AC.createOscillator(); v.frequency.value = 6; const vg = AC.createGain(); vg.gain.value = 9; v.connect(vg).connect(o.frequency); v.start(t); v.stop(t + d); }
+    o.connect(lp).connect(g).connect(AC.destination); o.start(t); o.stop(t + d + 0.02);
+    t += d + 0.06;
+  });
+  return t;
+}
+function wompWomp() {
+  try {
+    primeAudio();
+    const t0 = AC.currentTime + 0.05;
+    const tEnd = trombone(t0);
+    fart(tEnd + 0.15, 1.6, 95);        // the big one
+    fart(tEnd + 1.9, 0.5, 130);        // a little follow-up
+    fart(tEnd + 2.55, 0.9, 80);        // and the finish
+    setTimeout(() => say("womp womp", { rate: 0.7, pitch: 0.2 }), Math.max(0, (tEnd - AC.currentTime) * 1000 - 2300));
+  } catch (e) {}
+}
+function cheer(t0) {
+  // crowd roar: shaped noise swelling, plus two whistles and a few firework pops
+  const dur = 4.5;
+  const ns = AC.createBufferSource(); ns.buffer = noiseBuffer(dur);
+  const bp = AC.createBiquadFilter(); bp.type = "bandpass"; bp.frequency.setValueAtTime(600, t0); bp.frequency.linearRampToValueAtTime(1400, t0 + 1.2); bp.frequency.linearRampToValueAtTime(800, t0 + dur); bp.Q.value = 0.6;
+  const g = AC.createGain(); g.gain.setValueAtTime(0.0001, t0); g.gain.exponentialRampToValueAtTime(1.6, t0 + 0.6); g.gain.setValueAtTime(1.6, t0 + 2.5); g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+  ns.connect(bp).connect(g).connect(AC.destination); ns.start(t0); ns.stop(t0 + dur);
+  [0.5, 1.6].forEach(off => {
+    const o = AC.createOscillator(); o.type = "sine"; const t = t0 + off;
+    o.frequency.setValueAtTime(1800, t); o.frequency.linearRampToValueAtTime(2600, t + 0.25); o.frequency.linearRampToValueAtTime(1700, t + 0.6);
+    const wg = AC.createGain(); wg.gain.setValueAtTime(0.0001, t); wg.gain.exponentialRampToValueAtTime(0.18, t + 0.05); wg.gain.exponentialRampToValueAtTime(0.0001, t + 0.65);
+    o.connect(wg).connect(AC.destination); o.start(t); o.stop(t + 0.7);
+  });
+  for (let i = 0; i < 8; i++) {
+    const t = t0 + 0.3 + i * 0.5 + Math.random() * 0.2;
+    const p = AC.createBufferSource(); p.buffer = noiseBuffer(0.25);
+    const pg = AC.createGain(); pg.gain.setValueAtTime(0.9, t); pg.gain.exponentialRampToValueAtTime(0.0001, t + 0.25);
+    const pf = AC.createBiquadFilter(); pf.type = "lowpass"; pf.frequency.value = 500;
+    p.connect(pf).connect(pg).connect(AC.destination); p.start(t); p.stop(t + 0.3);
+  }
+}
+function celebrate(name) {
+  try { primeAudio(); cheer(AC.currentTime + 0.05); } catch (e) {}
+  setTimeout(() => say(`Way to go, ${name || "Max"}! That is an A!`, { rate: 1, pitch: 1.2 }), 700);
+  fireworks();
+}
+
+/* ---------- fireworks on canvas ---------- */
+let fxTimer = null, fxRaf = null;
+function stopFx() { const c = document.getElementById("fx"); c.hidden = true; if (fxRaf) cancelAnimationFrame(fxRaf); if (fxTimer) clearTimeout(fxTimer); fxRaf = fxTimer = null; }
+function fireworks() {
+  const c = document.getElementById("fx"); const ctx = c.getContext("2d");
+  const reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  c.hidden = false; c.width = window.innerWidth; c.height = window.innerHeight;
+  const colors = ["#253A7E", "#ffffff", "#CFCCCB", "#ff5a5f", "#ffd166", "#06d6a0", "#8ea1ea"];
+  let parts = []; const start = performance.now(); const life = reduce ? 1500 : 7000;
+  function burst() {
+    const x = c.width * (0.15 + Math.random() * 0.7), y = c.height * (0.15 + Math.random() * 0.5);
+    const col = colors[Math.floor(Math.random() * colors.length)];
+    for (let i = 0; i < 90; i++) { const a = Math.random() * Math.PI * 2, s = 2 + Math.random() * 5; parts.push({ x, y, vx: Math.cos(a) * s, vy: Math.sin(a) * s, l: 60 + Math.random() * 40, col }); }
+  }
+  function tick(now) {
+    ctx.fillStyle = "rgba(0,0,0,0.18)"; ctx.globalCompositeOperation = "destination-out"; ctx.fillRect(0, 0, c.width, c.height); ctx.globalCompositeOperation = "source-over";
+    if (Math.random() < (reduce ? 0.05 : 0.12) && now - start < life - 1500) burst();
+    parts.forEach(p => { p.x += p.vx; p.y += p.vy; p.vy += 0.06; p.vx *= 0.985; p.vy *= 0.985; p.l--; ctx.globalAlpha = Math.max(0, p.l / 100); ctx.fillStyle = p.col; ctx.fillRect(p.x, p.y, 3, 3); });
+    ctx.globalAlpha = 1; parts = parts.filter(p => p.l > 0);
+    if (now - start < life || parts.length) fxRaf = requestAnimationFrame(tick); else stopFx();
+  }
+  ctx.clearRect(0, 0, c.width, c.height); burst(); burst(); fxRaf = requestAnimationFrame(tick);
+}
+window.addEventListener("resize", () => { const c = document.getElementById("fx"); if (!c.hidden) { c.width = window.innerWidth; c.height = window.innerHeight; } });
+
+/* ---------- boot, with state carried across live updates ---------- */
+function validState(d) {
+  return !!d && d.v === QV && d.phase === "quiz" && Array.isArray(d.order) && d.order.length > 0 &&
+    d.order.every(i => Number.isInteger(i) && i >= 0 && i < Q.length) &&
+    Array.isArray(d.perm) && d.perm.length === Q.length && Number.isInteger(d.i) && d.i >= 0 && d.i < d.order.length && d.ans && typeof d.ans === "object";
+}
+function start(data) {
+  if (validState(data)) { S = data; lastName = S.name || "Max"; renderQ(); }
+  else if (validStudy(data)) { S = data; lastName = S.name || "Max"; renderStudy(); }
+  else renderStart();
+}
+try { window.claude?.hot?.snapshot(() => (S && (S.phase === "quiz" || S.phase === "study")) ? S : null); } catch (e) {}
+// a live update hands back the open run; otherwise pick up a run saved in this browser
+const boot = d => start(d || loadState());
+window.claude?.hot?.ready ? window.claude.hot.ready(boot) : boot(window.claude?.hot?.data ?? null);
+</script>
+</body>
+</html>
