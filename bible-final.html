@@ -1,0 +1,1631 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="format-detection" content="telephone=no">
+<meta name="description" content="Practice test for the 7th grade Bible semester 1 final: 150 questions, each one checked the moment it is answered.">
+<style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>Bible final practice test</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap">
+<style>
+/* Layout: one centered column, every question listed top to bottom, a fixed footer bar with the running score. */
+:root {
+  --bg: #ffffff;        /* page */
+  --paper: #ffffff;     /* question card */
+  --ink: #111111;       /* text and outlines */
+  --navy: #253A7E;      /* LCA navy: headings, selected state, progress */
+  --navy-ink: #ffffff;  /* text on navy */
+  --gray: #CFCCCB;      /* LCA warm gray: rails, bank chips */
+  --gray-soft: #efeeed; /* chip fill */
+  --muted: #5b5a5c;
+  --good: #1f7a3a;
+  --bad: #b3261e;
+  --display: "Oswald", "Arial Narrow", Impact, sans-serif;
+  --body: "Source Sans 3", "Segoe UI", Helvetica, Arial, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #15171f; --paper: #1d2030; --ink: #f1f0ee; --navy: #8ea1ea; --navy-ink: #0f1430;
+    --gray: #4a4c56; --gray-soft: #2a2d3b; --muted: #b6b4b8; --good: #6fcf8a; --bad: #ff8a80;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #15171f; --paper: #1d2030; --ink: #f1f0ee; --navy: #8ea1ea; --navy-ink: #0f1430;
+  --gray: #4a4c56; --gray-soft: #2a2d3b; --muted: #b6b4b8; --good: #6fcf8a; --bad: #ff8a80;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 17px; line-height: 1.4; }
+.wrap { max-width: 680px; margin: 0 auto; padding-block: 16px 120px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+h1, h2, h3, .disp { font-family: var(--display); font-weight: 600; letter-spacing: .01em; margin: 0; text-wrap: balance; }
+.top { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; border-bottom: 3px solid var(--navy); padding-bottom: 8px; margin-bottom: 14px; }
+.top > div { min-width: 0; }
+.top .eyebrow { flex: none; }
+.top h1 { font-size: 24px; color: var(--navy); line-height: 1.1; }
+.top .sub { font-size: 14px; color: var(--muted); margin-top: 2px; }
+.eyebrow { font-family: var(--display); font-weight: 500; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--navy); white-space: nowrap; }
+.card { background: var(--paper); border: 2px solid var(--ink); padding: 18px 16px; }
+.card p { margin: 0 0 10px; }
+.lead { font-size: 18px; }
+.btn { font-family: var(--display); font-weight: 500; font-size: 18px; letter-spacing: .06em; text-transform: uppercase; background: var(--navy); color: var(--navy-ink); border: 2px solid var(--ink); padding: 12px 22px; cursor: pointer; min-height: 48px; }
+.btn:disabled { opacity: .45; cursor: default; }
+.btn.ghost { background: var(--paper); color: var(--ink); }
+.btn:focus-visible, .choice:focus-visible, .chip:focus-visible, input:focus-visible { outline: 3px solid var(--navy); outline-offset: 2px; }
+label.field { display: block; font-weight: 600; margin: 14px 0 6px; }
+input[type=text] { font: inherit; width: 100%; max-width: 320px; padding: 10px 12px; border: 2px solid var(--ink); background: var(--paper); color: var(--ink); }
+.progress { display: flex; align-items: center; gap: 12px; margin: 0 0 12px; font-variant-numeric: tabular-nums; }
+.bar { flex: 1; height: 10px; border: 2px solid var(--ink); background: var(--paper); min-width: 0; }
+.bar i { display: block; height: 100%; background: var(--navy); width: 0; transition: width .25s; }
+.qtype { font-family: var(--display); font-weight: 500; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; }
+.stem { font-size: 20px; font-weight: 600; line-height: 1.3; margin: 0 0 14px; }
+.choices { display: grid; gap: 8px; }
+.choice { display: flex; gap: 12px; align-items: flex-start; text-align: left; font: inherit; color: var(--ink); background: var(--paper); border: 2px solid var(--ink); padding: 10px 12px; cursor: pointer; min-height: 48px; }
+.choice .k { font-family: var(--display); font-weight: 600; flex: 0 0 26px; width: 26px; height: 26px; border: 2px solid var(--ink); display: grid; place-items: center; font-size: 14px; }
+.choice.on { background: var(--navy); color: var(--navy-ink); border-color: var(--navy); }
+.choice.on .k { border-color: var(--navy-ink); }
+.choice span { min-width: 0; }
+sup { font-size: 0.7em; line-height: 0; position: relative; vertical-align: baseline; top: -0.45em; }
+.bank { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { font: inherit; font-weight: 600; font-size: 15px; color: var(--ink); background: var(--gray-soft); border: 2px solid var(--ink); padding: 8px 12px; cursor: pointer; min-height: 44px; }
+.chip.on { background: var(--navy); color: var(--navy-ink); border-color: var(--navy); }
+.hint { color: var(--muted); font-size: 14px; margin-top: 10px; }
+.foot { position: fixed; left: 0; right: 0; bottom: 0; padding: 10px max(16px, env(safe-area-inset-right, 0px)) calc(10px + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px)); background: var(--bg); border-top: 2px solid var(--ink); }
+.foot .in { max-width: 680px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.foot .n { font-variant-numeric: tabular-nums; color: var(--muted); font-size: 15px; }
+.score { display: grid; grid-template-columns: auto 1fr; gap: 4px 18px; align-items: center; margin: 6px 0 14px; }
+.big { font-family: var(--display); font-weight: 600; font-size: 64px; line-height: 1; color: var(--navy); }
+.grade { font-family: var(--display); font-weight: 600; font-size: 28px; }
+.verdict { font-size: 19px; margin: 0 0 14px; }
+.miss { border-top: 2px solid var(--gray); padding: 10px 0; }
+.miss .q { font-weight: 600; }
+.miss .you { color: var(--bad); }
+.miss .ans { color: var(--good); font-weight: 600; }
+.miss .why { color: var(--muted); font-size: 15px; }
+.row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+canvas#fx { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 5; }
+.shake { animation: shake .5s linear 2; }
+@keyframes shake { 0%,100%{transform:translateX(0)} 25%{transform:translateX(-6px)} 75%{transform:translateX(6px)} }
+@media (prefers-reduced-motion: reduce) { .shake { animation: none; } .bar i { transition: none; } }
+@media (max-width: 420px) { .top h1 { font-size: 21px; } .stem { font-size: 18px; } .big { font-size: 52px; } }
+.card h3 { font-size: 20px; margin: 16px 0 4px; }
+.btn.sm { font-size: 15px; padding: 8px 14px; min-height: 44px; white-space: nowrap; }
+.link { font: inherit; font-size: 14px; color: var(--muted); background: none; border: 0; text-decoration: underline; cursor: pointer; padding: 10px 6px; min-height: 44px; }
+.link:focus-visible { outline: 3px solid var(--navy); outline-offset: 2px; }
+.intro p { margin: 0 0 8px; }
+.intro p:last-child { margin-bottom: 0; }
+.namerow { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
+.namerow label { font-weight: 600; }
+.namerow input[type=text] { max-width: 220px; }
+.part { margin-top: 24px; }
+.ph { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; background: var(--navy); color: var(--navy-ink); padding: 8px 12px; }
+.ph h2 { font-size: 20px; color: inherit; min-width: 0; }
+.ph span { font-size: 14px; font-weight: 600; white-space: nowrap; }
+.instr { color: var(--muted); font-style: italic; margin: 8px 0 0; }
+.q.card { margin-top: 10px; padding: 14px; scroll-margin-top: 12px; }
+.q .stem { font-size: 18px; margin: 0 0 10px; }
+.qn { font-family: var(--display); font-weight: 600; color: var(--navy); margin-right: 2px; }
+.choices.mc { grid-template-columns: 1fr; }
+.choices.tf { grid-template-columns: 1fr 1fr; }
+.choices.bank { display: flex; flex-wrap: wrap; }
+.choices.bank .choice { font-size: 16px; padding: 8px 10px; gap: 8px; }
+@media (min-width: 600px) { .choices.mc { grid-template-columns: 1fr 1fr; } }
+.choice { min-height: 44px; min-width: 0; }
+.choice:disabled { cursor: default; color: var(--ink); opacity: 1; }
+.choice.right { border-color: var(--good); box-shadow: inset 0 0 0 2px var(--good); }
+.choice.right .k { background: var(--good); border-color: var(--good); color: var(--paper); }
+.choice.wrong { border-color: var(--bad); box-shadow: inset 0 0 0 2px var(--bad); }
+.choice.wrong .k { background: var(--bad); border-color: var(--bad); color: var(--paper); }
+.choice.dim { opacity: .5; }
+.choice.used { opacity: .45; }
+.choice.used span:last-child { text-decoration: line-through; }
+.fb { margin-top: 12px; border: 2px solid var(--ink); padding: 12px 14px; scroll-margin-bottom: 100px; }
+.fb.ok { border-color: var(--good); }
+.fb.no { border-color: var(--bad); }
+.fb .t { font-family: var(--display); font-weight: 600; font-size: 22px; line-height: 1.1; }
+.fb.ok .t { color: var(--good); }
+.fb.no .t { color: var(--bad); }
+.fb .ans { font-weight: 700; margin-top: 6px; }
+.fb .why { margin-top: 4px; }
+#results { margin-top: 24px; scroll-margin-top: 12px; }
+.pending { color: var(--muted); border: 2px dashed var(--gray); padding: 14px; }
+.row.end { justify-content: center; }
+.foot .n { color: var(--ink); min-width: 0; line-height: 1.25; }
+.foot .n span { display: block; }
+.foot .n span:first-child { font-weight: 700; font-size: 16px; }
+.foot .n span + span { color: var(--muted); font-size: 14px; }
+/* iPhone Safari: keep text one size when the phone is turned sideways, give the page edges a solid color for Safari's toolbars, no zoom on a quick double tap, square corners and no gray flash on buttons */
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; background: var(--bg); touch-action: manipulation; }
+button, input { -webkit-appearance: none; appearance: none; border-radius: 0; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+.choice, .btn, .link { -webkit-user-select: none; user-select: none; }
+</style>
+</head>
+<body>
+<canvas id="fx" hidden></canvas>
+<div class="wrap">
+  <div class="top">
+    <div>
+      <h1>Bible: Semester 1 Final</h1>
+      <div class="sub">Practice test. 150 questions, and every answer is checked the moment you tap it.</div>
+    </div>
+    <div class="eyebrow">LCA 7th grade</div>
+  </div>
+  <div id="app"></div>
+</div>
+<div class="foot" id="foot">
+  <div class="in">
+    <span class="n" id="tally"></span>
+    <button class="btn sm" id="jump" type="button">Next unanswered</button>
+  </div>
+</div>
+
+<script>
+// Bible semester 1 final practice test: 150 questions from the Sem 1 Study Guide (units 1 to 4) and the verses on the test.
+// PARTS: type mc = four choices, tf = true or false, bank = pick from the part's word bank.
+//   reuse = a bank term can be the answer more than once, plain = bank terms shown without letters.
+// QS: p = part, q = question, c = choices (mc), a = answer (choice index, true or false, or bank term), why = one-line reason.
+const QV = "bible-sem1-final-list-v1";
+const PAGE_KEY = "lca-bible-sem1-final-test";
+const PAGE_NOTE = "It covers all 115 study guide questions, the ten plagues in order, the judges, the memory verses and the Ten Commandments.";
+const PARTS = [{"type":"mc","title":"Part A: Multiple Choice","instr":"Tap one answer for each question."},{"type":"tf","title":"Part B: True or False","instr":"Tap True or False for each statement."},{"type":"bank","title":"Part C: Vocabulary","instr":"Tap the word that matches each meaning. Each word is used once.","bank":["covenant","discernment","election","mediator","propitiation","providence","regenerated","sanctify","sovereignty","theophany"]},{"type":"bank","title":"Part D: Names and People","instr":"Tap the name that matches. Each name is used once.","bank":["Abraham","Esau","Isaac","Ishmael","Israel","Jacob","Joseph","Melchizedek","Rebekah","Yahweh"]},{"type":"bank","reuse":true,"title":"Part E: Places","instr":"Tap the place that matches. A place can be used more than once.","bank":["Achor","Bethel","Gilgal","Jehovah Jireh","Mt. Ebal","Peniel","Shechem"]},{"type":"bank","title":"Part F: Days of Creation","instr":"Tap what God created on each day. Each answer is used once, and one is left over.","bank":["the atmosphere","dry land and plants","fish and fowl","God rested","land animals and man","matter and light","the sun, moon, and stars"]},{"type":"bank","title":"Part G: The Ten Plagues","instr":"Tap the plague that came at each number. Each plague is used once.","bank":["blood","boils","darkness","death of the firstborn","flies","frogs","gnats","hail","livestock disease","locusts"]},{"type":"bank","title":"Part H: Feasts","instr":"Tap the feast or celebration that matches. Each one is used once.","bank":["Communion","Day of Atonement","Feast of Tabernacles","Passover","Pentecost"]},{"type":"bank","reuse":true,"title":"Part I: The Judges","instr":"Tap the person who matches. A name can be used more than once. The letters match your study guide.","bank":["Barak","Deborah","Ehud","Gideon","Jael","Jephthah","Othniel","Samson","Shamgar","Delilah"]},{"type":"bank","title":"Part J: Memory Verses","instr":"Tap the missing word. Each word is used once. Wording follows the King James Version, with newer wording in parentheses.","bank":["believed","faith","fear","fools","gift","grace","knowledge","righteousness","wisdom","works"]},{"type":"bank","title":"Part K: More Verses","instr":"Tap the missing word. Each word is used once. Wording follows the King James Version, with newer wording in parentheses.","bank":["child","Counselor","David","healed","iniquities","peace","Prince","shoulder","son","transgressions"]},{"type":"bank","plain":true,"title":"Part L: Ten Commandments","instr":"From Exodus 20. Tap which commandment each one is. Each number is used once.","bank":["first","second","third","fourth","fifth","sixth","seventh","eighth","ninth","tenth"]}];
+const QS = [
+ {
+  "p": 0,
+  "q": "God's mercy and steadfast love are rooted in what?",
+  "c": [
+   "our good behavior",
+   "His character",
+   "Israel's obedience to the law",
+   "how often we pray"
+  ],
+  "a": 1,
+  "why": "They are rooted in His character. They come from who He is, not from what we do."
+ },
+ {
+  "p": 0,
+  "q": "What is God's ultimate purpose?",
+  "c": [
+   "to make every person happy",
+   "to give Israel the Promised Land",
+   "to end all suffering right away",
+   "to glorify Himself forever"
+  ],
+  "a": 3,
+  "why": "God's ultimate purpose is to glorify Himself forever."
+ },
+ {
+  "p": 0,
+  "q": "God's ______ revelation is the Bible, and His ______ revelation is seen in nature.",
+  "c": [
+   "special; general",
+   "general; special",
+   "special; final",
+   "general; written"
+  ],
+  "a": 0,
+  "why": "Special revelation is the Bible. General revelation is nature. Trick: nature is all around everyone, so it is general."
+ },
+ {
+  "p": 0,
+  "q": "A student reads a passage closely, works out what it means, and then puts it into practice. Which list names those three steps of Bible study in order?",
+  "c": [
+   "interpret, observe, apply",
+   "observe, apply, interpret",
+   "observe, interpret, apply",
+   "apply, interpret, observe"
+  ],
+  "a": 2,
+  "why": "Observe, interpret, apply. See what it says, work out what it means, then do it."
+ },
+ {
+  "p": 0,
+  "q": "Reading the Bible in its normal sense is what kind of approach?",
+  "c": [
+   "a literal approach",
+   "a symbolic approach",
+   "a hidden-code approach",
+   "a pick-and-choose approach"
+  ],
+  "a": 0,
+  "why": "A literal approach means reading the Bible in its normal sense."
+ },
+ {
+  "p": 0,
+  "q": "Who is the Creator, and what did He create everything out of?",
+  "c": [
+   "God; matter that was already there",
+   "nature; nothing",
+   "God; light",
+   "God; nothing"
+  ],
+  "a": 3,
+  "why": "God is the Creator, and He created everything out of nothing."
+ },
+ {
+  "p": 0,
+  "q": "God created every living thing to reproduce after its kind. According to the study guide, what does that make impossible?",
+  "c": [
+   "animals having more than one baby",
+   "evolution into different species",
+   "plants growing from seeds",
+   "fish living in the sea"
+  ],
+  "a": 1,
+  "why": "Everything reproduces after its kind, so evolution into different species is impossible."
+ },
+ {
+  "p": 0,
+  "q": "What makes man different from the animals?",
+  "c": [
+   "Man was made on a different day than the land animals.",
+   "Man is the only thing God made out of nothing.",
+   "God made man in His own image.",
+   "Man is the only creature that reproduces after its kind."
+  ],
+  "a": 2,
+  "why": "Only man is made in God's image. Man and the land animals were both made on Day 6."
+ },
+ {
+  "p": 0,
+  "q": "Which of these is the Creation Mandate?",
+  "c": [
+   "Go and make disciples of all nations.",
+   "Be fruitful, multiply, fill the earth, and have dominion over it.",
+   "Remember the Sabbath day, to keep it holy.",
+   "Leave your country and go to the land I will show you."
+  ],
+  "a": 1,
+  "why": "A mandate is a command. At creation God said: be fruitful, multiply, fill the earth, and have dominion over it."
+ },
+ {
+  "p": 0,
+  "q": "Who wrote the Torah, the first five books of the Bible?",
+  "c": [
+   "Abraham",
+   "Joshua",
+   "David",
+   "Moses"
+  ],
+  "a": 3,
+  "why": "Moses wrote the Torah."
+ },
+ {
+  "p": 0,
+  "q": "Where exactly is the protoevangelium, the first promise of a Savior?",
+  "c": [
+   "Genesis 1:1",
+   "Genesis 3:15",
+   "Genesis 15:6",
+   "Exodus 20"
+  ],
+  "a": 1,
+  "why": "Genesis 3:15. Trick: proto means first, so it is the first promise of a Savior. Genesis 15:6 is the verse about Abram's faith."
+ },
+ {
+  "p": 0,
+  "q": "What are the three points of the story of Scripture, in order?",
+  "c": [
+   "creation, fall, and redemption",
+   "land, seed, and blessing",
+   "observe, interpret, and apply",
+   "creation, redemption, and fall"
+  ],
+  "a": 0,
+  "why": "Creation, fall, redemption. Land, seed, and blessing is the promise to Abraham."
+ },
+ {
+  "p": 0,
+  "q": "According to the study guide, what is your only hope?",
+  "c": [
+   "keeping the law",
+   "doing good works",
+   "a Redeemer",
+   "being born into Abraham's family"
+  ],
+  "a": 2,
+  "why": "Your only hope is a Redeemer. Nobody can earn a right relationship with God."
+ },
+ {
+  "p": 0,
+  "q": "What are the three parts of the promise God made to Abraham?",
+  "c": [
+   "creation, fall, and redemption",
+   "water, manna, and meat",
+   "land, law, and blessing",
+   "land, seed, and blessing"
+  ],
+  "a": 3,
+  "why": "God promised Abraham land, seed, and blessing."
+ },
+ {
+  "p": 0,
+  "q": "Which part of the covenant with Abraham contains the promise of a Savior for the whole world?",
+  "c": [
+   "land",
+   "seed",
+   "blessing",
+   "circumcision"
+  ],
+  "a": 2,
+  "why": "The blessing. All the families of the earth would be blessed through Abraham, and that blessing is the Savior."
+ },
+ {
+  "p": 0,
+  "q": "Hagar named her son Ishmael. Why?",
+  "c": [
+   "The name means \"God hears,\" and God heard her suffering.",
+   "The name means \"laughter,\" and Sarah laughed at God's promise.",
+   "The name means \"heel grabber,\" and he held his brother's heel.",
+   "The name means \"hairy,\" and he was born covered with hair."
+  ],
+  "a": 0,
+  "why": "Ishmael means \"God hears.\" Hagar gave him that name because God heard her suffering."
+ },
+ {
+  "p": 0,
+  "q": "Before an animal was sacrificed, the person laid hands on its head. What did that symbolize?",
+  "c": [
+   "blessing the animal",
+   "giving the animal to the priest",
+   "choosing the strongest animal",
+   "transferring sin to the animal"
+  ],
+  "a": 3,
+  "why": "It symbolized transferring sin to the animal. The animal then died in the sinner's place."
+ },
+ {
+  "p": 0,
+  "q": "A sacrifice that takes the place of another is called what?",
+  "c": [
+   "a theophany",
+   "a substitutionary sacrifice",
+   "a covenant",
+   "an election"
+  ],
+  "a": 1,
+  "why": "A substitute takes someone's place, like a substitute teacher. A substitutionary sacrifice takes the place of another."
+ },
+ {
+  "p": 0,
+  "q": "Jacob's prophecy says, \"The scepter will not depart from Judah.\" What does it mean?",
+  "c": [
+   "The priests would come from the tribe of Judah.",
+   "Jesus would come from the tribe of Judah.",
+   "Moses would come from the tribe of Judah.",
+   "Judah would never be taken out of the land."
+  ],
+  "a": 1,
+  "why": "A scepter belongs to a king. Jesus, the King, would come from the tribe of Judah."
+ },
+ {
+  "p": 0,
+  "q": "Which of these was Moses' theophany?",
+  "c": [
+   "a ladder reaching to heaven",
+   "a wrestling match at night",
+   "a burning bush",
+   "a talking donkey"
+  ],
+  "a": 2,
+  "why": "God appeared to Moses in a burning bush. The ladder and the wrestling belong to Jacob, and the donkey belongs to Balaam."
+ },
+ {
+  "p": 0,
+  "q": "At the burning bush, what did God say His name meant?",
+  "c": [
+   "\"I AM\"",
+   "\"God hears\"",
+   "\"master\"",
+   "\"he struggles with God\""
+  ],
+  "a": 0,
+  "why": "God said His name meant \"I AM.\" The Hebrew name is Yahweh."
+ },
+ {
+  "p": 0,
+  "q": "Why did God \"harden\" Pharaoh's heart?",
+  "c": [
+   "to punish Moses for running away",
+   "to give Israel more time to get ready",
+   "to keep Israel in Egypt for good",
+   "to demonstrate His power and glory"
+  ],
+  "a": 3,
+  "why": "God hardened Pharaoh's heart to demonstrate His power and glory."
+ },
+ {
+  "p": 0,
+  "q": "What three things did God provide for Israel in the desert?",
+  "c": [
+   "milk, honey, and figs",
+   "water, manna, and meat",
+   "bread, fish, and wine",
+   "water, manna, and honey"
+  ],
+  "a": 1,
+  "why": "Water, manna, and meat. Trick: water plus two M words, manna and meat."
+ },
+ {
+  "p": 0,
+  "q": "God wanted the nation of Israel to become a holy nation of what?",
+  "c": [
+   "priests",
+   "kings",
+   "judges",
+   "soldiers"
+  ],
+  "a": 0,
+  "why": "God wanted Israel to become a holy nation of priests."
+ },
+ {
+  "p": 0,
+  "q": "Which sentence states the conditions of the Mosaic Covenant correctly?",
+  "c": [
+   "Obedience = curses, but disobedience = blessing.",
+   "Blessing comes no matter what Israel does.",
+   "Obedience = blessing, but disobedience = curses.",
+   "Curses come no matter what Israel does."
+  ],
+  "a": 2,
+  "why": "Obedience = blessing, but disobedience = curses."
+ },
+ {
+  "p": 0,
+  "q": "What is the most serious consequence of Adam's sin?",
+  "c": [
+   "hard work in the fields",
+   "thorns and weeds",
+   "being sent out of the garden",
+   "separation from God"
+  ],
+  "a": 3,
+  "why": "The most serious consequence of Adam's sin is separation from God."
+ },
+ {
+  "p": 0,
+  "q": "In the tabernacle, what did the Shewbread represent?",
+  "c": [
+   "God's provision",
+   "God's wrath",
+   "cleansing from sin",
+   "the removal of sin"
+  ],
+  "a": 0,
+  "why": "The Shewbread represented God's provision. Trick: bread is food, and God provides it."
+ },
+ {
+  "p": 0,
+  "q": "What did the altar and the laver symbolize?",
+  "c": [
+   "God's provision and God's presence",
+   "light and prayer",
+   "sacrifice and cleansing from sin",
+   "blessings and curses"
+  ],
+  "a": 2,
+  "why": "Sacrifice and cleansing from sin. The altar is for sacrifice, and the laver is for washing."
+ },
+ {
+  "p": 0,
+  "q": "Who could enter the holy of holies, and when?",
+  "c": [
+   "the high priest, once a week on the Sabbath",
+   "the high priest, once a year on the Day of Atonement",
+   "any priest, once a year on the Day of Atonement",
+   "Moses, once a year at Passover"
+  ],
+  "a": 1,
+  "why": "Only the high priest, and only once a year, on the Day of Atonement."
+ },
+ {
+  "p": 0,
+  "q": "God has a balance of willingness to forgive and a hatred of what?",
+  "c": [
+   "propitiation",
+   "sacrifice",
+   "the law",
+   "sin"
+  ],
+  "a": 3,
+  "why": "God is willing to forgive, and He hates sin. Propitiation is a different word: the act of turning away God's wrath."
+ },
+ {
+  "p": 0,
+  "q": "On the Day of Atonement, what were the two goats a symbol of?",
+  "c": [
+   "Christ's sacrifice and the removal of sin",
+   "the two tablets of the law",
+   "blessings and curses",
+   "Israel and Egypt"
+  ],
+  "a": 0,
+  "why": "The two goats are a symbol of Christ's sacrifice and the removal of sin."
+ },
+ {
+  "p": 0,
+  "q": "How do you get discernment?",
+  "c": [
+   "by following what most people do",
+   "by trusting your feelings",
+   "through God's Word",
+   "by getting older"
+  ],
+  "a": 2,
+  "why": "You get discernment, which means wisdom, through God's Word."
+ },
+ {
+  "p": 0,
+  "q": "Balak hired someone to curse Israel. Who was hired, and what did all of his curses turn out to be?",
+  "c": [
+   "Korah; blessings",
+   "Balaam; blessings",
+   "Balaam; plagues",
+   "Achan; curses"
+  ],
+  "a": 1,
+  "why": "Balak hired Balaam, and all of Balaam's curses turned out to be blessings. Balak is the king who did the hiring."
+ },
+ {
+  "p": 0,
+  "q": "Who was swallowed by the earth when he rebelled against Moses and God?",
+  "c": [
+   "Achan",
+   "Balaam",
+   "Balak",
+   "Korah"
+  ],
+  "a": 3,
+  "why": "Korah rebelled, and the earth swallowed him. Achan is the one whose sin cost 36 men at Ai."
+ },
+ {
+  "p": 0,
+  "q": "Whose fear of the LORD made her part of the line of future Israelite kings?",
+  "c": [
+   "Rebekah",
+   "Deborah",
+   "Rahab",
+   "Hagar"
+  ],
+  "a": 2,
+  "why": "Rahab. Her fear of the LORD made her part of the line of future Israelite kings."
+ },
+ {
+  "p": 0,
+  "q": "Why did 36 men die at Ai?",
+  "c": [
+   "because of Achan's sin",
+   "because of Korah's rebellion",
+   "because of the spies' bad report",
+   "because of Balaam's curses"
+  ],
+  "a": 0,
+  "why": "36 men died at Ai because of Achan's sin."
+ },
+ {
+  "p": 0,
+  "q": "What did the Israelites write into songs that they called Psalms?",
+  "c": [
+   "the laws of the tabernacle",
+   "the names of the judges",
+   "the history of Egypt's kings",
+   "God's mighty works"
+  ],
+  "a": 3,
+  "why": "The Israelites wrote God's mighty works into songs called Psalms."
+ },
+ {
+  "p": 0,
+  "q": "In Psalm 136, what phrase is repeated as the theme of the psalm?",
+  "c": [
+   "\"The LORD is my shepherd.\"",
+   "\"His love endures forever.\"",
+   "\"Holy, holy, holy.\"",
+   "\"In the beginning, God.\""
+  ],
+  "a": 1,
+  "why": "Psalm 136 repeats \"His love endures forever\" as its theme."
+ },
+ {
+  "p": 0,
+  "q": "What does the name Baal mean?",
+  "c": [
+   "praise",
+   "God hears",
+   "master",
+   "king of righteousness"
+  ],
+  "a": 2,
+  "why": "Baal means \"master.\" Hallel is the Hebrew word for praise."
+ },
+ {
+  "p": 0,
+  "q": "How did God use Samson's desire to marry Philistine women?",
+  "c": [
+   "to fight against the Philistines",
+   "to make peace with the Philistines",
+   "to bring the Philistines to worship Him",
+   "to make Samson king of Israel"
+  ],
+  "a": 0,
+  "why": "God used it to fight against the Philistines."
+ },
+ {
+  "p": 0,
+  "q": "How did Samson mirror Israel?",
+  "c": [
+   "Both always kept their vows to God.",
+   "Both were ruled by a godly king.",
+   "Both were born in Egypt.",
+   "Both were chosen by God but repeatedly disobeyed Him."
+  ],
+  "a": 3,
+  "why": "Samson and Israel were both chosen by God, and both repeatedly disobeyed Him."
+ },
+ {
+  "p": 0,
+  "q": "According to the last sentence in Judges, what happened because there was no king?",
+  "c": [
+   "Everyone obeyed the Law of Moses.",
+   "Everyone followed Samson.",
+   "Everyone did what was right in their own eyes.",
+   "Everyone went back to Egypt."
+  ],
+  "a": 2,
+  "why": "Judges ends this way: there was no king, and everyone did what was right in their own eyes."
+ },
+ {
+  "p": 1,
+  "q": "You get a right relationship with God by keeping the law.",
+  "a": false,
+  "why": "A right relationship with God comes by faith, not by keeping the law."
+ },
+ {
+  "p": 1,
+  "q": "God did not provide any food on the seventh day of each week because it was a day of rest.",
+  "a": true,
+  "why": "The seventh day was a day of rest, so God did not provide food that day."
+ },
+ {
+  "p": 1,
+  "q": "Israel had been in Egypt for 40 years when God brought them out.",
+  "a": false,
+  "why": "Israel had been in Egypt 430 years. The 40 years came later, in the wilderness."
+ },
+ {
+  "p": 1,
+  "q": "The fear of the LORD is supposed to keep you from sin.",
+  "a": true,
+  "why": "The fear of the LORD is supposed to keep you from sin."
+ },
+ {
+  "p": 1,
+  "q": "In John 1:14, the word \"dwelt\" means the same thing as the word \"tabernacle.\"",
+  "a": true,
+  "why": "John 1:14 says the Word became flesh and dwelt among us. Dwelt means the same thing as tabernacle."
+ },
+ {
+  "p": 1,
+  "q": "The church is supposed to represent Israel to the world.",
+  "a": false,
+  "why": "The church is supposed to represent God to the world."
+ },
+ {
+  "p": 1,
+  "q": "The purpose of the law is so you can keep it and earn salvation.",
+  "a": false,
+  "why": "No. Nobody can keep the law well enough to earn salvation."
+ },
+ {
+  "p": 1,
+  "q": "In Ephesians 2:21, Paul says the believers (the church) are a holy temple to the Lord.",
+  "a": true,
+  "why": "Paul says the believers, the church, are a holy temple to the Lord."
+ },
+ {
+  "p": 1,
+  "q": "After people are regenerated, God gives them new hearts.",
+  "a": true,
+  "why": "Regenerated means made alive again, and God gives those people new hearts."
+ },
+ {
+  "p": 1,
+  "q": "Caleb and Aaron were the two spies who actually made it to the Promised Land.",
+  "a": false,
+  "why": "The two spies were Caleb and Joshua. Aaron was the brother of Moses, not one of the spies."
+ },
+ {
+  "p": 1,
+  "q": "God gave Israel judges to solve their problems with enemy nations.",
+  "a": true,
+  "why": "God gave Israel judges to solve their problems with enemy nations."
+ },
+ {
+  "p": 1,
+  "q": "Hallel is the Hebrew word for \"master.\"",
+  "a": false,
+  "why": "Hallel is the Hebrew word for praise, as in hallelujah. Baal is the name that means master."
+ },
+ {
+  "p": 2,
+  "q": "A promise with obligations or conditions.",
+  "a": "covenant",
+  "why": "A covenant is a promise with obligations or conditions."
+ },
+ {
+  "p": 2,
+  "q": "God appearing to a person.",
+  "a": "theophany",
+  "why": "A theophany is God appearing to a person. Trick: theo means God, as in theology."
+ },
+ {
+  "p": 2,
+  "q": "The term that means God rules over everything.",
+  "a": "sovereignty",
+  "why": "Sovereignty means God rules over everything. A sovereign is a king."
+ },
+ {
+  "p": 2,
+  "q": "A word that means choosing.",
+  "a": "election",
+  "why": "Election means choosing, like an election where people choose a leader."
+ },
+ {
+  "p": 2,
+  "q": "God's guiding and ongoing involvement with His creation to accomplish His purposes in history.",
+  "a": "providence",
+  "why": "This is the providence of God. Trick: providence starts like provide, and God keeps guiding and providing."
+ },
+ {
+  "p": 2,
+  "q": "Christ is this for us: the one who stands between us and God to reconcile us.",
+  "a": "mediator",
+  "why": "Christ is our mediator. A mediator stands in the middle, between two sides."
+ },
+ {
+  "p": 2,
+  "q": "To set apart, consecrate yourself, or keep yourself holy.",
+  "a": "sanctify",
+  "why": "Sanctify means to set apart or keep holy. Think of a sanctuary, a place set apart for God."
+ },
+ {
+  "p": 2,
+  "q": "A word that means wisdom.",
+  "a": "discernment",
+  "why": "Discernment is the word that means wisdom."
+ },
+ {
+  "p": 2,
+  "q": "The act of turning away God's wrath.",
+  "a": "propitiation",
+  "why": "Propitiation is the act of turning away God's wrath."
+ },
+ {
+  "p": 2,
+  "q": "Made alive again.",
+  "a": "regenerated",
+  "why": "Regenerated means made alive again. Re means again, as in redo."
+ },
+ {
+  "p": 3,
+  "q": "The name that means \"father of many nations.\"",
+  "a": "Abraham",
+  "why": "Abraham means \"father of many nations.\""
+ },
+ {
+  "p": 3,
+  "q": "The name that means \"King of righteousness.\"",
+  "a": "Melchizedek",
+  "why": "Melchizedek means \"King of righteousness.\""
+ },
+ {
+  "p": 3,
+  "q": "Abraham and Sarah laughed, so God gave their son this name, which means \"laughter.\"",
+  "a": "Isaac",
+  "why": "Isaac means \"laughter.\" Abraham and Sarah laughed when God promised them a son."
+ },
+ {
+  "p": 3,
+  "q": "The name that means \"God hears.\"",
+  "a": "Ishmael",
+  "why": "Ishmael means \"God hears.\" God heard Hagar's suffering."
+ },
+ {
+  "p": 3,
+  "q": "The name that means \"heel grabber.\"",
+  "a": "Jacob",
+  "why": "Jacob means \"heel grabber.\" His twin, Esau, is \"hairy.\""
+ },
+ {
+  "p": 3,
+  "q": "The name that means \"hairy.\"",
+  "a": "Esau",
+  "why": "Esau means \"hairy.\" His twin, Jacob, is \"heel grabber.\""
+ },
+ {
+  "p": 3,
+  "q": "Jacob's God-given name, which means \"he struggles with God.\"",
+  "a": "Israel",
+  "why": "Israel means \"he struggles with God.\" Jacob got the name after he wrestled with God at Peniel."
+ },
+ {
+  "p": 3,
+  "q": "The Hebrew name for God, written \"the LORD\" in our Bibles.",
+  "a": "Yahweh",
+  "why": "Yahweh is the Hebrew name for God. Our Bibles write it as \"the LORD.\""
+ },
+ {
+  "p": 3,
+  "q": "God told her that two nations were in her womb.",
+  "a": "Rebekah",
+  "why": "God told Rebekah that two nations were in her womb. Her twins were Esau and Jacob."
+ },
+ {
+  "p": 3,
+  "q": "His firm belief in God's sovereignty freed him from bitterness and revenge.",
+  "a": "Joseph",
+  "why": "Joseph. His brothers sold him, but his belief in God's sovereignty freed him from bitterness and revenge."
+ },
+ {
+  "p": 4,
+  "q": "Jacob dreamed of a ladder to heaven here. The name means \"the house of God.\"",
+  "a": "Bethel",
+  "why": "Bethel, \"the house of God,\" is where Jacob dreamed of the ladder. The wrestling was at Peniel."
+ },
+ {
+  "p": 4,
+  "q": "Jacob wrestled with God here. The name means \"the face of God.\"",
+  "a": "Peniel",
+  "why": "Peniel, \"the face of God,\" is where Jacob wrestled with God. The ladder dream was at Bethel."
+ },
+ {
+  "p": 4,
+  "q": "God provided a ram here. The name means \"the LORD will provide.\"",
+  "a": "Jehovah Jireh",
+  "why": "Jehovah Jireh means \"the LORD will provide.\" God provided a ram there."
+ },
+ {
+  "p": 4,
+  "q": "Israel finally entered the Promised Land here.",
+  "a": "Gilgal",
+  "why": "Israel finally entered the Promised Land at Gilgal."
+ },
+ {
+  "p": 4,
+  "q": "Joshua piled up stones here to remind Israel about their sin.",
+  "a": "Achor",
+  "why": "Achor. Trick: Achor starts like Achan, and it was Achan's sin."
+ },
+ {
+  "p": 4,
+  "q": "The men piled up 12 stones here to remind their children.",
+  "a": "Gilgal",
+  "why": "Gilgal again. The men piled up 12 stones there to remind their children."
+ },
+ {
+  "p": 4,
+  "q": "The monument here had the Law of Moses on it.",
+  "a": "Mt. Ebal",
+  "why": "The monument on Mt. Ebal had the Law of Moses."
+ },
+ {
+  "p": 4,
+  "q": "The monument here was to remember Israel's covenant with God.",
+  "a": "Shechem",
+  "why": "The monument at Shechem was to remember Israel's covenant with God."
+ },
+ {
+  "p": 5,
+  "q": "What did God create on Day 1?",
+  "a": "matter and light",
+  "why": "Day 1 is matter and light."
+ },
+ {
+  "p": 5,
+  "q": "What did God create on Day 2?",
+  "a": "the atmosphere",
+  "why": "Day 2 is the atmosphere, the sky."
+ },
+ {
+  "p": 5,
+  "q": "What did God create on Day 3?",
+  "a": "dry land and plants",
+  "why": "Day 3 is dry land and plants."
+ },
+ {
+  "p": 5,
+  "q": "What did God create on Day 4?",
+  "a": "the sun, moon, and stars",
+  "why": "Day 4 is the sun, moon, and stars. Trick: Day 1 is light, and Day 4 puts the lights in the sky."
+ },
+ {
+  "p": 5,
+  "q": "What did God create on Day 5?",
+  "a": "fish and fowl",
+  "why": "Day 5 is fish and fowl. Trick: five, fish, and fowl all start with F."
+ },
+ {
+  "p": 5,
+  "q": "What did God create on Day 6?",
+  "a": "land animals and man",
+  "why": "Day 6 is land animals and man. Trick: Day 3 is dry land, and Day 6 fills the land."
+ },
+ {
+  "p": 6,
+  "q": "The first plague.",
+  "a": "blood",
+  "why": "Blood is first. Trick for all ten, by first letter: Big Frogs Give Flies Lots of Bites. Hungry Locusts Darken Days."
+ },
+ {
+  "p": 6,
+  "q": "The second plague.",
+  "a": "frogs",
+  "why": "Frogs are second: blood, then frogs."
+ },
+ {
+  "p": 6,
+  "q": "The third plague.",
+  "a": "gnats",
+  "why": "Gnats are third: blood, frogs, gnats."
+ },
+ {
+  "p": 6,
+  "q": "The fourth plague.",
+  "a": "flies",
+  "why": "Flies are fourth. The two bugs come together: gnats, then flies."
+ },
+ {
+  "p": 6,
+  "q": "The fifth plague.",
+  "a": "livestock disease",
+  "why": "Livestock disease is fifth, the halfway point."
+ },
+ {
+  "p": 6,
+  "q": "The sixth plague.",
+  "a": "boils",
+  "why": "Boils are sixth. First the animals got sick, then the people got boils."
+ },
+ {
+  "p": 6,
+  "q": "The seventh plague.",
+  "a": "hail",
+  "why": "Hail is seventh: boils, then hail."
+ },
+ {
+  "p": 6,
+  "q": "The eighth plague.",
+  "a": "locusts",
+  "why": "Locusts are eighth, right after the hail."
+ },
+ {
+  "p": 6,
+  "q": "The ninth plague.",
+  "a": "darkness",
+  "why": "Darkness is ninth, right before the last plague."
+ },
+ {
+  "p": 6,
+  "q": "The tenth plague.",
+  "a": "death of the firstborn",
+  "why": "The death of the firstborn is tenth and last. Remember: Big Frogs Give Flies Lots of Bites. Hungry Locusts Darken Days."
+ },
+ {
+  "p": 7,
+  "q": "The feast that celebrates the central event in Israel's history.",
+  "a": "Passover",
+  "why": "Passover celebrates the central event in Israel's history, when God brought Israel out of Egypt."
+ },
+ {
+  "p": 7,
+  "q": "The feast that remembers God's provision of the harvest and the giving of the Law.",
+  "a": "Pentecost",
+  "why": "Pentecost remembers God's provision of the harvest and the giving of the Law."
+ },
+ {
+  "p": 7,
+  "q": "The feast that remembered Israel's time in the wilderness.",
+  "a": "Feast of Tabernacles",
+  "why": "The Feast of Tabernacles. A tabernacle is a tent, and Israel lived in tents in the wilderness."
+ },
+ {
+  "p": 7,
+  "q": "The day that removed the sin of the whole nation.",
+  "a": "Day of Atonement",
+  "why": "The Day of Atonement removed the sin of the whole nation."
+ },
+ {
+  "p": 7,
+  "q": "How God commands Christians to celebrate the central event in the New Testament.",
+  "a": "Communion",
+  "why": "Communion is how Christians remember Christ's sacrifice, the central event in the New Testament."
+ },
+ {
+  "p": 8,
+  "q": "The first judge.",
+  "a": "Othniel",
+  "why": "Othniel was the first judge. Trick: Othniel opens the list."
+ },
+ {
+  "p": 8,
+  "q": "He was left-handed and defeated the Moabites.",
+  "a": "Ehud",
+  "why": "Ehud was left-handed, and he defeated the Moabites."
+ },
+ {
+  "p": 8,
+  "q": "Killed Sisera with a tent peg.",
+  "a": "Jael",
+  "why": "Jael killed Sisera with a tent peg. Trick: Jael rhymes with nail, and a tent peg is like a big nail."
+ },
+ {
+  "p": 8,
+  "q": "Had his army reduced to 300 men before the battle.",
+  "a": "Gideon",
+  "why": "Gideon's army was cut down to 300 men before the battle."
+ },
+ {
+  "p": 8,
+  "q": "Killed 1,000 men with a donkey's jawbone.",
+  "a": "Samson",
+  "why": "Samson killed 1,000 men with a donkey's jawbone. Shamgar is the 600 with a cattle prod."
+ },
+ {
+  "p": 8,
+  "q": "Refused to lead the army unless Deborah went with him.",
+  "a": "Barak",
+  "why": "Barak refused to lead the army unless Deborah went with him."
+ },
+ {
+  "p": 8,
+  "q": "Made a terrible vow to God and had to sacrifice his daughter.",
+  "a": "Jephthah",
+  "why": "Jephthah made a terrible vow to God and had to sacrifice his daughter."
+ },
+ {
+  "p": 8,
+  "q": "Killed 600 Philistines with a cattle prod.",
+  "a": "Shamgar",
+  "why": "Shamgar killed 600 Philistines with a cattle prod. Samson is the 1,000 with a jawbone."
+ },
+ {
+  "p": 8,
+  "q": "Probably the godliest judge.",
+  "a": "Deborah",
+  "why": "Deborah was probably the godliest judge."
+ },
+ {
+  "p": 8,
+  "q": "He assassinated King Eglon with a hidden sword.",
+  "a": "Ehud",
+  "why": "Ehud assassinated King Eglon with a hidden sword. Trick: Ehud and Eglon both start with E."
+ },
+ {
+  "p": 8,
+  "q": "Betrayed a judge by cutting his hair.",
+  "a": "Delilah",
+  "why": "Delilah did the cutting. Samson was the judge she betrayed, so Samson is not the answer."
+ },
+ {
+  "p": 8,
+  "q": "Tore down his father's altar of Baal and the pole of Asherah.",
+  "a": "Gideon",
+  "why": "Gideon tore down his father's altar of Baal and the pole of Asherah."
+ },
+ {
+  "p": 8,
+  "q": "Served the Lord before becoming a judge.",
+  "a": "Deborah",
+  "why": "Deborah served the Lord before becoming a judge."
+ },
+ {
+  "p": 8,
+  "q": "A Nazarite from birth who violated his vows.",
+  "a": "Samson",
+  "why": "Samson was a Nazarite from birth, and he violated his vows."
+ },
+ {
+  "p": 8,
+  "q": "God's weapon to save Israel from the Ammonites.",
+  "a": "Jephthah",
+  "why": "Jephthah was God's weapon to save Israel from the Ammonites."
+ },
+ {
+  "p": 8,
+  "q": "Made a gold ephod that became a snare.",
+  "a": "Gideon",
+  "why": "Gideon made a gold ephod that became a snare."
+ },
+ {
+  "p": 8,
+  "q": "His wife was given to another man, so he burned their fields.",
+  "a": "Samson",
+  "why": "Samson. His wife was given to another man, so he burned the Philistines' fields."
+ },
+ {
+  "p": 9,
+  "q": "\"The ______ of the LORD ...\" (Proverbs 1:7)",
+  "a": "fear",
+  "why": "Proverbs 1:7 begins: \"The fear of the LORD ...\""
+ },
+ {
+  "p": 9,
+  "q": "\"... is the beginning of ______ ...\" (Proverbs 1:7)",
+  "a": "knowledge",
+  "why": "\"The fear of the LORD is the beginning of knowledge ...\""
+ },
+ {
+  "p": 9,
+  "q": "\"... but ______ despise ...\" (Proverbs 1:7)",
+  "a": "fools",
+  "why": "\"... but fools despise ...\""
+ },
+ {
+  "p": 9,
+  "q": "\"... despise ______ and instruction.\" (Proverbs 1:7)",
+  "a": "wisdom",
+  "why": "The whole verse: \"The fear of the LORD is the beginning of knowledge: but fools despise wisdom and instruction.\""
+ },
+ {
+  "p": 9,
+  "q": "\"And he ______ in the LORD ...\" (Genesis 15:6)",
+  "a": "believed",
+  "why": "Genesis 15:6 begins: \"And he believed in the LORD ...\" The he is Abram."
+ },
+ {
+  "p": 9,
+  "q": "\"... and He counted (credited) it to him for ______.\" (Genesis 15:6)",
+  "a": "righteousness",
+  "why": "The whole verse: \"And he believed in the LORD; and He counted it to him for righteousness.\""
+ },
+ {
+  "p": 9,
+  "q": "\"For by ______ are ye saved (you have been saved) ...\" (Ephesians 2:8)",
+  "a": "grace",
+  "why": "Ephesians 2:8 begins: \"For by grace are ye saved ...\""
+ },
+ {
+  "p": 9,
+  "q": "\"... are ye saved through ______ ...\" (Ephesians 2:8)",
+  "a": "faith",
+  "why": "\"For by grace are ye saved through faith ...\" Trick: by grace, through faith."
+ },
+ {
+  "p": 9,
+  "q": "\"... and that not of yourselves: it is the ______ of God ...\" (Ephesians 2:8)",
+  "a": "gift",
+  "why": "\"... and that not of yourselves: it is the gift of God ...\""
+ },
+ {
+  "p": 9,
+  "q": "\"Not of ______, lest any man should boast.\" (Ephesians 2:9)",
+  "a": "works",
+  "why": "The whole passage: \"For by grace are ye saved through faith; and that not of yourselves: it is the gift of God: Not of works, lest any man should boast.\""
+ },
+ {
+  "p": 10,
+  "q": "\"But He was wounded (pierced) for our ______ ...\" (Isaiah 53:5)",
+  "a": "transgressions",
+  "why": "Isaiah 53:5 begins: \"But He was wounded for our transgressions ...\""
+ },
+ {
+  "p": 10,
+  "q": "\"... He was bruised (crushed) for our ______ ...\" (Isaiah 53:5)",
+  "a": "iniquities",
+  "why": "\"... He was bruised for our iniquities ...\" Wounded goes with transgressions, and bruised goes with iniquities."
+ },
+ {
+  "p": 10,
+  "q": "\"... the chastisement (punishment) of our ______ was upon Him ...\" (Isaiah 53:5)",
+  "a": "peace",
+  "why": "\"... the chastisement of our peace was upon Him ...\" His punishment brought us peace."
+ },
+ {
+  "p": 10,
+  "q": "\"... and with His stripes (wounds) we are ______.\" (Isaiah 53:5)",
+  "a": "healed",
+  "why": "The whole verse: \"But He was wounded for our transgressions, He was bruised for our iniquities: the chastisement of our peace was upon Him; and with His stripes we are healed.\""
+ },
+ {
+  "p": 10,
+  "q": "\"For unto us a ______ is born ...\" (Isaiah 9:6)",
+  "a": "child",
+  "why": "Isaiah 9:6 begins: \"For unto us a child is born ...\""
+ },
+ {
+  "p": 10,
+  "q": "\"... unto us a ______ is given ...\" (Isaiah 9:6)",
+  "a": "son",
+  "why": "\"For unto us a child is born, unto us a son is given ...\" Trick: a child is born, a son is given."
+ },
+ {
+  "p": 10,
+  "q": "\"... and the government shall be upon His ______ ...\" (Isaiah 9:6)",
+  "a": "shoulder",
+  "why": "\"... and the government shall be upon His shoulder ...\""
+ },
+ {
+  "p": 10,
+  "q": "\"... and His name shall be called Wonderful, ______, The mighty God ...\" (Isaiah 9:6)",
+  "a": "Counselor",
+  "why": "\"... and His name shall be called Wonderful, Counselor, The mighty God ...\""
+ },
+ {
+  "p": 10,
+  "q": "\"... The everlasting Father, The ______ of Peace.\" (Isaiah 9:6)",
+  "a": "Prince",
+  "why": "\"... The mighty God, The everlasting Father, The Prince of Peace.\""
+ },
+ {
+  "p": 10,
+  "q": "\"... upon the throne of ______ ...\" (Isaiah 9:7)",
+  "a": "David",
+  "why": "Isaiah 9:7: \"Of the increase of His government and peace there shall be no end, upon the throne of David ...\""
+ },
+ {
+  "p": 11,
+  "q": "\"You shall not steal.\"",
+  "a": "eighth",
+  "why": "Eighth. Six to ten go: murder, adultery, steal, false witness, covet."
+ },
+ {
+  "p": 11,
+  "q": "\"Honor your father and your mother.\"",
+  "a": "fifth",
+  "why": "Fifth. The first four are about God. The fifth starts the ones about people, and it begins at home with your parents."
+ },
+ {
+  "p": 11,
+  "q": "\"You shall have no other gods before Me.\"",
+  "a": "first",
+  "why": "First. God comes first: no other gods before Him."
+ },
+ {
+  "p": 11,
+  "q": "\"You shall not covet.\"",
+  "a": "tenth",
+  "why": "Tenth and last. Six to ten go: murder, adultery, steal, false witness, covet."
+ },
+ {
+  "p": 11,
+  "q": "\"Remember the Sabbath day, to keep it holy.\"",
+  "a": "fourth",
+  "why": "Fourth. The first four are about God: no other gods, no idols, His name, the Sabbath."
+ },
+ {
+  "p": 11,
+  "q": "\"You shall not murder.\"",
+  "a": "sixth",
+  "why": "Sixth. Six to ten go: murder, adultery, steal, false witness, covet."
+ },
+ {
+  "p": 11,
+  "q": "\"You shall not make a carved image (an idol).\"",
+  "a": "second",
+  "why": "Second. First no other gods, then no idols."
+ },
+ {
+  "p": 11,
+  "q": "\"You shall not bear false witness.\"",
+  "a": "ninth",
+  "why": "Ninth. Six to ten go: murder, adultery, steal, false witness, covet."
+ },
+ {
+  "p": 11,
+  "q": "\"You shall not take the LORD's name in vain.\"",
+  "a": "third",
+  "why": "Third. The first four are about God: no other gods, no idols, His name, the Sabbath."
+ },
+ {
+  "p": 11,
+  "q": "\"You shall not commit adultery.\"",
+  "a": "seventh",
+  "why": "Seventh. Six to ten go: murder, adultery, steal, false witness, covet."
+ }
+];
+
+const LET = "ABCDEFGHIJ";
+const LS_KEY = PAGE_KEY;
+const N = QS.length;
+const app = document.getElementById("app");
+const tallyEl = document.getElementById("tally");
+const jumpBtn = document.getElementById("jump");
+let S = null; // { v, name, ans: { questionIndex: choiceIndex }, finished }
+
+function esc(s) { return String(s).replace(/[&<>"]/g, m => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m])); }
+function fresh(name) { return { v: QV, name: name || "Max", ans: {}, finished: false }; }
+function save() { try { localStorage.setItem(LS_KEY, JSON.stringify(S)); } catch (e) {} }
+function load() { try { const t = localStorage.getItem(LS_KEY); return t ? JSON.parse(t) : null; } catch (e) { return null; } }
+
+function options(i) { const q = QS[i], part = PARTS[q.p]; return part.type === "mc" ? q.c : part.type === "tf" ? ["True", "False"] : part.bank; }
+function correct(i) { const q = QS[i], part = PARTS[q.p]; return part.type === "mc" ? q.a : part.type === "tf" ? (q.a ? 0 : 1) : part.bank.indexOf(q.a); }
+function label(i, o) { const part = PARTS[QS[i].p]; return part.type === "tf" || part.plain ? options(i)[o] : LET[o] + ". " + options(i)[o]; }
+function answeredCount() { return Object.keys(S.ans).length; }
+function rightCount() { return Object.keys(S.ans).filter(k => S.ans[k] === correct(Number(k))).length; }
+function grade(pct) { return pct >= 90 ? "A" : pct >= 80 ? "B" : pct >= 70 ? "C" : pct >= 60 ? "D" : "F"; }
+function valid(d) {
+  return !!d && d.v === QV && !!d.ans && typeof d.ans === "object" &&
+    Object.keys(d.ans).every(k => /^\d+$/.test(k) && Number(k) < N && Number.isInteger(d.ans[k]) && d.ans[k] >= 0 && d.ans[k] < options(Number(k)).length);
+}
+
+// bank terms already revealed as the answer to a question in the same bank (each term is used once)
+function usedTerms(p) { const used = new Set(); QS.forEach((q, i) => { if (q.p === p && S.ans[i] !== undefined) used.add(correct(i)); }); return used; }
+
+function qHtml(i) {
+  const q = QS[i], part = PARTS[q.p], opts = options(i);
+  const picked = S.ans[i], done = picked !== undefined, right = correct(i);
+  const used = part.type === "bank" && !part.reuse && !done ? usedTerms(q.p) : null;
+  const buttons = opts.map((o, k) => {
+    let cls = "choice", mark = part.type === "tf" ? o[0] : part.plain ? "" : LET[k];
+    if (done) {
+      if (k === right) { cls += " right"; mark = "&#10003;"; }
+      else if (k === picked) { cls += " wrong"; mark = "&#10007;"; }
+      else cls += " dim";
+    } else if (used && used.has(k)) cls += " used";
+    return `<button type="button" class="${cls}" data-q="${i}" data-o="${k}"${done ? " disabled" : ""}>${mark ? `<span class="k">${mark}</span>` : ""}<span>${esc(o)}</span></button>`;
+  }).join("");
+  const ok = done && picked === right;
+  const fb = !done ? "" : `<div class="fb ${ok ? "ok" : "no"}" role="status">
+      <div class="t">${ok ? "Correct!" : "Not quite."}</div>
+      ${ok ? "" : `<div class="ans">The answer is: ${esc(label(i, right))}</div>`}
+      <div class="why">${esc(q.why)}</div></div>`;
+  return `<div class="stem"><span class="qn">${i + 1}.</span> ${esc(q.q)}</div><div class="choices ${part.type}">${buttons}</div>${fb}`;
+}
+
+function renderAll() {
+  let h = `<div class="card intro">
+    <div class="namerow"><label for="name">Name</label><input type="text" id="name" value="${esc(S.name)}" autocomplete="off" autocapitalize="words" autocorrect="off" spellcheck="false" enterkeyhint="done"></div>
+    <p class="lead">${N} questions, 1 point each.</p>${PAGE_NOTE ? `
+    <p>${esc(PAGE_NOTE)}</p>` : ""}
+    <p>Tap an answer and you see right away if you got it, what the right answer is, and why. Your first tap is the one that counts, so read every choice. Your final grade shows at the bottom when all ${N} are answered.</p>
+  </div>`;
+  PARTS.forEach((part, p) => {
+    const idx = QS.map((_, i) => i).filter(i => QS[i].p === p);
+    h += `<section class="part"><div class="ph"><h2>${esc(part.title)}</h2><span>Questions ${idx[0] + 1} to ${idx[idx.length - 1] + 1}</span></div><p class="instr">${esc(part.instr)}</p>`;
+    idx.forEach(i => { h += `<div class="q card" id="q${i + 1}">${qHtml(i)}</div>`; });
+    h += `</section>`;
+  });
+  h += `<div id="results"></div><div class="row end"><button class="link" id="reset" type="button">Start over</button></div>`;
+  app.innerHTML = h;
+  document.getElementById("name").addEventListener("input", e => { S.name = e.target.value.trim() || "Max"; save(); });
+  document.getElementById("name").addEventListener("keydown", e => { if (e.key === "Enter") e.target.blur(); }); // Done on the phone keyboard closes it
+  const reset = document.getElementById("reset");
+  let armed = null;
+  reset.addEventListener("click", () => {
+    if (armed) { clearTimeout(armed); armed = null; startOver(); return; }
+    reset.textContent = "Tap again to erase every answer";
+    armed = setTimeout(() => { armed = null; reset.textContent = "Start over"; }, 3000);
+  });
+  renderResults(false);
+  updateTally();
+}
+
+function updateTally() {
+  const n = answeredCount(), r = rightCount();
+  if (S.finished) {
+    tallyEl.innerHTML = `<span>Final grade: ${Math.round(100 * r / N)}%</span><span>${r} of ${N} correct</span>`;
+    jumpBtn.textContent = "See my grade";
+  } else {
+    tallyEl.innerHTML = `<span>Right: ${r}</span><span>Answered ${n} of ${N}</span>`;
+    jumpBtn.textContent = "Next unanswered";
+  }
+}
+
+function answer(i, o) {
+  if (S.ans[i] !== undefined) return;
+  S.ans[i] = o;
+  blip(o === correct(i));
+  const box = document.getElementById("q" + (i + 1));
+  box.innerHTML = qHtml(i);
+  if (PARTS[QS[i].p].type === "bank" && !PARTS[QS[i].p].reuse) {
+    QS.forEach((q, k) => { if (q.p === QS[i].p && S.ans[k] === undefined) document.getElementById("q" + (k + 1)).innerHTML = qHtml(k); });
+  }
+  const last = answeredCount() === N;
+  if (last) S.finished = true;
+  save();
+  updateTally();
+  if (last) { renderResults(true); return; }
+  const fb = box.querySelector(".fb");
+  if (fb && fb.scrollIntoView) fb.scrollIntoView({ block: "nearest", behavior: "smooth" });
+}
+
+function renderResults(announce) {
+  const el = document.getElementById("results");
+  if (!S.finished) {
+    el.innerHTML = `<div class="pending">Your final grade shows here when all ${N} questions are answered.</div>`;
+    return;
+  }
+  const right = rightCount();
+  const pct = Math.round(100 * right / N);
+  const g = grade(pct), isA = g === "A";
+  const name = esc(S.name || "Max");
+  const misses = QS.map((_, i) => i).filter(i => S.ans[i] !== correct(i));
+  const verdict = isA
+    ? `${name}, that is an A. ${right} out of ${N}. Fireworks earned.`
+    : `${name}, that is ${g === "F" ? "an" : "a"} ${g}. ${right} out of ${N}. Womp womp. Go over the misses below and take it again.`;
+  el.innerHTML = `<div class="card${isA ? "" : " shake"}">
+    <div class="eyebrow">Final grade</div>
+    <div class="score"><div class="big">${pct}%</div><div><div class="grade">Grade: ${g}</div><div>${right} of ${N} correct</div></div></div>
+    <p class="verdict">${verdict}</p>
+    ${misses.length ? `<h3>Missed questions</h3>` + misses.map(i => `<div class="miss">
+        <div class="q">${i + 1}. ${esc(QS[i].q)}</div>
+        <div class="you">Your answer: ${esc(label(i, S.ans[i]))}</div>
+        <div class="ans">Correct: ${esc(label(i, correct(i)))}</div>
+        <div class="why">${esc(QS[i].why)}</div></div>`).join("") : `<p>Nothing missed. Perfect score.</p>`}
+    <div class="row"><button class="btn" id="again" type="button">Take it again</button><button class="btn ghost" id="replay" type="button">Play that sound again</button></div>
+  </div>`;
+  const who = S.name;
+  document.getElementById("again").addEventListener("click", startOver);
+  document.getElementById("replay").addEventListener("click", () => isA ? celebrate(who) : wompWomp());
+  if (announce) {
+    el.scrollIntoView({ block: "start" });
+    isA ? celebrate(who) : wompWomp();
+  }
+}
+
+function startOver() {
+  stopFx();
+  S = fresh(S ? S.name : "Max");
+  save();
+  renderAll();
+  window.scrollTo({ top: 0 });
+}
+
+app.addEventListener("click", e => {
+  const b = e.target.closest ? e.target.closest(".choice") : null;
+  if (!b || b.disabled) return;
+  answer(Number(b.dataset.q), Number(b.dataset.o));
+});
+jumpBtn.addEventListener("click", () => {
+  if (S.finished) { document.getElementById("results").scrollIntoView({ block: "start" }); return; }
+  for (let i = 0; i < N; i++) if (S.ans[i] === undefined) { document.getElementById("q" + (i + 1)).scrollIntoView({ block: "start" }); return; }
+});
+
+// iPhone: after the screen locks, a call comes in or another app takes the sound, the sound engine can stay paused.
+// Wake it on the next tap so the chimes and the final cheer or womp womp still play.
+document.addEventListener("click", () => {
+  try { if (AC && AC.state !== "running" && AC.state !== "closed") { const p = AC.resume(); if (p && p.catch) p.catch(() => {}); } } catch (e) {}
+}, true);
+
+// a short rising chime for a right answer, a low note for a miss
+function blip(ok) {
+  try {
+    if (!AC) primeAudio();
+    if (!AC) return;
+    if (AC.state === "suspended") AC.resume();
+    let t = AC.currentTime + 0.01;
+    (ok ? [[660, 0.09], [880, 0.16]] : [[196, 0.24]]).forEach(([f, d]) => {
+      const o = AC.createOscillator(); o.type = ok ? "sine" : "triangle"; o.frequency.setValueAtTime(f, t);
+      const g = AC.createGain(); g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.22, t + 0.015); g.gain.exponentialRampToValueAtTime(0.0001, t + d);
+      o.connect(g).connect(AC.destination); o.start(t); o.stop(t + d + 0.02);
+      t += d;
+    });
+  } catch (e) {}
+}
+
+/* ---------- sound, all synthesized, no files ---------- */
+let AC = null;
+function primeAudio() {
+  try {
+    AC = AC || new (window.AudioContext || window.webkitAudioContext)();
+    if (AC.state === "suspended") AC.resume();
+    const o = AC.createOscillator(); const g = AC.createGain(); g.gain.value = 0.0001; o.connect(g).connect(AC.destination); o.start(); o.stop(AC.currentTime + 0.02);
+  } catch (e) {}
+  try { if (window.speechSynthesis) { const u = new SpeechSynthesisUtterance(" "); u.volume = 0; speechSynthesis.speak(u); } } catch (e) {}
+}
+function say(text, opts) {
+  try {
+    if (!window.speechSynthesis) return;
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.rate = opts.rate || 1; u.pitch = opts.pitch || 1; u.volume = 1;
+    speechSynthesis.speak(u);
+  } catch (e) {}
+}
+function noiseBuffer(sec) {
+  const n = Math.floor(AC.sampleRate * sec); const b = AC.createBuffer(1, n, AC.sampleRate); const d = b.getChannelData(0);
+  let last = 0; for (let i = 0; i < n; i++) { const w = Math.random() * 2 - 1; last = (last + 0.02 * w) / 1.02; d[i] = last * 3.5; }
+  return b;
+}
+function fart(t0, dur, base) {
+  // a sputtering low tone: sawtooth with falling pitch, fast amplitude wobble, through a low-pass filter
+  const o = AC.createOscillator(); o.type = "sawtooth";
+  o.frequency.setValueAtTime(base, t0); o.frequency.exponentialRampToValueAtTime(base * 0.45, t0 + dur);
+  const lp = AC.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.setValueAtTime(900, t0); lp.frequency.exponentialRampToValueAtTime(220, t0 + dur); lp.Q.value = 6;
+  const g = AC.createGain(); g.gain.setValueAtTime(0.0001, t0); g.gain.exponentialRampToValueAtTime(0.9, t0 + 0.04); g.gain.setValueAtTime(0.9, t0 + dur * 0.7); g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+  const lfo = AC.createOscillator(); lfo.type = "square"; lfo.frequency.setValueAtTime(14, t0); lfo.frequency.linearRampToValueAtTime(7, t0 + dur);
+  const lg = AC.createGain(); lg.gain.value = 0.45; lfo.connect(lg).connect(g.gain);
+  const ns = AC.createBufferSource(); ns.buffer = noiseBuffer(dur); const ng = AC.createGain(); ng.gain.setValueAtTime(0.25, t0); ng.gain.exponentialRampToValueAtTime(0.001, t0 + dur);
+  const nf = AC.createBiquadFilter(); nf.type = "bandpass"; nf.frequency.value = 180; nf.Q.value = 1.2;
+  o.connect(lp).connect(g).connect(AC.destination); ns.connect(nf).connect(ng).connect(AC.destination);
+  o.start(t0); o.stop(t0 + dur + 0.05); lfo.start(t0); lfo.stop(t0 + dur + 0.05); ns.start(t0); ns.stop(t0 + dur + 0.05);
+}
+function trombone(t0) {
+  // sad trombone: four falling "wah" notes, the last one sliding down and wobbling
+  const notes = [[233, 0.45], [220, 0.45], [207, 0.45], [196, 1.3]];
+  let t = t0;
+  notes.forEach(([f, d], i) => {
+    const o = AC.createOscillator(); o.type = "sawtooth"; o.frequency.setValueAtTime(f, t);
+    if (i === 3) o.frequency.exponentialRampToValueAtTime(f * 0.78, t + d);
+    const lp = AC.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.setValueAtTime(500, t); lp.frequency.linearRampToValueAtTime(1500, t + d * 0.3); lp.frequency.linearRampToValueAtTime(400, t + d);
+    const g = AC.createGain(); g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.5, t + 0.05); g.gain.setValueAtTime(0.5, t + d - 0.08); g.gain.exponentialRampToValueAtTime(0.0001, t + d);
+    if (i === 3) { const v = AC.createOscillator(); v.frequency.value = 6; const vg = AC.createGain(); vg.gain.value = 9; v.connect(vg).connect(o.frequency); v.start(t); v.stop(t + d); }
+    o.connect(lp).connect(g).connect(AC.destination); o.start(t); o.stop(t + d + 0.02);
+    t += d + 0.06;
+  });
+  return t;
+}
+function wompWomp() {
+  try {
+    primeAudio();
+    const t0 = AC.currentTime + 0.05;
+    const tEnd = trombone(t0);
+    fart(tEnd + 0.15, 1.6, 95);        // the big one
+    fart(tEnd + 1.9, 0.5, 130);        // a little follow-up
+    fart(tEnd + 2.55, 0.9, 80);        // and the finish
+    setTimeout(() => say("womp womp", { rate: 0.7, pitch: 0.2 }), Math.max(0, (tEnd - AC.currentTime) * 1000 - 2300));
+  } catch (e) {}
+}
+function cheer(t0) {
+  // crowd roar: shaped noise swelling, plus two whistles and a few firework pops
+  const dur = 4.5;
+  const ns = AC.createBufferSource(); ns.buffer = noiseBuffer(dur);
+  const bp = AC.createBiquadFilter(); bp.type = "bandpass"; bp.frequency.setValueAtTime(600, t0); bp.frequency.linearRampToValueAtTime(1400, t0 + 1.2); bp.frequency.linearRampToValueAtTime(800, t0 + dur); bp.Q.value = 0.6;
+  const g = AC.createGain(); g.gain.setValueAtTime(0.0001, t0); g.gain.exponentialRampToValueAtTime(1.6, t0 + 0.6); g.gain.setValueAtTime(1.6, t0 + 2.5); g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+  ns.connect(bp).connect(g).connect(AC.destination); ns.start(t0); ns.stop(t0 + dur);
+  [0.5, 1.6].forEach(off => {
+    const o = AC.createOscillator(); o.type = "sine"; const t = t0 + off;
+    o.frequency.setValueAtTime(1800, t); o.frequency.linearRampToValueAtTime(2600, t + 0.25); o.frequency.linearRampToValueAtTime(1700, t + 0.6);
+    const wg = AC.createGain(); wg.gain.setValueAtTime(0.0001, t); wg.gain.exponentialRampToValueAtTime(0.18, t + 0.05); wg.gain.exponentialRampToValueAtTime(0.0001, t + 0.65);
+    o.connect(wg).connect(AC.destination); o.start(t); o.stop(t + 0.7);
+  });
+  for (let i = 0; i < 8; i++) {
+    const t = t0 + 0.3 + i * 0.5 + Math.random() * 0.2;
+    const p = AC.createBufferSource(); p.buffer = noiseBuffer(0.25);
+    const pg = AC.createGain(); pg.gain.setValueAtTime(0.9, t); pg.gain.exponentialRampToValueAtTime(0.0001, t + 0.25);
+    const pf = AC.createBiquadFilter(); pf.type = "lowpass"; pf.frequency.value = 500;
+    p.connect(pf).connect(pg).connect(AC.destination); p.start(t); p.stop(t + 0.3);
+  }
+}
+function celebrate(name) {
+  try { primeAudio(); cheer(AC.currentTime + 0.05); } catch (e) {}
+  setTimeout(() => say(`Way to go, ${name || "Max"}! That is an A!`, { rate: 1, pitch: 1.2 }), 700);
+  fireworks();
+}
+
+/* ---------- fireworks on canvas ---------- */
+let fxTimer = null, fxRaf = null;
+function stopFx() { const c = document.getElementById("fx"); c.hidden = true; if (fxRaf) cancelAnimationFrame(fxRaf); if (fxTimer) clearTimeout(fxTimer); fxRaf = fxTimer = null; }
+function fireworks() {
+  const c = document.getElementById("fx"); const ctx = c.getContext("2d");
+  const reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  c.hidden = false; c.width = window.innerWidth; c.height = window.innerHeight;
+  const colors = ["#253A7E", "#ffffff", "#CFCCCB", "#ff5a5f", "#ffd166", "#06d6a0", "#8ea1ea"];
+  let parts = []; const start = performance.now(); const life = reduce ? 1500 : 7000;
+  function burst() {
+    const x = c.width * (0.15 + Math.random() * 0.7), y = c.height * (0.15 + Math.random() * 0.5);
+    const col = colors[Math.floor(Math.random() * colors.length)];
+    for (let i = 0; i < 90; i++) { const a = Math.random() * Math.PI * 2, s = 2 + Math.random() * 5; parts.push({ x, y, vx: Math.cos(a) * s, vy: Math.sin(a) * s, l: 60 + Math.random() * 40, col }); }
+  }
+  function tick(now) {
+    ctx.fillStyle = "rgba(0,0,0,0.18)"; ctx.globalCompositeOperation = "destination-out"; ctx.fillRect(0, 0, c.width, c.height); ctx.globalCompositeOperation = "source-over";
+    if (Math.random() < (reduce ? 0.05 : 0.12) && now - start < life - 1500) burst();
+    parts.forEach(p => { p.x += p.vx; p.y += p.vy; p.vy += 0.06; p.vx *= 0.985; p.vy *= 0.985; p.l--; ctx.globalAlpha = Math.max(0, p.l / 100); ctx.fillStyle = p.col; ctx.fillRect(p.x, p.y, 3, 3); });
+    ctx.globalAlpha = 1; parts = parts.filter(p => p.l > 0);
+    if (now - start < life || parts.length) fxRaf = requestAnimationFrame(tick); else stopFx();
+  }
+  ctx.clearRect(0, 0, c.width, c.height); burst(); burst(); fxRaf = requestAnimationFrame(tick);
+}
+window.addEventListener("resize", () => { const c = document.getElementById("fx"); if (!c.hidden) { c.width = window.innerWidth; c.height = window.innerHeight; } });
+
+/* ---------- boot: a live update hands back the open test; otherwise pick up the one saved in this browser ---------- */
+function start(d) { S = valid(d) ? d : fresh("Max"); renderAll(); }
+try { window.claude?.hot?.snapshot(() => S); } catch (e) {}
+const boot = d => start(valid(d) ? d : load());
+window.claude?.hot?.ready ? window.claude.hot.ready(boot) : boot(window.claude?.hot?.data ?? null);
+</script>
+</body>
+</html>
