@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
 <meta name="format-detection" content="telephone=no">
-<meta name="description" content="Practice test for the 7th grade Bible semester 1 final: 150 questions, each one checked the moment it is answered.">
+<meta name="description" content="Practice test for the 7th grade Bible semester 1 final: 100 questions, each one checked the moment it is answered.">
 <style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0}img{max-width:100%}[hidden]{display:none!important}</style>
 <title>Bible final practice test</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -150,7 +150,7 @@ button, input { -webkit-appearance: none; appearance: none; border-radius: 0; to
   <div class="top">
     <div>
       <h1>Bible: Semester 1 Final</h1>
-      <div class="sub">Practice test. 150 questions, and every answer is checked the moment you tap it.</div>
+      <div class="sub">Practice test. 100 questions, and every answer is checked the moment you tap it.</div>
     </div>
     <div class="eyebrow">LCA 7th grade</div>
   </div>
@@ -164,14 +164,14 @@ button, input { -webkit-appearance: none; appearance: none; border-radius: 0; to
 </div>
 
 <script>
-// Bible semester 1 final practice test: 150 questions from the Sem 1 Study Guide (units 1 to 4) and the verses on the test.
+// Bible semester 1 final practice test: 100 questions, all from the Sem 1 Study Guide (units 1 to 4).
 // PARTS: type mc = four choices, tf = true or false, bank = pick from the part's word bank.
 //   reuse = a bank term can be the answer more than once, plain = bank terms shown without letters.
 // QS: p = part, q = question, c = choices (mc), a = answer (choice index, true or false, or bank term), why = one-line reason.
-const QV = "bible-sem1-final-list-v1";
+const QV = "bible-sem1-final-list-v2";
 const PAGE_KEY = "lca-bible-sem1-final-test";
-const PAGE_NOTE = "It covers all 115 study guide questions, the ten plagues in order, the judges, the memory verses and the Ten Commandments.";
-const PARTS = [{"type":"mc","title":"Part A: Multiple Choice","instr":"Tap one answer for each question."},{"type":"tf","title":"Part B: True or False","instr":"Tap True or False for each statement."},{"type":"bank","title":"Part C: Vocabulary","instr":"Tap the word that matches each meaning. Each word is used once.","bank":["covenant","discernment","election","mediator","propitiation","providence","regenerated","sanctify","sovereignty","theophany"]},{"type":"bank","title":"Part D: Names and People","instr":"Tap the name that matches. Each name is used once.","bank":["Abraham","Esau","Isaac","Ishmael","Israel","Jacob","Joseph","Melchizedek","Rebekah","Yahweh"]},{"type":"bank","reuse":true,"title":"Part E: Places","instr":"Tap the place that matches. A place can be used more than once.","bank":["Achor","Bethel","Gilgal","Jehovah Jireh","Mt. Ebal","Peniel","Shechem"]},{"type":"bank","title":"Part F: Days of Creation","instr":"Tap what God created on each day. Each answer is used once, and one is left over.","bank":["the atmosphere","dry land and plants","fish and fowl","God rested","land animals and man","matter and light","the sun, moon, and stars"]},{"type":"bank","title":"Part G: The Ten Plagues","instr":"Tap the plague that came at each number. Each plague is used once.","bank":["blood","boils","darkness","death of the firstborn","flies","frogs","gnats","hail","livestock disease","locusts"]},{"type":"bank","title":"Part H: Feasts","instr":"Tap the feast or celebration that matches. Each one is used once.","bank":["Communion","Day of Atonement","Feast of Tabernacles","Passover","Pentecost"]},{"type":"bank","reuse":true,"title":"Part I: The Judges","instr":"Tap the person who matches. A name can be used more than once. The letters match your study guide.","bank":["Barak","Deborah","Ehud","Gideon","Jael","Jephthah","Othniel","Samson","Shamgar","Delilah"]},{"type":"bank","title":"Part J: Memory Verses","instr":"Tap the missing word. Each word is used once. Wording follows the King James Version, with newer wording in parentheses.","bank":["believed","faith","fear","fools","gift","grace","knowledge","righteousness","wisdom","works"]},{"type":"bank","title":"Part K: More Verses","instr":"Tap the missing word. Each word is used once. Wording follows the King James Version, with newer wording in parentheses.","bank":["child","Counselor","David","healed","iniquities","peace","Prince","shoulder","son","transgressions"]},{"type":"bank","plain":true,"title":"Part L: Ten Commandments","instr":"From Exodus 20. Tap which commandment each one is. Each number is used once.","bank":["first","second","third","fourth","fifth","sixth","seventh","eighth","ninth","tenth"]}];
+const PAGE_NOTE = "Every question comes from your study guide, and all 115 study guide questions are covered.";
+const PARTS = [{"type":"mc","title":"Part A: Multiple Choice","instr":"Tap one answer for each question."},{"type":"tf","title":"Part B: True or False","instr":"Tap True or False for each statement."},{"type":"bank","title":"Part C: Vocabulary","instr":"Tap the word that matches each meaning. Each word is used once, and two are left over.","bank":["covenant","discernment","election","mediator","propitiation","providence","regenerated","sanctify","sovereignty","theophany"]},{"type":"bank","title":"Part D: Names and People","instr":"Tap the name that matches. Each name is used once, and two are left over.","bank":["Abraham","Esau","Isaac","Ishmael","Israel","Jacob","Joseph","Melchizedek","Rebekah","Yahweh"]},{"type":"bank","title":"Part E: Places","instr":"Tap the place that matches. Each place is used once.","bank":["Achor","Bethel","Gilgal","Jehovah Jireh","Mt. Ebal","Peniel","Shechem"]},{"type":"bank","title":"Part F: Days of Creation","instr":"Tap what God created on each day. Each answer is used once, and one is left over.","bank":["the atmosphere","dry land and plants","fish and fowl","God rested","land animals and man","matter and light","the sun, moon, and stars"]},{"type":"bank","title":"Part G: Feasts","instr":"Tap the feast or celebration that matches. Each one is used once.","bank":["Communion","Day of Atonement","Feast of Tabernacles","Passover","Pentecost"]},{"type":"bank","reuse":true,"title":"Part H: The Judges","instr":"Tap the person who matches. A name can be used more than once. The letters match your study guide.","bank":["Barak","Deborah","Ehud","Gideon","Jael","Jephthah","Othniel","Samson","Shamgar","Delilah"]}];
 const QS = [
  {
   "p": 0,
@@ -211,26 +211,38 @@ const QS = [
  },
  {
   "p": 0,
-  "q": "A student reads a passage closely, works out what it means, and then puts it into practice. Which list names those three steps of Bible study in order?",
+  "q": "According to Proverbs 1:7, what is the beginning of knowledge?",
   "c": [
-   "interpret, observe, apply",
-   "observe, apply, interpret",
-   "observe, interpret, apply",
-   "apply, interpret, observe"
+   "wisdom and instruction",
+   "the Law of Moses",
+   "the fear of the LORD",
+   "the love of the LORD"
   ],
   "a": 2,
+  "why": "Proverbs 1:7 says the fear of the LORD is the beginning of knowledge. Wisdom and instruction are what fools despise."
+ },
+ {
+  "p": 0,
+  "q": "A student reads a passage closely, works out what it means, and then puts it into practice. Which list names those three steps of Bible study in order?",
+  "c": [
+   "observe, interpret, apply",
+   "interpret, observe, apply",
+   "observe, apply, interpret",
+   "apply, interpret, observe"
+  ],
+  "a": 0,
   "why": "Observe, interpret, apply. See what it says, work out what it means, then do it."
  },
  {
   "p": 0,
   "q": "Reading the Bible in its normal sense is what kind of approach?",
   "c": [
-   "a literal approach",
    "a symbolic approach",
    "a hidden-code approach",
-   "a pick-and-choose approach"
+   "a pick-and-choose approach",
+   "a literal approach"
   ],
-  "a": 0,
+  "a": 3,
   "why": "A literal approach means reading the Bible in its normal sense."
  },
  {
@@ -238,11 +250,11 @@ const QS = [
   "q": "Who is the Creator, and what did He create everything out of?",
   "c": [
    "God; matter that was already there",
+   "God; nothing",
    "nature; nothing",
-   "God; light",
-   "God; nothing"
+   "God; light"
   ],
-  "a": 3,
+  "a": 1,
   "why": "God is the Creator, and He created everything out of nothing."
  },
  {
@@ -250,11 +262,11 @@ const QS = [
   "q": "God created every living thing to reproduce after its kind. According to the study guide, what does that make impossible?",
   "c": [
    "animals having more than one baby",
-   "evolution into different species",
    "plants growing from seeds",
+   "evolution into different species",
    "fish living in the sea"
   ],
-  "a": 1,
+  "a": 2,
   "why": "Everything reproduces after its kind, so evolution into different species is impossible."
  },
  {
@@ -262,83 +274,71 @@ const QS = [
   "q": "What makes man different from the animals?",
   "c": [
    "Man was made on a different day than the land animals.",
-   "Man is the only thing God made out of nothing.",
    "God made man in His own image.",
+   "Man is the only thing God made out of nothing.",
    "Man is the only creature that reproduces after its kind."
   ],
-  "a": 2,
+  "a": 1,
   "why": "Only man is made in God's image. Man and the land animals were both made on Day 6."
  },
  {
   "p": 0,
   "q": "Which of these is the Creation Mandate?",
   "c": [
-   "Go and make disciples of all nations.",
    "Be fruitful, multiply, fill the earth, and have dominion over it.",
+   "Go and make disciples of all nations.",
    "Remember the Sabbath day, to keep it holy.",
    "Leave your country and go to the land I will show you."
   ],
-  "a": 1,
+  "a": 0,
   "why": "A mandate is a command. At creation God said: be fruitful, multiply, fill the earth, and have dominion over it."
  },
  {
   "p": 0,
-  "q": "Who wrote the Torah, the first five books of the Bible?",
+  "q": "Who wrote the Torah, and where exactly is the protoevangelium, the first promise of a Savior?",
   "c": [
-   "Abraham",
-   "Joshua",
-   "David",
-   "Moses"
+   "Moses; Genesis 15:6",
+   "Abraham; Genesis 3:15",
+   "Joshua; Exodus 20",
+   "Moses; Genesis 3:15"
   ],
   "a": 3,
-  "why": "Moses wrote the Torah."
- },
- {
-  "p": 0,
-  "q": "Where exactly is the protoevangelium, the first promise of a Savior?",
-  "c": [
-   "Genesis 1:1",
-   "Genesis 3:15",
-   "Genesis 15:6",
-   "Exodus 20"
-  ],
-  "a": 1,
-  "why": "Genesis 3:15. Trick: proto means first, so it is the first promise of a Savior. Genesis 15:6 is the verse about Abram's faith."
+  "why": "Moses wrote the Torah, and the protoevangelium is Genesis 3:15. Trick: proto means first, so it is the first promise of a Savior."
  },
  {
   "p": 0,
   "q": "What are the three points of the story of Scripture, in order?",
   "c": [
-   "creation, fall, and redemption",
    "land, seed, and blessing",
-   "observe, interpret, and apply",
-   "creation, redemption, and fall"
+   "creation, redemption, and fall",
+   "creation, fall, and redemption",
+   "observe, interpret, and apply"
   ],
-  "a": 0,
+  "a": 2,
   "why": "Creation, fall, redemption. Land, seed, and blessing is the promise to Abraham."
  },
  {
   "p": 0,
-  "q": "According to the study guide, what is your only hope?",
+  "q": "The study guide says your only hope is a ______, and you get a right relationship with God by ______.",
   "c": [
-   "keeping the law",
-   "doing good works",
-   "a Redeemer",
-   "being born into Abraham's family"
+   "Redeemer; works",
+   "judge; faith",
+   "king; obedience",
+   "Redeemer; faith"
   ],
-  "a": 2,
-  "why": "Your only hope is a Redeemer. Nobody can earn a right relationship with God."
+  "a": 3,
+  "why": "Your only hope is a Redeemer, and a right relationship with God comes by faith, not by works."
  },
  {
   "p": 0,
   "q": "What are the three parts of the promise God made to Abraham?",
   "c": [
+   "land, seed, and blessing",
    "creation, fall, and redemption",
    "water, manna, and meat",
-   "land, law, and blessing",
-   "land, seed, and blessing"
+   "land, law, and blessing"
   ],
-  "a": 3,
+  "a": 0,
   "why": "God promised Abraham land, seed, and blessing."
  },
  {
@@ -357,48 +357,36 @@ const QS = [
   "p": 0,
   "q": "Hagar named her son Ishmael. Why?",
   "c": [
-   "The name means \"God hears,\" and God heard her suffering.",
    "The name means \"laughter,\" and Sarah laughed at God's promise.",
+   "The name means \"God hears,\" and God heard her suffering.",
    "The name means \"heel grabber,\" and he held his brother's heel.",
    "The name means \"hairy,\" and he was born covered with hair."
   ],
-  "a": 0,
+  "a": 1,
   "why": "Ishmael means \"God hears.\" Hagar gave him that name because God heard her suffering."
  },
  {
   "p": 0,
-  "q": "Before an animal was sacrificed, the person laid hands on its head. What did that symbolize?",
+  "q": "Laying hands on the animal's head symbolized ______. A sacrifice that takes the place of another is called a ______ sacrifice.",
   "c": [
-   "blessing the animal",
-   "giving the animal to the priest",
-   "choosing the strongest animal",
-   "transferring sin to the animal"
+   "transferring sin to the animal; substitutionary",
+   "blessing the animal; substitutionary",
+   "transferring sin to the animal; symbolic",
+   "choosing the strongest animal; holy"
   ],
-  "a": 3,
-  "why": "It symbolized transferring sin to the animal. The animal then died in the sinner's place."
- },
- {
-  "p": 0,
-  "q": "A sacrifice that takes the place of another is called what?",
-  "c": [
-   "a theophany",
-   "a substitutionary sacrifice",
-   "a covenant",
-   "an election"
-  ],
-  "a": 1,
-  "why": "A substitute takes someone's place, like a substitute teacher. A substitutionary sacrifice takes the place of another."
+  "a": 0,
+  "why": "Laying on hands symbolized transferring sin to the animal. A substitutionary sacrifice takes the place of another, like a substitute teacher."
  },
  {
   "p": 0,
   "q": "Jacob's prophecy says, \"The scepter will not depart from Judah.\" What does it mean?",
   "c": [
    "The priests would come from the tribe of Judah.",
-   "Jesus would come from the tribe of Judah.",
    "Moses would come from the tribe of Judah.",
-   "Judah would never be taken out of the land."
+   "Judah would never be taken out of the land.",
+   "Jesus would come from the tribe of Judah."
   ],
-  "a": 1,
+  "a": 3,
   "why": "A scepter belongs to a king. Jesus, the King, would come from the tribe of Judah."
  },
  {
@@ -415,51 +403,75 @@ const QS = [
  },
  {
   "p": 0,
-  "q": "At the burning bush, what did God say His name meant?",
+  "q": "The Hebrew name for God, written \"the LORD\" in our Bibles, is ______. At the burning bush, God said His name meant ______.",
   "c": [
-   "\"I AM\"",
-   "\"God hears\"",
-   "\"master\"",
-   "\"he struggles with God\""
+   "Yahweh; \"God hears\"",
+   "Yahweh; \"I AM\"",
+   "Baal; \"master\"",
+   "Israel; \"he struggles with God\""
   ],
-  "a": 0,
-  "why": "God said His name meant \"I AM.\" The Hebrew name is Yahweh."
+  "a": 1,
+  "why": "The Hebrew name for God is Yahweh, written \"the LORD.\" God told Moses it meant \"I AM.\""
+ },
+ {
+  "p": 0,
+  "q": "Which list has the first five plagues in the right order?",
+  "c": [
+   "blood, gnats, frogs, flies, livestock disease",
+   "frogs, blood, gnats, flies, livestock disease",
+   "blood, frogs, flies, gnats, livestock disease",
+   "blood, frogs, gnats, flies, livestock disease"
+  ],
+  "a": 3,
+  "why": "Blood, frogs, gnats, flies, livestock disease. Trick for all ten, by first letter: Big Frogs Give Flies Lots of Bites. Hungry Locusts Darken Days."
+ },
+ {
+  "p": 0,
+  "q": "Which list has the last five plagues in the right order?",
+  "c": [
+   "hail, boils, locusts, darkness, death of the firstborn",
+   "boils, hail, locusts, darkness, death of the firstborn",
+   "boils, hail, darkness, locusts, death of the firstborn",
+   "boils, locusts, hail, darkness, death of the firstborn"
+  ],
+  "a": 1,
+  "why": "Boils, hail, locusts, darkness, death of the firstborn. Same trick: Big Frogs Give Flies Lots of Bites. Hungry Locusts Darken Days."
  },
  {
   "p": 0,
   "q": "Why did God \"harden\" Pharaoh's heart?",
   "c": [
+   "to demonstrate His power and glory",
    "to punish Moses for running away",
    "to give Israel more time to get ready",
-   "to keep Israel in Egypt for good",
-   "to demonstrate His power and glory"
+   "to keep Israel in Egypt for good"
   ],
-  "a": 3,
+  "a": 0,
   "why": "God hardened Pharaoh's heart to demonstrate His power and glory."
  },
  {
   "p": 0,
-  "q": "What three things did God provide for Israel in the desert?",
+  "q": "What did God provide for Israel in the desert, and why was there no food on the seventh day of each week?",
   "c": [
-   "milk, honey, and figs",
-   "water, manna, and meat",
-   "bread, fish, and wine",
-   "water, manna, and honey"
+   "water, manna, and honey; it was a day of rest",
+   "water, manna, and meat; the people had complained",
+   "water, manna, and meat; it was a day of rest",
+   "bread, fish, and wine; the manna had run out"
   ],
-  "a": 1,
-  "why": "Water, manna, and meat. Trick: water plus two M words, manna and meat."
+  "a": 2,
+  "why": "God provided water, manna, and meat. No food came on the seventh day because it was a day of rest."
  },
  {
   "p": 0,
-  "q": "God wanted the nation of Israel to become a holy nation of what?",
+  "q": "God wanted Israel to become a holy nation of ______, and the church is supposed to represent ______ to the world.",
   "c": [
-   "priests",
-   "kings",
-   "judges",
-   "soldiers"
+   "kings; God",
+   "priests; God",
+   "priests; Israel",
+   "judges; the law"
   ],
-  "a": 0,
-  "why": "God wanted Israel to become a holy nation of priests."
+  "a": 1,
+  "why": "Israel was to be a holy nation of priests, and the church is supposed to represent God to the world."
  },
  {
   "p": 0,
@@ -487,86 +499,74 @@ const QS = [
  },
  {
   "p": 0,
-  "q": "In the tabernacle, what did the Shewbread represent?",
+  "q": "In the tabernacle, the Shewbread represented ______, and the altar and laver symbolized ______.",
   "c": [
-   "God's provision",
-   "God's wrath",
-   "cleansing from sin",
-   "the removal of sin"
+   "God's provision; sacrifice and cleansing from sin",
+   "God's wrath; sacrifice and cleansing from sin",
+   "God's provision; blessings and curses",
+   "cleansing from sin; God's provision"
   ],
   "a": 0,
-  "why": "The Shewbread represented God's provision. Trick: bread is food, and God provides it."
- },
- {
-  "p": 0,
-  "q": "What did the altar and the laver symbolize?",
-  "c": [
-   "God's provision and God's presence",
-   "light and prayer",
-   "sacrifice and cleansing from sin",
-   "blessings and curses"
-  ],
-  "a": 2,
-  "why": "Sacrifice and cleansing from sin. The altar is for sacrifice, and the laver is for washing."
+  "why": "The Shewbread represented God's provision: bread is food, and God provides it. The altar is for sacrifice and the laver is for washing, so they symbolized sacrifice and cleansing from sin."
  },
  {
   "p": 0,
   "q": "Who could enter the holy of holies, and when?",
   "c": [
    "the high priest, once a week on the Sabbath",
-   "the high priest, once a year on the Day of Atonement",
    "any priest, once a year on the Day of Atonement",
+   "the high priest, once a year on the Day of Atonement",
    "Moses, once a year at Passover"
   ],
-  "a": 1,
+  "a": 2,
   "why": "Only the high priest, and only once a year, on the Day of Atonement."
  },
  {
   "p": 0,
   "q": "God has a balance of willingness to forgive and a hatred of what?",
   "c": [
+   "sin",
    "propitiation",
    "sacrifice",
-   "the law",
-   "sin"
+   "the law"
+  ],
+  "a": 0,
+  "why": "God is willing to forgive, and He hates sin. Propitiation is a different word: the act of turning away God's wrath."
+ },
+ {
+  "p": 0,
+  "q": "Discernment is a word that means ______, and you get it ______.",
+  "c": [
+   "choosing; through God's Word",
+   "wisdom; by following what most people do",
+   "praise; by trusting your feelings",
+   "wisdom; through God's Word"
   ],
   "a": 3,
-  "why": "God is willing to forgive, and He hates sin. Propitiation is a different word: the act of turning away God's wrath."
+  "why": "Discernment means wisdom, and you get it through God's Word."
  },
  {
   "p": 0,
   "q": "On the Day of Atonement, what were the two goats a symbol of?",
   "c": [
-   "Christ's sacrifice and the removal of sin",
    "the two tablets of the law",
+   "Christ's sacrifice and the removal of sin",
    "blessings and curses",
    "Israel and Egypt"
   ],
-  "a": 0,
+  "a": 1,
   "why": "The two goats are a symbol of Christ's sacrifice and the removal of sin."
- },
- {
-  "p": 0,
-  "q": "How do you get discernment?",
-  "c": [
-   "by following what most people do",
-   "by trusting your feelings",
-   "through God's Word",
-   "by getting older"
-  ],
-  "a": 2,
-  "why": "You get discernment, which means wisdom, through God's Word."
  },
  {
   "p": 0,
   "q": "Balak hired someone to curse Israel. Who was hired, and what did all of his curses turn out to be?",
   "c": [
-   "Korah; blessings",
    "Balaam; blessings",
+   "Korah; blessings",
    "Balaam; plagues",
    "Achan; curses"
   ],
-  "a": 1,
+  "a": 0,
   "why": "Balak hired Balaam, and all of Balaam's curses turned out to be blessings. Balak is the king who did the hiring."
  },
  {
@@ -575,11 +575,23 @@ const QS = [
   "c": [
    "Achan",
    "Balaam",
-   "Balak",
-   "Korah"
+   "Korah",
+   "Balak"
   ],
-  "a": 3,
+  "a": 2,
   "why": "Korah rebelled, and the earth swallowed him. Achan is the one whose sin cost 36 men at Ai."
+ },
+ {
+  "p": 0,
+  "q": "What does regenerated mean, and what does God give people after they are regenerated?",
+  "c": [
+   "set apart; new hearts",
+   "made alive again; new hearts",
+   "made alive again; new land",
+   "chosen; new names"
+  ],
+  "a": 1,
+  "why": "Regenerated means made alive again. Re means again, as in redo. God gives those people new hearts."
  },
  {
   "p": 0,
@@ -587,59 +599,47 @@ const QS = [
   "c": [
    "Rebekah",
    "Deborah",
-   "Rahab",
-   "Hagar"
+   "Hagar",
+   "Rahab"
   ],
-  "a": 2,
+  "a": 3,
   "why": "Rahab. Her fear of the LORD made her part of the line of future Israelite kings."
  },
  {
   "p": 0,
   "q": "Why did 36 men die at Ai?",
   "c": [
-   "because of Achan's sin",
    "because of Korah's rebellion",
    "because of the spies' bad report",
-   "because of Balaam's curses"
+   "because of Balaam's curses",
+   "because of Achan's sin"
   ],
-  "a": 0,
+  "a": 3,
   "why": "36 men died at Ai because of Achan's sin."
  },
  {
   "p": 0,
-  "q": "What did the Israelites write into songs that they called Psalms?",
+  "q": "The Israelites wrote ______ into songs called Psalms, and Psalm 136 repeats the phrase ______.",
   "c": [
-   "the laws of the tabernacle",
-   "the names of the judges",
-   "the history of Egypt's kings",
-   "God's mighty works"
-  ],
-  "a": 3,
-  "why": "The Israelites wrote God's mighty works into songs called Psalms."
- },
- {
-  "p": 0,
-  "q": "In Psalm 136, what phrase is repeated as the theme of the psalm?",
-  "c": [
-   "\"The LORD is my shepherd.\"",
-   "\"His love endures forever.\"",
-   "\"Holy, holy, holy.\"",
-   "\"In the beginning, God.\""
+   "God's mighty works; \"The LORD is my shepherd\"",
+   "God's mighty works; \"His love endures forever\"",
+   "the names of the judges; \"His love endures forever\"",
+   "the laws of the tabernacle; \"Holy, holy, holy\""
   ],
   "a": 1,
-  "why": "Psalm 136 repeats \"His love endures forever\" as its theme."
+  "why": "The Psalms are songs about God's mighty works, and Psalm 136 repeats \"His love endures forever\" as its theme."
  },
  {
   "p": 0,
-  "q": "What does the name Baal mean?",
+  "q": "Hallel is the Hebrew word for ______, and the name Baal means ______.",
   "c": [
-   "praise",
-   "God hears",
-   "master",
-   "king of righteousness"
+   "master; praise",
+   "praise; God hears",
+   "praise; master",
+   "laughter; master"
   ],
   "a": 2,
-  "why": "Baal means \"master.\" Hallel is the Hebrew word for praise."
+  "why": "Hallel means praise, as in hallelujah. Baal means master."
  },
  {
   "p": 0,
@@ -658,36 +658,24 @@ const QS = [
   "q": "How did Samson mirror Israel?",
   "c": [
    "Both always kept their vows to God.",
+   "Both were chosen by God but repeatedly disobeyed Him.",
    "Both were ruled by a godly king.",
-   "Both were born in Egypt.",
-   "Both were chosen by God but repeatedly disobeyed Him."
+   "Both were born in Egypt."
   ],
-  "a": 3,
+  "a": 1,
   "why": "Samson and Israel were both chosen by God, and both repeatedly disobeyed Him."
  },
  {
   "p": 0,
   "q": "According to the last sentence in Judges, what happened because there was no king?",
   "c": [
+   "Everyone did what was right in their own eyes.",
    "Everyone obeyed the Law of Moses.",
    "Everyone followed Samson.",
-   "Everyone did what was right in their own eyes.",
    "Everyone went back to Egypt."
   ],
-  "a": 2,
+  "a": 0,
   "why": "Judges ends this way: there was no king, and everyone did what was right in their own eyes."
- },
- {
-  "p": 1,
-  "q": "You get a right relationship with God by keeping the law.",
-  "a": false,
-  "why": "A right relationship with God comes by faith, not by keeping the law."
- },
- {
-  "p": 1,
-  "q": "God did not provide any food on the seventh day of each week because it was a day of rest.",
-  "a": true,
-  "why": "The seventh day was a day of rest, so God did not provide food that day."
  },
  {
   "p": 1,
@@ -703,33 +691,15 @@ const QS = [
  },
  {
   "p": 1,
-  "q": "In John 1:14, the word \"dwelt\" means the same thing as the word \"tabernacle.\"",
-  "a": true,
-  "why": "John 1:14 says the Word became flesh and dwelt among us. Dwelt means the same thing as tabernacle."
- },
- {
-  "p": 1,
-  "q": "The church is supposed to represent Israel to the world.",
-  "a": false,
-  "why": "The church is supposed to represent God to the world."
- },
- {
-  "p": 1,
   "q": "The purpose of the law is so you can keep it and earn salvation.",
   "a": false,
   "why": "No. Nobody can keep the law well enough to earn salvation."
  },
  {
   "p": 1,
-  "q": "In Ephesians 2:21, Paul says the believers (the church) are a holy temple to the Lord.",
+  "q": "In John 1:14, the word \"dwelt\" means the same thing as the word \"tabernacle.\"",
   "a": true,
-  "why": "Paul says the believers, the church, are a holy temple to the Lord."
- },
- {
-  "p": 1,
-  "q": "After people are regenerated, God gives them new hearts.",
-  "a": true,
-  "why": "Regenerated means made alive again, and God gives those people new hearts."
+  "why": "John 1:14 says the Word became flesh and dwelt among us. Dwelt means the same thing as tabernacle."
  },
  {
   "p": 1,
@@ -739,15 +709,15 @@ const QS = [
  },
  {
   "p": 1,
-  "q": "God gave Israel judges to solve their problems with enemy nations.",
+  "q": "In Ephesians 2:21, Paul says the believers (the church) are a holy temple to the Lord.",
   "a": true,
-  "why": "God gave Israel judges to solve their problems with enemy nations."
+  "why": "Paul says the believers, the church, are a holy temple to the Lord."
  },
  {
   "p": 1,
-  "q": "Hallel is the Hebrew word for \"master.\"",
-  "a": false,
-  "why": "Hallel is the Hebrew word for praise, as in hallelujah. Baal is the name that means master."
+  "q": "God gave Israel judges to solve their problems with enemy nations.",
+  "a": true,
+  "why": "God gave Israel judges to solve their problems with enemy nations."
  },
  {
   "p": 2,
@@ -793,21 +763,9 @@ const QS = [
  },
  {
   "p": 2,
-  "q": "A word that means wisdom.",
-  "a": "discernment",
-  "why": "Discernment is the word that means wisdom."
- },
- {
-  "p": 2,
   "q": "The act of turning away God's wrath.",
   "a": "propitiation",
   "why": "Propitiation is the act of turning away God's wrath."
- },
- {
-  "p": 2,
-  "q": "Made alive again.",
-  "a": "regenerated",
-  "why": "Regenerated means made alive again. Re means again, as in redo."
  },
  {
   "p": 3,
@@ -829,12 +787,6 @@ const QS = [
  },
  {
   "p": 3,
-  "q": "The name that means \"God hears.\"",
-  "a": "Ishmael",
-  "why": "Ishmael means \"God hears.\" God heard Hagar's suffering."
- },
- {
-  "p": 3,
   "q": "The name that means \"heel grabber.\"",
   "a": "Jacob",
   "why": "Jacob means \"heel grabber.\" His twin, Esau, is \"hairy.\""
@@ -850,12 +802,6 @@ const QS = [
   "q": "Jacob's God-given name, which means \"he struggles with God.\"",
   "a": "Israel",
   "why": "Israel means \"he struggles with God.\" Jacob got the name after he wrestled with God at Peniel."
- },
- {
-  "p": 3,
-  "q": "The Hebrew name for God, written \"the LORD\" in our Bibles.",
-  "a": "Yahweh",
-  "why": "Yahweh is the Hebrew name for God. Our Bibles write it as \"the LORD.\""
  },
  {
   "p": 3,
@@ -889,21 +835,15 @@ const QS = [
  },
  {
   "p": 4,
-  "q": "Israel finally entered the Promised Land here.",
+  "q": "Israel finally entered the Promised Land here, and the men piled up 12 stones to remind their children.",
   "a": "Gilgal",
-  "why": "Israel finally entered the Promised Land at Gilgal."
+  "why": "Gilgal. Israel entered the Promised Land there, and the men piled up 12 stones to remind their children."
  },
  {
   "p": 4,
   "q": "Joshua piled up stones here to remind Israel about their sin.",
   "a": "Achor",
   "why": "Achor. Trick: Achor starts like Achan, and it was Achan's sin."
- },
- {
-  "p": 4,
-  "q": "The men piled up 12 stones here to remind their children.",
-  "a": "Gilgal",
-  "why": "Gilgal again. The men piled up 12 stones there to remind their children."
  },
  {
   "p": 4,
@@ -955,375 +895,135 @@ const QS = [
  },
  {
   "p": 6,
-  "q": "The first plague.",
-  "a": "blood",
-  "why": "Blood is first. Trick for all ten, by first letter: Big Frogs Give Flies Lots of Bites. Hungry Locusts Darken Days."
- },
- {
-  "p": 6,
-  "q": "The second plague.",
-  "a": "frogs",
-  "why": "Frogs are second: blood, then frogs."
- },
- {
-  "p": 6,
-  "q": "The third plague.",
-  "a": "gnats",
-  "why": "Gnats are third: blood, frogs, gnats."
- },
- {
-  "p": 6,
-  "q": "The fourth plague.",
-  "a": "flies",
-  "why": "Flies are fourth. The two bugs come together: gnats, then flies."
- },
- {
-  "p": 6,
-  "q": "The fifth plague.",
-  "a": "livestock disease",
-  "why": "Livestock disease is fifth, the halfway point."
- },
- {
-  "p": 6,
-  "q": "The sixth plague.",
-  "a": "boils",
-  "why": "Boils are sixth. First the animals got sick, then the people got boils."
- },
- {
-  "p": 6,
-  "q": "The seventh plague.",
-  "a": "hail",
-  "why": "Hail is seventh: boils, then hail."
- },
- {
-  "p": 6,
-  "q": "The eighth plague.",
-  "a": "locusts",
-  "why": "Locusts are eighth, right after the hail."
- },
- {
-  "p": 6,
-  "q": "The ninth plague.",
-  "a": "darkness",
-  "why": "Darkness is ninth, right before the last plague."
- },
- {
-  "p": 6,
-  "q": "The tenth plague.",
-  "a": "death of the firstborn",
-  "why": "The death of the firstborn is tenth and last. Remember: Big Frogs Give Flies Lots of Bites. Hungry Locusts Darken Days."
- },
- {
-  "p": 7,
   "q": "The feast that celebrates the central event in Israel's history.",
   "a": "Passover",
   "why": "Passover celebrates the central event in Israel's history, when God brought Israel out of Egypt."
  },
  {
-  "p": 7,
+  "p": 6,
   "q": "The feast that remembers God's provision of the harvest and the giving of the Law.",
   "a": "Pentecost",
   "why": "Pentecost remembers God's provision of the harvest and the giving of the Law."
  },
  {
-  "p": 7,
+  "p": 6,
   "q": "The feast that remembered Israel's time in the wilderness.",
   "a": "Feast of Tabernacles",
   "why": "The Feast of Tabernacles. A tabernacle is a tent, and Israel lived in tents in the wilderness."
  },
  {
-  "p": 7,
+  "p": 6,
   "q": "The day that removed the sin of the whole nation.",
   "a": "Day of Atonement",
   "why": "The Day of Atonement removed the sin of the whole nation."
  },
  {
-  "p": 7,
+  "p": 6,
   "q": "How God commands Christians to celebrate the central event in the New Testament.",
   "a": "Communion",
   "why": "Communion is how Christians remember Christ's sacrifice, the central event in the New Testament."
  },
  {
-  "p": 8,
+  "p": 7,
   "q": "The first judge.",
   "a": "Othniel",
   "why": "Othniel was the first judge. Trick: Othniel opens the list."
  },
  {
-  "p": 8,
+  "p": 7,
   "q": "He was left-handed and defeated the Moabites.",
   "a": "Ehud",
   "why": "Ehud was left-handed, and he defeated the Moabites."
  },
  {
-  "p": 8,
+  "p": 7,
   "q": "Killed Sisera with a tent peg.",
   "a": "Jael",
   "why": "Jael killed Sisera with a tent peg. Trick: Jael rhymes with nail, and a tent peg is like a big nail."
  },
  {
-  "p": 8,
+  "p": 7,
   "q": "Had his army reduced to 300 men before the battle.",
   "a": "Gideon",
   "why": "Gideon's army was cut down to 300 men before the battle."
  },
  {
-  "p": 8,
+  "p": 7,
   "q": "Killed 1,000 men with a donkey's jawbone.",
   "a": "Samson",
   "why": "Samson killed 1,000 men with a donkey's jawbone. Shamgar is the 600 with a cattle prod."
  },
  {
-  "p": 8,
+  "p": 7,
   "q": "Refused to lead the army unless Deborah went with him.",
   "a": "Barak",
   "why": "Barak refused to lead the army unless Deborah went with him."
  },
  {
-  "p": 8,
+  "p": 7,
   "q": "Made a terrible vow to God and had to sacrifice his daughter.",
   "a": "Jephthah",
   "why": "Jephthah made a terrible vow to God and had to sacrifice his daughter."
  },
  {
-  "p": 8,
+  "p": 7,
   "q": "Killed 600 Philistines with a cattle prod.",
   "a": "Shamgar",
   "why": "Shamgar killed 600 Philistines with a cattle prod. Samson is the 1,000 with a jawbone."
  },
  {
-  "p": 8,
+  "p": 7,
   "q": "Probably the godliest judge.",
   "a": "Deborah",
   "why": "Deborah was probably the godliest judge."
  },
  {
-  "p": 8,
+  "p": 7,
   "q": "He assassinated King Eglon with a hidden sword.",
   "a": "Ehud",
   "why": "Ehud assassinated King Eglon with a hidden sword. Trick: Ehud and Eglon both start with E."
  },
  {
-  "p": 8,
+  "p": 7,
   "q": "Betrayed a judge by cutting his hair.",
   "a": "Delilah",
   "why": "Delilah did the cutting. Samson was the judge she betrayed, so Samson is not the answer."
  },
  {
-  "p": 8,
+  "p": 7,
   "q": "Tore down his father's altar of Baal and the pole of Asherah.",
   "a": "Gideon",
   "why": "Gideon tore down his father's altar of Baal and the pole of Asherah."
  },
  {
-  "p": 8,
+  "p": 7,
   "q": "Served the Lord before becoming a judge.",
   "a": "Deborah",
   "why": "Deborah served the Lord before becoming a judge."
  },
  {
-  "p": 8,
+  "p": 7,
   "q": "A Nazarite from birth who violated his vows.",
   "a": "Samson",
   "why": "Samson was a Nazarite from birth, and he violated his vows."
  },
  {
-  "p": 8,
+  "p": 7,
   "q": "God's weapon to save Israel from the Ammonites.",
   "a": "Jephthah",
   "why": "Jephthah was God's weapon to save Israel from the Ammonites."
  },
  {
-  "p": 8,
+  "p": 7,
   "q": "Made a gold ephod that became a snare.",
   "a": "Gideon",
   "why": "Gideon made a gold ephod that became a snare."
  },
  {
-  "p": 8,
+  "p": 7,
   "q": "His wife was given to another man, so he burned their fields.",
   "a": "Samson",
   "why": "Samson. His wife was given to another man, so he burned the Philistines' fields."
- },
- {
-  "p": 9,
-  "q": "\"The ______ of the LORD ...\" (Proverbs 1:7)",
-  "a": "fear",
-  "why": "Proverbs 1:7 begins: \"The fear of the LORD ...\""
- },
- {
-  "p": 9,
-  "q": "\"... is the beginning of ______ ...\" (Proverbs 1:7)",
-  "a": "knowledge",
-  "why": "\"The fear of the LORD is the beginning of knowledge ...\""
- },
- {
-  "p": 9,
-  "q": "\"... but ______ despise ...\" (Proverbs 1:7)",
-  "a": "fools",
-  "why": "\"... but fools despise ...\""
- },
- {
-  "p": 9,
-  "q": "\"... despise ______ and instruction.\" (Proverbs 1:7)",
-  "a": "wisdom",
-  "why": "The whole verse: \"The fear of the LORD is the beginning of knowledge: but fools despise wisdom and instruction.\""
- },
- {
-  "p": 9,
-  "q": "\"And he ______ in the LORD ...\" (Genesis 15:6)",
-  "a": "believed",
-  "why": "Genesis 15:6 begins: \"And he believed in the LORD ...\" The he is Abram."
- },
- {
-  "p": 9,
-  "q": "\"... and He counted (credited) it to him for ______.\" (Genesis 15:6)",
-  "a": "righteousness",
-  "why": "The whole verse: \"And he believed in the LORD; and He counted it to him for righteousness.\""
- },
- {
-  "p": 9,
-  "q": "\"For by ______ are ye saved (you have been saved) ...\" (Ephesians 2:8)",
-  "a": "grace",
-  "why": "Ephesians 2:8 begins: \"For by grace are ye saved ...\""
- },
- {
-  "p": 9,
-  "q": "\"... are ye saved through ______ ...\" (Ephesians 2:8)",
-  "a": "faith",
-  "why": "\"For by grace are ye saved through faith ...\" Trick: by grace, through faith."
- },
- {
-  "p": 9,
-  "q": "\"... and that not of yourselves: it is the ______ of God ...\" (Ephesians 2:8)",
-  "a": "gift",
-  "why": "\"... and that not of yourselves: it is the gift of God ...\""
- },
- {
-  "p": 9,
-  "q": "\"Not of ______, lest any man should boast.\" (Ephesians 2:9)",
-  "a": "works",
-  "why": "The whole passage: \"For by grace are ye saved through faith; and that not of yourselves: it is the gift of God: Not of works, lest any man should boast.\""
- },
- {
-  "p": 10,
-  "q": "\"But He was wounded (pierced) for our ______ ...\" (Isaiah 53:5)",
-  "a": "transgressions",
-  "why": "Isaiah 53:5 begins: \"But He was wounded for our transgressions ...\""
- },
- {
-  "p": 10,
-  "q": "\"... He was bruised (crushed) for our ______ ...\" (Isaiah 53:5)",
-  "a": "iniquities",
-  "why": "\"... He was bruised for our iniquities ...\" Wounded goes with transgressions, and bruised goes with iniquities."
- },
- {
-  "p": 10,
-  "q": "\"... the chastisement (punishment) of our ______ was upon Him ...\" (Isaiah 53:5)",
-  "a": "peace",
-  "why": "\"... the chastisement of our peace was upon Him ...\" His punishment brought us peace."
- },
- {
-  "p": 10,
-  "q": "\"... and with His stripes (wounds) we are ______.\" (Isaiah 53:5)",
-  "a": "healed",
-  "why": "The whole verse: \"But He was wounded for our transgressions, He was bruised for our iniquities: the chastisement of our peace was upon Him; and with His stripes we are healed.\""
- },
- {
-  "p": 10,
-  "q": "\"For unto us a ______ is born ...\" (Isaiah 9:6)",
-  "a": "child",
-  "why": "Isaiah 9:6 begins: \"For unto us a child is born ...\""
- },
- {
-  "p": 10,
-  "q": "\"... unto us a ______ is given ...\" (Isaiah 9:6)",
-  "a": "son",
-  "why": "\"For unto us a child is born, unto us a son is given ...\" Trick: a child is born, a son is given."
- },
- {
-  "p": 10,
-  "q": "\"... and the government shall be upon His ______ ...\" (Isaiah 9:6)",
-  "a": "shoulder",
-  "why": "\"... and the government shall be upon His shoulder ...\""
- },
- {
-  "p": 10,
-  "q": "\"... and His name shall be called Wonderful, ______, The mighty God ...\" (Isaiah 9:6)",
-  "a": "Counselor",
-  "why": "\"... and His name shall be called Wonderful, Counselor, The mighty God ...\""
- },
- {
-  "p": 10,
-  "q": "\"... The everlasting Father, The ______ of Peace.\" (Isaiah 9:6)",
-  "a": "Prince",
-  "why": "\"... The mighty God, The everlasting Father, The Prince of Peace.\""
- },
- {
-  "p": 10,
-  "q": "\"... upon the throne of ______ ...\" (Isaiah 9:7)",
-  "a": "David",
-  "why": "Isaiah 9:7: \"Of the increase of His government and peace there shall be no end, upon the throne of David ...\""
- },
- {
-  "p": 11,
-  "q": "\"You shall not steal.\"",
-  "a": "eighth",
-  "why": "Eighth. Six to ten go: murder, adultery, steal, false witness, covet."
- },
- {
-  "p": 11,
-  "q": "\"Honor your father and your mother.\"",
-  "a": "fifth",
-  "why": "Fifth. The first four are about God. The fifth starts the ones about people, and it begins at home with your parents."
- },
- {
-  "p": 11,
-  "q": "\"You shall have no other gods before Me.\"",
-  "a": "first",
-  "why": "First. God comes first: no other gods before Him."
- },
- {
-  "p": 11,
-  "q": "\"You shall not covet.\"",
-  "a": "tenth",
-  "why": "Tenth and last. Six to ten go: murder, adultery, steal, false witness, covet."
- },
- {
-  "p": 11,
-  "q": "\"Remember the Sabbath day, to keep it holy.\"",
-  "a": "fourth",
-  "why": "Fourth. The first four are about God: no other gods, no idols, His name, the Sabbath."
- },
- {
-  "p": 11,
-  "q": "\"You shall not murder.\"",
-  "a": "sixth",
-  "why": "Sixth. Six to ten go: murder, adultery, steal, false witness, covet."
- },
- {
-  "p": 11,
-  "q": "\"You shall not make a carved image (an idol).\"",
-  "a": "second",
-  "why": "Second. First no other gods, then no idols."
- },
- {
-  "p": 11,
-  "q": "\"You shall not bear false witness.\"",
-  "a": "ninth",
-  "why": "Ninth. Six to ten go: murder, adultery, steal, false witness, covet."
- },
- {
-  "p": 11,
-  "q": "\"You shall not take the LORD's name in vain.\"",
-  "a": "third",
-  "why": "Third. The first four are about God: no other gods, no idols, His name, the Sabbath."
- },
- {
-  "p": 11,
-  "q": "\"You shall not commit adultery.\"",
-  "a": "seventh",
-  "why": "Seventh. Six to ten go: murder, adultery, steal, false witness, covet."
  }
 ];
 
